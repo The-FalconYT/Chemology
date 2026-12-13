@@ -1,0 +1,267 @@
+/* --- INTERACTIVE SPOTLIGHT TUTORIAL SYSTEM (MOBILE-SAFE) --- */
+#tutorial-overlay { display: none; position: fixed; inset: 0; z-index: 9999; pointer-events: auto; overflow: hidden; }
+#tutorial-spotlight {
+    position: fixed; border-radius: 20px;
+    box-shadow: 0 0 0 9999px rgba(6, 10, 19, 0.80), 0 0 30px rgba(56, 189, 248, 0.65);
+    border: 3px solid var(--accent-cyan); pointer-events: none !important;
+    transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1), left 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    z-index: 10000;
+}
+#tutorial-popover {
+    position: fixed; z-index: 10001; width: 390px; max-width: calc(100vw - 24px);
+    background: var(--bg-surface); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    border: 2px solid var(--accent-cyan); border-radius: 24px; padding: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 25px rgba(56, 189, 248, 0.2);
+    transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1), left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    text-align: start;
+}
+body.light-theme #tutorial-popover {
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25), 0 0 20px rgba(2, 132, 199, 0.15);
+}
+.tut-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.tut-step-badge { background: rgba(56, 189, 248, 0.15); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 20px; }
+.tut-skip-btn { background: transparent; border: none; color: var(--text-muted); font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.2s; padding: 4px 8px; }
+.tut-skip-btn:hover { color: #ef4444; }
+.tut-title { font-size: 20px; font-weight: 900; color: var(--text-main); margin-bottom: 8px; }
+.tut-desc { font-size: 14.5px; color: var(--text-muted); font-weight: 600; line-height: 1.6; margin-bottom: 18px; }
+.tut-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+.tut-dots { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.tut-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-subtle); transition: 0.25s; }
+.tut-dot.active { width: 20px; border-radius: 10px; background: var(--accent-cyan); }
+.tut-nav-btns { display: flex; gap: 8px; flex-shrink: 0; }
+.tut-btn-next { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #022c22; font-weight: 900; font-size: 14px; padding: 10px 18px; border: none; border-radius: 12px; cursor: pointer; }
+body.light-theme .tut-btn-next { color: #ffffff; }
+
+/* --- RESPONSIVE & MOBILE OPTIMIZATIONS --- */
+@media (max-width: 980px) {
+    .stats-grid-full, .reactor-hud { grid-template-columns: repeat(2, 1fr); }
+    .landing-info-grid, .exam-cards-grid, .dashboard-bottom-grid, .pomo-layout, .tables-layout, .builder-selectors, .swap-steps-grid { grid-template-columns: 1fr; }
+    .app-main { padding: 22px 16px; }
+    .pomo-clock { font-size: 68px; }
+}
+
+@media (max-width: 768px) {
+    /* Keep onboarding controls cleanly positioned and non-overlapping on phones */
+    .floating-top-controls {
+        position: static;
+        width: 100%;
+        justify-content: center;
+        padding: 14px 12px 0;
+        z-index: 10;
+    }
+    #Onboarding-wrapper {
+        padding: 18px 14px 24px;
+    }
+    /* Hide desktop keyboard hints on touch phones */
+    .key-hint { display: none; }
+}
+
+    .mc-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.mc-btn {
+    flex: 1 1 calc(33.333% - 12px);
+    min-width: 145px;
+    background: var(--bg-card);
+    border: 3px solid var(--border-subtle);
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 900;
+    padding: 14px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+    box-shadow: var(--shadow-btn-3d);
+}
+
+@media (max-width: 550px) {
+    .stats-grid-full, .features-showcase-grid, .reactor-choices-grid, .pomo-settings-grid { grid-template-columns: 1fr; }
+    .text-input-row, .mc-row { flex-direction: column; }
+    .fc-deck-stage { width: 276px; height: 430px; }
+    .fc-big-symbol { font-size: 62px; }
+    .fc-big-name { font-size: 27px; }
+    .fc-body { gap: 8px; padding: 10px 14px; }
+    .hero-main-card, .auth-card, .quiz-card, .pomo-timer-card, .pomo-settings-card, .chem-table-card, .builder-card, .arcade-container, .focus-panel, .exam-mode-card {
+        padding: 22px 15px; border-radius: 20px;
+    }
+    #hero-screen h1 { font-size: 34px; }
+    .hero-lead { font-size: 16px; margin-bottom: 22px; }
+    .section-title { font-size: 24px; }
+    .question-text { font-size: 32px; min-height: 46px; margin-bottom: 24px; }
+    .final-formula-text { font-size: 42px; }
+    .pomo-clock { font-size: 56px; }
+    .site-footer { flex-direction: column; text-align: center; padding: 16px; }
+    .results-card { padding: 28px 18px; }
+}
+/* =====================================================================
+   MOBILE UX OVERHAUL  (bottom tab bar + menu sheet + compact layouts)
+   ===================================================================== */
+:root { --nav-solid: #0f172a; }
+html.light-theme, body.light-theme { --nav-solid: #ffffff; }
+
+.nav-short, .menu-only { display: none; }
+.nav-icon { line-height: 1; }
+.floating-chem { will-change: transform, opacity; }
+@supports (height: 100dvh) {
+    body, #app-workspace, #Onboarding-wrapper { min-height: 100dvh; }
+}
+
+/* ---- Tablet & phone navigation: bottom tab bar + top bar + menu sheet ---- */
+@media (max-width: 1024px) {
+    #app-workspace { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+
+    /* backdrop-filter would turn the navbar into the containing block of the fixed bar below */
+    .app-navbar {
+        background: var(--nav-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+        padding: 8px 14px; padding-top: calc(8px + env(safe-area-inset-top, 0px));
+        gap: 10px; min-height: 54px;
+    }
+    .brand-logo { font-size: 20px; margin-inline-end: auto; }
+    #nav-pomo-pill { padding: 5px 10px; font-size: 12.5px; }
+
+    .nav-links {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        background: var(--nav-solid); border: none; border-top: 2px solid var(--border-subtle);
+        border-radius: 0; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+    }
+    .nav-tab {
+        flex-direction: column; justify-content: center; gap: 3px;
+        padding: 7px 2px; min-width: 0; border-radius: 12px;
+        font-size: 11px; font-weight: 800; line-height: 1.15; white-space: normal; text-align: center;
+    }
+    .nav-tab .nav-icon { font-size: 21px; }
+    .nav-long { display: none; }
+    .nav-short { display: inline; }
+
+}
+
+/* ---- Small laptops / tablets landscape: the full navbar needs ~1290px, so use compact labels ---- */
+@media (min-width: 1025px) and (max-width: 1340px) {
+    .nav-long { display: none; }
+    .nav-short { display: inline; }
+    .nav-tab { padding: 8px 11px; }
+    .app-navbar { padding-inline: 16px; }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 768px) {
+    .app-main { padding: 16px 12px 12px; }
+    .section-header-bar { margin-bottom: 18px; gap: 12px; }
+    .section-title { font-size: 22px; line-height: 1.35; }
+    .section-subtitle { font-size: 13.5px; line-height: 1.55; }
+
+    .dash-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+    .dash-actions .primary-btn { grid-column: 1 / -1; order: -1; width: 100%; }
+    .dash-actions .secondary-btn { width: 100%; padding: 12px 6px; font-size: 13px; }
+
+    .stats-grid-full { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .stat-panel { padding: 14px 12px; border-radius: 18px; }
+    .stat-panel .stat-icon { font-size: 22px; margin-bottom: 4px; }
+    .stat-panel .stat-number { font-size: 30px; }
+    .stat-panel .stat-label { font-size: 11.5px; letter-spacing: 0; text-transform: none; }
+    .focus-panel { padding: 18px 16px; border-radius: 18px; }
+    .dashboard-bottom-grid { gap: 14px; }
+
+    /* study vault */
+    .sub-nav-pills { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sub-pill { padding: 9px 4px; font-size: 12px; line-height: 1.3; text-align: center; }
+    .table-controls { gap: 10px; margin-bottom: 16px; }
+    .search-box { max-width: none; }
+    .filter-group, .deck-filters {
+        flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+        margin-inline: -12px; padding: 2px 12px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .filter-group::-webkit-scrollbar, .deck-filters::-webkit-scrollbar { display: none; }
+    .filter-group > *, .deck-filters > * { flex-shrink: 0; white-space: nowrap; padding: 9px 14px; font-size: 13px; }
+    .chem-table-card { padding: 14px 10px; border-radius: 18px; }
+    .chem-table-card h3 { font-size: 16px; margin-bottom: 10px; }
+    .chem-table th { padding: 8px 6px; font-size: 11px; }
+    .chem-table td { padding: 10px 6px; font-size: 14px; }
+    .tables-layout { gap: 14px; margin-bottom: 14px; }
+    .fc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fc-controls > :nth-child(2) { order: 3; grid-column: 1 / -1; }
+    .fc-controls button { padding: 13px 8px !important; font-size: 15px !important; }
+    .swap-steps-grid { gap: 10px; }
+    .swap-step-box { padding: 14px; }
+    .swap-step-val { font-size: 24px; }
+    .formula-result-banner { padding: 18px 12px; }
+    .builder-selectors { gap: 10px; }
+    .ion-select-box { padding: 14px; }
+
+    /* exams */
+    .exam-cards-grid { gap: 14px; }
+    .top-bar { font-size: 13px; margin-bottom: 18px; gap: 8px; }
+    .tag { padding: 5px 12px; }
+    .mc-row { gap: 10px; }
+    .mc-btn { flex: 0 0 auto; width: 100%; min-width: 0; padding: 13px 10px; font-size: 15px; }
+
+    /* reactor */
+    .reactor-hud { gap: 8px; margin-bottom: 14px; }
+    .hud-box { padding: 9px 6px; border-radius: 14px; }
+    .hud-val { font-size: 19px; }
+    .reactor-hearts .site-icon { width: 12px; height: 12px; }
+    .hud-label { font-size: 10.5px; }
+    .reactor-core-stage { padding: 22px 14px; min-height: 0; }
+    .reactor-atom-orb { width: 96px; height: 96px; }
+    .reactor-choices-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .reactor-choice-btn { padding: 14px 8px; font-size: 15px; min-height: 58px; }
+    .powerups-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding-top: 14px; }
+    .powerup-btn { padding: 12px 6px; font-size: 12.5px; line-height: 1.3; flex-direction: column; align-items: center; gap: 4px; }
+    .powerup-btn .site-icon { width: 22px; height: 22px; }
+
+    /* study timer */
+    .pomo-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 20px; }
+    .pomo-mode-btn { padding: 10px 4px; font-size: 12.5px; }
+    .pomo-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pomo-controls #pomo-start-btn { grid-column: 1 / -1; }
+    .pomo-layout { gap: 16px; }
+
+    /* modal */
+    #exam-results-modal { padding: 12px; }
+    .results-card { padding: 24px 16px; max-height: 94vh; max-height: 94dvh; }
+    .site-footer { margin-top: 12px; }
+
+    /* guided tour: bottom sheet (never covers the spotlight) */
+    #tutorial-popover.tut-sheet {
+        left: 12px !important; right: 12px !important; top: auto !important;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none;
+        padding: 14px 16px 12px; border-radius: 20px; transition: none;
+    }
+    #tutorial-popover.tut-sheet.tut-top { top: calc(66px + env(safe-area-inset-top, 0px)) !important; bottom: auto; }
+    .tut-sheet .tut-title { font-size: 17px; margin-bottom: 6px; }
+    .tut-sheet .tut-desc { font-size: 13.5px; line-height: 1.55; margin-bottom: 10px; }
+    .tut-sheet .tut-top-row { margin-bottom: 8px; }
+    .tut-sheet .tut-footer { padding-top: 10px; }
+    .tut-sheet .tut-dots { display: none; }
+    .tut-sheet .tut-nav-btns { width: 100%; }
+    .tut-sheet .tut-nav-btns > * { flex: 1; }
+}
+
+/* ---- Small phones ---- */
+@media (max-width: 550px) {
+    .stats-grid-full { grid-template-columns: 1fr 1fr; }
+    .fc-deck-stage { width: min(276px, 80vw); height: auto; aspect-ratio: 276 / 430; }
+    .mc-row { flex-direction: column; }
+}
+
+/* ---- Touch devices: keyboard hints are meaningless ---- */
+@media (hover: none) and (pointer: coarse) {
+    .key-hint, .hint-text { display: none !important; }
+}
+
+/* ---- Guided tour: never let the page scroll underneath ---- */
+#tutorial-overlay { touch-action: none; overscroll-behavior: contain; }
+#tutorial-popover { max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+html.tour-active, html.tour-active body { overscroll-behavior: none; }
+
+/* ---- Respect reduced-motion (also saves battery) ---- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    .floating-chem { display: none; }
+}

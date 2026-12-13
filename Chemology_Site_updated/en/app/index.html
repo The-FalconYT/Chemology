@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' https://*.googleapis.com https://m3ml-zra.firebaseapp.com; frame-src https://m3ml-zra.firebaseapp.com https://accounts.google.com https://content.googleapis.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f172a">
+<title>Chemology — Student Workspace</title>
+<meta name="description" content="Chemology helps 9th-grade students master chemical symbols, valencies, atomic groups and formulas with flashcards, exams, a formula lab and arcade games.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://chemology.edgeone.dev/en/app/">
+<link rel="alternate" hreflang="en" href="https://chemology.edgeone.dev/en/app/">
+<link rel="alternate" hreflang="ar" href="https://chemology.edgeone.dev/ar/app/">
+<link rel="alternate" hreflang="x-default" href="https://chemology.edgeone.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chemology | كميولوجي">
+<meta property="og:title" content="Chemology — Student Workspace">
+<meta property="og:description" content="Chemology helps 9th-grade students master chemical symbols, valencies, atomic groups and formulas with flashcards, exams, a formula lab and arcade games.">
+<meta property="og:url" content="https://chemology.edgeone.dev/en/app/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:image" content="https://chemology.edgeone.dev/assets/img/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chemology — Interactive Chemistry Platform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chemology — Student Workspace">
+<meta name="twitter:description" content="Chemology helps 9th-grade students master chemical symbols, valencies, atomic groups and formulas with flashcards, exams, a formula lab and arcade games.">
+<meta name="twitter:image" content="https://chemology.edgeone.dev/assets/img/og-image.png">
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" href="../../assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../../assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/recombo-nbp-square.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../../assets/fonts/jakarta-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../../assets/fonts/firacode-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/css/01-theme-and-buttons.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/02-landing-and-auth.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/03-workspace-and-dashboard.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/04-study-and-flashcards.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/05-exams-game-timer.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/06-tutorial-and-responsive.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/07-shared-layout-extras.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/08-legal-pages.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/09-dashboard-improved.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/10-navbar-drawer-and-topbar.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/11-modern-auth-settings.css?v=38437d38"><link rel="stylesheet" href="../../assets/css/12-reimagined-theme.css?v=38437d38">
+<script>try{if(localStorage.getItem('chem_theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>
+</head>
+<body data-page="app" data-assets="/assets">
+<script>try{if(localStorage.getItem('chem_theme')==='light')document.body.classList.add('light-theme')}catch(e){}</script>
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p style="position:relative;z-index:5;text-align:center;padding:12px;background:#b91c1c;color:#fff;font-weight:800">This website needs JavaScript to work.</p></noscript>
+<div id="lab-bg" aria-hidden="true"></div>
+
+    <div id="app-workspace">
+        <!-- Top Navigation Bar + slide-out menu (generated by tools/settings_content.py) -->
+<nav class="app-navbar" aria-label="Main navigation">
+<div class="brand-logo" onclick="switchSection('dashboard')" title="Back to dashboard">
+<img class="brand-img" src="../../assets/img/logo-64.png" srcset="../../assets/img/logo-128.png 2x" width="30" height="30" alt=""><span id="workspace-brand-title">Chemology</span></div>
+<div class="nav-links" id="nav-links-group"><button id="nav-dashboard" class="nav-tab active" type="button" onclick="switchSection('dashboard')"><span class="nav-icon"><img class="site-icon" src="../../assets/icons/dashboard.png" alt=""></span><span class="nav-long">Dashboard</span><span class="nav-short">Home</span></button><button id="nav-study" class="nav-tab" type="button" onclick="switchSection('study')"><span class="nav-icon"><img class="site-icon" src="../../assets/icons/book.png" alt=""></span><span class="nav-long">Study &amp; Cards</span><span class="nav-short">Study</span></button><button id="nav-training" class="nav-tab" type="button" onclick="switchSection('training')"><span class="nav-icon"><img class="site-icon" src="../../assets/icons/test.png" alt=""></span><span class="nav-long">Exams</span><span class="nav-short">Exams</span></button><button id="nav-minigame" class="nav-tab" type="button" onclick="switchSection('minigame')"><span class="nav-icon"><img class="site-icon" src="../../assets/icons/joystick.png" alt=""></span><span class="nav-long">Valency Overcharge</span><span class="nav-short">Game</span></button><button id="nav-pomodoro" class="nav-tab" type="button" onclick="switchSection('pomodoro')"><span class="nav-icon"><img class="site-icon" src="../../assets/icons/stopwatch.png" alt=""></span><span class="nav-long">Study Timer</span><span class="nav-short">Timer</span></button></div>
+<div id="nav-pomo-pill" onclick="switchSection('pomodoro')" title="Open the study timer"><img class="site-icon" src="../../assets/icons/stopwatch.png" alt=""> 25:00</div>
+<button id="nav-menu-btn" class="burger-btn" type="button" onclick="toggleNavMenu()" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</nav>
+<div id="nav-drawer" class="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <a class="drawer-user" href="../../en/settings/" title="Settings">
+      <span class="drawer-avatar" id="drawer-avatar" aria-hidden="true">?</span>
+      <span class="drawer-user-txt"><b id="drawer-user-name">&nbsp;</b><small id="drawer-user-sub">&nbsp;</small></span>
+    </a>
+    <button type="button" class="drawer-close" onclick="toggleNavMenu(false)" aria-label="Close menu">✕</button>
+  </div>
+  <div class="drawer-list">
+    <button type="button" class="drawer-item active" data-sec="dashboard" onclick="switchSection('dashboard')"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/dashboard.png" alt=""></span><span class="drawer-txt">Dashboard</span></button><button type="button" class="drawer-item" data-sec="study" onclick="switchSection('study')"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/book.png" alt=""></span><span class="drawer-txt">Study &amp; Cards</span></button><button type="button" class="drawer-item" data-sec="training" onclick="switchSection('training')"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/test.png" alt=""></span><span class="drawer-txt">Exams</span></button><button type="button" class="drawer-item" data-sec="minigame" onclick="switchSection('minigame')"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/joystick.png" alt=""></span><span class="drawer-txt">Valency Overcharge</span></button><button type="button" class="drawer-item" data-sec="pomodoro" onclick="switchSection('pomodoro')"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/stopwatch.png" alt=""></span><span class="drawer-txt">Study Timer</span></button>
+    <div class="drawer-sep"></div>
+    <button type="button" id="workspace-tour-btn" class="drawer-item" onclick="toggleNavMenu(false);startTutorial(true)"><span class="drawer-ico">🎓</span><span class="drawer-txt">Guided tour</span></button>
+    <a class="drawer-item" href="../../en/settings/"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/gear.png" alt=""></span><span class="drawer-txt">Settings</span></a>
+    <div class="drawer-sep"></div>
+    <button type="button" id="workspace-lang-btn" class="drawer-item" onclick="toggleLanguage()"><span class="drawer-ico">🇪🇬</span><span class="drawer-txt">عربي</span></button>
+    <button type="button" id="workspace-sound-btn" class="drawer-item" onclick="toggleSound()"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/sound.png" alt=""></span><span class="drawer-txt">Sound</span></button>
+    <button type="button" id="workspace-theme-btn" class="drawer-item" onclick="toggleTheme()"><span class="drawer-ico"><img class="site-icon" src="../../assets/icons/sun.png" alt=""></span><span class="drawer-txt">Light</span></button>
+  </div>
+  <div class="drawer-foot">
+    <button type="button" class="drawer-item drawer-danger" onclick="logoutUser()"><span class="drawer-ico">🚪</span><span class="drawer-txt">Log out</span></button>
+  </div>
+</div>
+<div id="nav-backdrop" onclick="toggleNavMenu(false)"></div>
+
+        <!-- Main Full-Screen Content Area -->
+        <main class="app-main">
+            
+            <!-- SECTION 1: THE DASHBOARD -->
+            <section id="view-dashboard" class="app-section active screen-animate">
+                <div class="dash-hero">
+                    <div class="dash-hero-text">
+                        <h2 class="section-title" id="welcome-header">مرحباً بعودتك يا بطل الكيمياء</h2>
+                        <div class="section-subtitle" data-i18n="dash_sub">Track your 9th-grade chemistry mastery and active recall metrics.</div>
+                        <div class="dash-chips">
+                            <span class="dash-chip" id="dash-level-chip">🌱</span>
+                            <span class="dash-chip"><img class="site-icon" src="../../assets/icons/examtime.png" alt=""> <span data-i18n="dash_exams_done">Exams completed</span>: <b id="dash-exams">0</b></span>
+                        </div>
+                        <div class="dash-cta-row">
+                            <button class="primary-btn" onclick="switchSection('training')"><span data-i18n="btn_start_exam">Start An Exam <img class="site-icon" src="../../assets/icons/flash.png" alt=""></span></button>
+                            <button class="secondary-btn" onclick="switchSection('study')"><img class="site-icon" src="../../assets/icons/book.png" alt=""> <span data-i18n="nav_study">Study &amp; Cards</span></button>
+                        </div>
+                    </div>
+                    <div class="dash-ring" id="dash-ring" style="--p:0" role="img" aria-label="Level progress">
+                        <div class="dash-ring-inner">
+                            <b id="dash-ring-level">1</b>
+                            <small id="dash-ring-name">—</small>
+                        </div>
+                    </div>
+                    <div class="dash-ring-note" id="dash-ring-note"></div>
+                </div>
+
+                <div class="stats-grid-full" id="dash-stats-grid">
+                    <div class="stat-panel">
+                        <span class="stat-icon"><img class="site-icon" src="../../assets/icons/fire.png" alt=""></span>
+                        <div class="stat-number" id="dash-streak">0</div>
+                        <div class="stat-label" data-i18n="stat_streak">Highest Streak</div>
+                    </div>
+                    <div class="stat-panel">
+                        <span class="stat-icon"><img class="site-icon" src="../../assets/icons/checked.png" alt=""></span>
+                        <div class="stat-number" id="dash-answers">0</div>
+                        <div class="stat-label" data-i18n="stat_answered">Total Questions Answered</div>
+                    </div>
+                    <div class="stat-panel">
+                        <span class="stat-icon"><img class="site-icon" src="../../assets/icons/target.png" alt=""></span>
+                        <div class="stat-number" id="dash-accuracy">0%</div>
+                        <div class="stat-label" data-i18n="stat_accuracy">Overall Accuracy</div>
+                    </div>
+                    <div class="stat-panel">
+                        <span class="stat-icon"><img class="site-icon" src="../../assets/icons/trophy.png" alt=""></span>
+                        <div class="stat-number" id="dash-highscore">0</div>
+                        <div class="stat-label" data-i18n="stat_reactor_best">Overcharge High Score</div>
+                    </div>
+                </div>
+
+                <h3 class="dash-block-title" data-i18n="qa_title">Jump back in</h3>
+                <div class="quick-grid" id="dash-quick-grid">
+                    <button class="quick-tile" onclick="switchSection('training')"><span class="quick-ico" style="--c:#38bdf8"><img class="site-icon" src="../../assets/icons/examtime.png" alt=""></span><span class="quick-txt"><b data-i18n="nav_train">Exams</b><small data-i18n="qa_exam_d">Quizzes at several levels</small></span></button>
+                    <button class="quick-tile" onclick="openStudyTab('cards')"><span class="quick-ico" style="--c:#c084fc"><img class="site-icon" src="../../assets/icons/flashcard.png" alt=""></span><span class="quick-txt"><b data-i18n="sub_cards">Flashcards</b><small data-i18n="qa_cards_d">Flip memory cards</small></span></button>
+                    <button class="quick-tile" onclick="openStudyTab('tables')"><span class="quick-ico" style="--c:#10b981"><img class="site-icon" src="../../assets/icons/report.png" alt=""></span><span class="quick-txt"><b data-i18n="sub_tables">Reference Tables</b><small data-i18n="qa_tables_d">Element &amp; atomic-group tables</small></span></button>
+                    <button class="quick-tile" onclick="openStudyTab('builder')"><span class="quick-ico" style="--c:#f59e0b"><img class="site-icon" src="../../assets/icons/flask.png" alt=""></span><span class="quick-txt"><b data-i18n="sub_builder">Formula Builder</b><small data-i18n="qa_builder_d">Build formulas yourself</small></span></button>
+                    <button class="quick-tile" onclick="switchSection('minigame')"><span class="quick-ico" style="--c:#f472b6"><img class="site-icon" src="../../assets/icons/joystick.png" alt=""></span><span class="quick-txt"><b data-i18n="nav_game">Valency Overcharge</b><small data-i18n="qa_game_d">A fast arcade game for valencies</small></span></button>
+                    <button class="quick-tile" onclick="switchSection('pomodoro')"><span class="quick-ico" style="--c:#fb923c"><img class="site-icon" src="../../assets/icons/stopwatch.png" alt=""></span><span class="quick-txt"><b data-i18n="nav_pomo">Study Timer</b><small data-i18n="qa_timer_d">Plan focused study sessions</small></span></button>
+                </div>
+
+                <div class="dashboard-bottom-grid">
+                    <div class="focus-panel" id="dash-focus-panel">
+                        <h3 data-i18n="focus_title"><img class="site-icon" src="../../assets/icons/warning.png" alt=""> Elements &amp; Groups Needing Focus</h3>
+                        <p data-i18n="focus_desc">Items you miss during exams or inside the Valency Overcharge appear here and are prioritized until you master them.</p>
+                        <div class="focus-badges" id="dash-focus">
+                            <span style="color: #10b981; font-size: 18px; font-weight: 800;">لا توجد نقاط ضعف! ممتاز <img class="site-icon" src="../../assets/icons/confetti.png" alt=""></span>
+                        </div>
+                        <button class="primary-btn dash-practice-btn" id="dash-practice-btn" style="display:none" onclick="practiceWeakSpots()"><span data-i18n="btn_practice_weak">Practice your weak spots <img class="site-icon" src="../../assets/icons/flash.png" alt=""></span></button>
+                    </div>
+
+                    <div class="focus-panel dash-tip-panel">
+                        <h3 data-i18n="tip_title"><img class="site-icon" src="../../assets/icons/lightbulb.png" alt=""> Tip of the day</h3>
+                        <p id="dash-tip-text" class="dash-tip-text"></p>
+                    </div>
+                </div>
+
+                <div class="dash-footer-actions">
+                    <button class="secondary-btn danger-btn dash-reset-btn" onclick="resetStats()"><img class="site-icon" src="../../assets/icons/bin.png" alt=""> <span data-i18n="btn_reset">Reset Stats</span></button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: STUDY VAULT (TABLES, FLASHCARDS & FORMULA BUILDER) -->
+            <section id="view-study" class="app-section screen-animate">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="section-title" data-i18n="study_title"><img class="site-icon" src="../../assets/icons/book.png" alt=""> Study Vault &amp; Flashcards</h2>
+                        <div class="section-subtitle" data-i18n="study_sub">Memorize the Essential &amp; Complete Element tables, flip cards, or test valency swapping.</div>
+                    </div>
+                    <div class="sub-nav-pills" id="study-sub-pills" role="group">
+                        <button id="sub-tab-tables" class="sub-pill active" onclick="switchStudySubView('tables')"><img class="site-icon" src="../../assets/icons/report.png" alt=""> <span data-i18n="sub_tables">Reference Tables</span></button>
+                        <button id="sub-tab-cards" class="sub-pill" onclick="switchStudySubView('cards')"><img class="site-icon" src="../../assets/icons/flashcard.png" alt=""> <span data-i18n="sub_cards">Flashcards</span></button>
+                        <button id="sub-tab-builder" class="sub-pill" onclick="switchStudySubView('builder')"><img class="site-icon" src="../../assets/icons/flask.png" alt=""> <span data-i18n="sub_builder">Formula Builder</span></button>
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW 2A: REFERENCE TABLES -->
+                <div id="study-tables-view" class="screen-animate">
+                    <div class="table-controls" id="study-table-controls">
+                        <div class="search-box">
+                            <input type="text" id="table-search-input" placeholder="ابحث بالاسم أو الرمز الكيميائي (مثل: صوديوم، خارصين، Na، SO4)..." oninput="renderStudyTables()" style="padding: 12px 16px; font-size: 16px;">
+                        </div>
+                        <div class="filter-group">
+                            <button class="secondary-btn active-filter" id="tfilter-all" onclick="setTableValencyFilter('all')" data-i18n="flt_all">All Valencies</button>
+                            <button class="secondary-btn" id="tfilter-Monovalent" onclick="setTableValencyFilter('Monovalent')" data-i18n="flt_mono">Monovalent (1)</button>
+                            <button class="secondary-btn" id="tfilter-Divalent" onclick="setTableValencyFilter('Divalent')" data-i18n="flt_di">Divalent (2)</button>
+                            <button class="secondary-btn" id="tfilter-Trivalent" onclick="setTableValencyFilter('Trivalent')" data-i18n="flt_tri">Trivalent (3)</button>
+                            <button class="secondary-btn" id="tfilter-Tetravalent" onclick="setTableValencyFilter('Tetravalent')" data-i18n="flt_tetra">Tetravalent (4)</button>
+                            <button class="secondary-btn" id="tfilter-Pentavalent" onclick="setTableValencyFilter('Pentavalent')" data-i18n="flt_penta">Pentavalent (5)</button>
+                            <button class="secondary-btn" id="tfilter-Hexavalent" onclick="setTableValencyFilter('Hexavalent')" data-i18n="flt_hexa">Hexavalent (6)</button>
+                        </div>
+                    </div>
+
+                    <!-- Top Row: Essential Elements & Atomic Groups -->
+                    <div class="tables-layout">
+                        <div class="chem-table-card">
+                            <h3>
+                                <span data-i18n="tbl_essential"><img class="site-icon" src="../../assets/icons/flash.png" alt=""> Essential Elements</span>
+                                <span id="essential-count-badge" class="lab-badge" style="margin: 0; font-size: 12px;">19 عنصراً</span>
+                            </h3>
+                            <table class="chem-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_name">Element Name</th>
+                                        <th data-i18n="th_sym">Symbol</th>
+                                        <th data-i18n="th_ion">Ion / Charge</th>
+                                        <th data-i18n="th_val">Valency</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="essential-table-body"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="chem-table-card">
+                            <h3>
+                                <span data-i18n="tbl_groups"><img class="site-icon" src="../../assets/icons/test.png" alt=""> Atomic Groups</span>
+                                <span id="groups-count-badge" class="lab-badge" style="margin: 0; font-size: 12px;">11 مجموعات</span>
+                            </h3>
+                            <table class="chem-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_gname">Group Name</th>
+                                        <th data-i18n="th_form">Formula</th>
+                                        <th data-i18n="th_ion">Ion / Charge</th>
+                                        <th data-i18n="th_val">Valency</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="groups-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Full-Width Section: All Chemical Elements -->
+                    <div class="chem-table-card">
+                        <h3>
+                            <span data-i18n="tbl_master"><img class="site-icon" src="../../assets/icons/earth.png" alt=""> All Chemical Elements (Complete Master Table)</span>
+                            <span id="all-elements-count-badge" class="lab-badge" style="margin: 0; font-size: 12px;">30 عنصراً</span>
+                        </h3>
+                        <table class="chem-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_name">Element Name</th>
+                                    <th data-i18n="th_sym">Symbol</th>
+                                    <th data-i18n="th_ion">Ion / Charge</th>
+                                    <th data-i18n="th_tier">Tier</th>
+                                    <th data-i18n="th_val">Valency</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-elements-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW 2B: VERTICAL FLASHCARDS -->
+                <div id="study-cards-view">
+                    <div class="deck-filters">
+                        <button class="secondary-btn active-filter" id="fc-filter-core" onclick="setFlashcardFilter('core')" data-i18n="deck_core">Core Curriculum (31)</button>
+                        <button class="secondary-btn" id="fc-filter-essential" onclick="setFlashcardFilter('essential')" data-i18n="deck_ess">Essential Elements (20)</button>
+                        <button class="secondary-btn" id="fc-filter-groups" onclick="setFlashcardFilter('groups')" data-i18n="deck_grp">Atomic Groups (11)</button>
+                        <button class="secondary-btn" id="fc-filter-advanced" onclick="setFlashcardFilter('advanced')" data-i18n="deck_adv"><img class="site-icon" src="../../assets/icons/fire.png" alt=""> Advanced Elements (13)</button>
+                        <button class="secondary-btn" id="fc-filter-all_elements" onclick="setFlashcardFilter('all_elements')" data-i18n="deck_all"><img class="site-icon" src="../../assets/icons/earth.png" alt=""> All Elements (33)</button>
+                        <button class="secondary-btn" id="fc-filter-weak" onclick="setFlashcardFilter('weak')" data-i18n="deck_weak"><img class="site-icon" src="../../assets/icons/warning.png" alt=""> Needs Focus</button>
+                    </div>
+
+                    <div id="fc-notice-banner"></div>
+
+                    <div id="fc-legend" class="fc-legend"></div>
+
+                    <div class="fc-deck-stage" id="fc-deck-stage">
+                        <div class="fc-stack-card fc-stack-2"></div>
+                        <div class="fc-stack-card fc-stack-1"></div>
+
+                        <div id="flashcard-scene" class="flashcard-scene fc-theme-Monovalent" onclick="flipFlashcard()">
+                            <div id="flashcard-inner" class="flashcard-inner">
+
+                                <!-- FRONT -->
+                                <div class="fc-face fc-front">
+                                    <div class="fc-band">
+                                        <span id="fc-front-type">عنصر أساسي</span>
+                                        <span id="fc-counter-badge" class="fc-count">1 / 31</span>
+                                    </div>
+                                    <div class="fc-body">
+                                        <div id="fc-front-symbol" class="fc-big-symbol">Na⁺</div>
+                                        <div id="fc-front-prompt" class="fc-prompt">ما اسمه؟ وما تكافؤه؟</div>
+                                    </div>
+                                    <div class="fc-foot" data-i18n="fc_flip_hint">SPACE / TAP TO FLIP</div>
+                                </div>
+
+                                <!-- BACK -->
+                                <div class="fc-face fc-back">
+                                    <div class="fc-band">
+                                        <span id="fc-back-valency">أحادي التكافؤ (1)</span>
+                                        <span id="fc-back-counter" class="fc-count">1 / 31</span>
+                                    </div>
+                                    <div class="fc-body">
+                                        <div id="fc-back-name" class="fc-big-name">الصوديوم</div>
+                                        <div id="fc-back-alt" class="fc-alt">Sodium</div>
+                                        <div class="fc-ion-row">
+                                            <span id="fc-back-symbol" class="fc-ion-pill">Na⁺</span>
+                                            <span class="fc-val-row"><span id="fc-val-label">التكافؤ</span><span id="fc-back-dots" class="fc-dots"></span></span>
+                                        </div>
+                                        <div id="fc-back-charge" class="fc-charge"></div>
+                                        <div id="fc-sibs-label" class="fc-sibs-label"></div>
+                                        <div id="fc-back-sibs" class="fc-sibs"></div>
+                                    </div>
+                                    <div class="fc-foot" data-i18n="fc_deal_hint"><img class="site-icon" src="../../assets/icons/arrow-left.png" alt=""> / <img class="site-icon" src="../../assets/icons/arrow.png" alt=""> SWIPE OR TAP TO DEAL</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="fc-controls">
+                        <button class="secondary-btn" style="padding: 14px 24px; font-size: 16px;" onclick="prevFlashcard()" data-i18n="btn_fc_prev"><img class="site-icon" src="../../assets/icons/arrow-left.png" alt=""> Previous</button>
+                        <button class="secondary-btn" style="padding: 14px 24px; font-size: 16px;" onclick="shuffleFlashcards()" data-i18n="btn_fc_shuf"><img class="site-icon" src="../../assets/icons/shuffle.png" alt=""> Shuffle Deck</button>
+                        <button class="primary-btn" style="padding: 14px 28px; font-size: 16px;" onclick="nextFlashcard()" data-i18n="btn_fc_next">Deal Next <img class="site-icon" src="../../assets/icons/arrow.png" alt=""></button>
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW 2C: INTERACTIVE FORMULA BUILDER -->
+                <div id="study-builder-view" class="screen-animate">
+                    <div class="builder-card" id="formula-builder-card">
+                        <h3 style="font-size: 24px; font-weight: 900; margin-bottom: 6px;" data-i18n="builder_head"><img class="site-icon" src="../../assets/icons/flask.png" alt=""> Interactive Valency Swap Lab</h3>
+                        <p style="font-size: 15px; color: var(--text-muted); font-weight: 600; margin-bottom: 24px;" data-i18n="builder_desc">Select a Positive Ion (Cation) and a Negative Ion (Anion) to see how their valencies cross over to form a balanced 9th-grade chemical compound.</p>
+
+                        <div class="builder-selectors">
+                            <div class="ion-select-box">
+                                <label data-i18n="lbl_cation">1. Positive Ion (Metal / NH₄⁺)</label>
+                                <select id="builder-cation" class="ion-select" onchange="updateFormulaBuilder()"></select>
+                            </div>
+                            <div style="font-size: 32px; font-weight: 900; color: var(--accent-cyan); text-align: center;">➕</div>
+                            <div class="ion-select-box">
+                                <label data-i18n="lbl_anion">2. Negative Ion (Non-Metal / Atomic Group)</label>
+                                <select id="builder-anion" class="ion-select" onchange="updateFormulaBuilder()"></select>
+                            </div>
+                        </div>
+
+                        <div class="swap-steps-grid">
+                            <div class="swap-step-box">
+                                <div class="swap-step-num" data-i18n="step1_title">Step 1 • Write Symbols</div>
+                                <div class="swap-step-val" id="b-step-symbols">Na &nbsp; CO₃</div>
+                                <div style="font-size: 13px; color: var(--text-muted); font-weight: 700;" id="b-step-names">الصوديوم + كربونات</div>
+                            </div>
+                            <div class="swap-step-box">
+                                <div class="swap-step-num" data-i18n="step2_title">Step 2 • Valencies &amp; Simplify</div>
+                                <div class="swap-step-val" id="b-step-valencies" style="color: var(--accent-purple);">1 &nbsp; : &nbsp; 2</div>
+                                <div style="font-size: 13px; color: var(--text-muted); font-weight: 700;" id="b-step-ratio">أحادي التكافؤ و ثنائي التكافؤ</div>
+                            </div>
+                            <div class="swap-step-box">
+                                <div class="swap-step-num" data-i18n="step3_title">Step 3 • Swap Subscripts</div>
+                                <div class="swap-step-val" id="b-step-swap" style="color: var(--accent-amber);">Na₂ &nbsp; (CO₃)₁</div>
+                                <div style="font-size: 13px; color: var(--text-muted); font-weight: 700;" id="b-step-rule" data-i18n="step3_sub">Subscript 1 is omitted; polyatomic groups use parentheses</div>
+                            </div>
+                        </div>
+
+                        <div class="formula-result-banner">
+                            <div style="font-size: 12px; font-weight: 900; letter-spacing: 1px; color: var(--accent-green); margin-bottom: 6px;" data-i18n="final_compound_lbl">Final Balanced Chemical Formula</div>
+                            <div class="final-formula-text" id="b-final-formula">Na₂CO₃</div>
+                            <div class="final-compound-name" id="b-final-name">كربونات الصوديوم</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: THE TRAINING SECTION -->
+            <section id="view-training" class="app-section screen-animate">
+                
+                <!-- SUB-VIEW A: Exam Mode Hub (4 Exam Modes) -->
+                <div id="training-hub">
+                    <div class="section-header-bar">
+                        <div>
+                            <h2 class="section-title" data-i18n="train_title"><img class="site-icon" src="../../assets/icons/test.png" alt=""> Training &amp; Exam Hub</h2>
+                            <div class="section-subtitle" data-i18n="train_sub">Select one of the 4 specialized exam modes below. Complete all questions to receive your lab grade.</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-cards-grid" id="training-modes-grid">
+                        <!-- Mode 1: Only Multiple Choice (Valency) -->
+                        <div class="exam-mode-card">
+                            <div>
+                                <div class="exam-badge" style="background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);" data-i18n="m1_badge">Mode 01 • Multiple Choice</div>
+                                <h3 data-i18n="m1_title">Valency Mastery</h3>
+                                <p data-i18n="m1_desc">Rapid-fire multiple-choice exam testing Monovalent, Divalent, and Trivalent charges for Essential Elements &amp; Groups.</p>
+                                <ul class="exam-specs">
+                                    <li data-i18n="m1_s1"><img class="site-icon" src="../../assets/icons/report.png" alt=""> 15 Questions per exam</li>
+                                    <li data-i18n="m1_s2"><img class="site-icon" src="../../assets/icons/flash.png" alt=""> Valency MCQs Only (Keys 1, 2, 3)</li>
+                                    <li data-i18n="m1_s3"><img class="site-icon" src="../../assets/icons/target.png" alt=""> Core 9th-grade curriculum pool</li>
+                                </ul>
+                            </div>
+                            <button class="primary-btn" style="width: 100%;" onclick="launchExam('valency', 15)" data-i18n="m1_btn">Start Valency Exam <img class="site-icon" src="../../assets/icons/arrow.png" alt=""></button>
+                        </div>
+
+                        <!-- Mode 2: Only Symbol & Name -->
+                        <div class="exam-mode-card">
+                            <div>
+                                <div class="exam-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid #c084fc;" data-i18n="m2_badge">Mode 02 • Written Recall</div>
+                                <h3 data-i18n="m2_title">Symbols &amp; Names</h3>
+                                <p data-i18n="m2_desc">Pure typing exam covering Essential Elements and Atomic Groups. Convert names to symbols and symbols back to names.</p>
+                                <ul class="exam-specs">
+                                    <li data-i18n="m2_s1"><img class="site-icon" src="../../assets/icons/report.png" alt=""> 15 Questions per exam</li>
+                                    <li data-i18n="m2_s2">⌨️ Text Input Only (3 attempts each)</li>
+                                    <li data-i18n="m2_s3"><img class="site-icon" src="../../assets/icons/brain.png" alt=""> Typo-tolerant answers</li>
+                                </ul>
+                            </div>
+                            <button class="primary-btn" style="width: 100%;" onclick="launchExam('symbols_names', 15)" data-i18n="m2_btn">Start Written Exam <img class="site-icon" src="../../assets/icons/arrow.png" alt=""></button>
+                        </div>
+
+                        <!-- Mode 3: Mix of All (20 Questions) -->
+                        <div class="exam-mode-card">
+                            <div>
+                                <div class="exam-badge" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green);" data-i18n="m3_badge">Mode 03 • Core Simulation</div>
+                                <h3 data-i18n="m3_title">Comprehensive Mix</h3>
+                                <p data-i18n="m3_desc">Full 9th-grade core test combining symbols, names, and valencies across all Essential Elements and Atomic Groups.</p>
+                                <ul class="exam-specs">
+                                    <li data-i18n="m3_s1"><img class="site-icon" src="../../assets/icons/report.png" alt=""> 20 Questions per exam</li>
+                                    <li data-i18n="m3_s2"><img class="site-icon" src="../../assets/icons/shuffle.png" alt=""> Mix of All Question Types</li>
+                                    <li data-i18n="m3_s3"><img class="site-icon" src="../../assets/icons/trophy.png" alt=""> Core Lab Mastery certification</li>
+                                </ul>
+                            </div>
+                            <button class="primary-btn" style="width: 100%;" onclick="launchExam('mix', 20)" data-i18n="m3_btn">Start 20-Q Mix Exam <img class="site-icon" src="../../assets/icons/arrow.png" alt=""></button>
+                        </div>
+
+                        <!-- Mode 4: Advanced All-Elements Exam (25 Questions) -->
+                        <div class="exam-mode-card" style="border-color: rgba(245, 158, 11, 0.45);">
+                            <div>
+                                <div class="exam-badge" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border: 1px solid var(--accent-amber);" data-i18n="m4_badge">Mode 04 • Advanced Tier</div>
+                                <h3 data-i18n="m4_title">Advanced All-Elements</h3>
+                                <p data-i18n="m4_desc">The ultimate challenge! Tests all 30 elements and ions in the Advanced Exam Database, including variable-valency ions (iron, copper), non-metals, metalloids, and radioactive &amp; heavy metals.</p>
+                                <ul class="exam-specs">
+                                    <li data-i18n="m4_s1"><img class="site-icon" src="../../assets/icons/report.png" alt=""> 25 Questions per exam</li>
+                                    <li data-i18n="m4_s2"><img class="site-icon" src="../../assets/icons/earth.png" alt=""> Full 30-Item Advanced Database</li>
+                                    <li data-i18n="m4_s3"><img class="site-icon" src="../../assets/icons/fire.png" alt=""> Includes Tetra (4), Penta (5), Hexa (6) &amp; variable valency</li>
+                                </ul>
+                            </div>
+                            <button class="primary-btn" style="width: 100%; background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); box-shadow: 0 4px 0px #b45309, 0 8px 18px rgba(245, 158, 11, 0.25);" onclick="launchExam('advanced', 25)" data-i18n="m4_btn">Start Advanced Exam <img class="site-icon" src="../../assets/icons/fire.png" alt=""></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW B: Active Quiz Arena -->
+                <div id="quiz-arena-wrapper">
+                    <div class="quiz-card">
+                        <div class="progress-container">
+                            <div id="exam-progress-bar" class="progress-fill"></div>
+                        </div>
+
+                        <div class="top-bar">
+                            <button class="secondary-btn danger-btn" style="padding: 7px 14px;" onclick="abortExam()" data-i18n="btn_quit_exam"><img class="site-icon" src="../../assets/icons/wrong.png" alt=""> Quit Exam</button>
+                            <span id="exam-progress-text" class="tag">سؤال 1 / 15</span>
+                            <span id="question-category" style="font-weight: 800;">عنصر أساسي</span>
+                            <span id="streak-counter"><img class="site-icon" src="../../assets/icons/fire.png" alt=""> السلسلة: 0</span>
+                        </div>
+
+                        <div id="prompt-title" class="prompt-title">ما هو الرمز الكيميائي لـ:</div>
+                        <div id="question-name" class="question-text">...</div>
+
+                        <!-- Text Input (For Names & Symbols) -->
+                        <div id="text-input-row" class="text-input-row">
+                            <input type="text" id="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="اكتب إجابتك الكيميائية هنا...">
+                            <button id="submit-btn" class="primary-btn" style="padding: 16px 28px;" onclick="submitTextAnswer()" data-i18n="btn_submit">Submit</button>
+                        </div>
+
+                        <!-- Multiple Choice (For Valencies) -->
+                        <div id="mc-row" class="mc-row">
+                            <button class="mc-btn" data-val="Monovalent" onclick="processAnswer('Monovalent')">
+                                <span class="mc-label">أحادي التكافؤ (1)</span>
+                                <span class="key-hint">[اضغط 1]</span>
+                            </button>
+                            <button class="mc-btn" data-val="Divalent" onclick="processAnswer('Divalent')">
+                                <span class="mc-label">ثنائي التكافؤ (2)</span>
+                                <span class="key-hint">[اضغط 2]</span>
+                            </button>
+                            <button class="mc-btn" data-val="Trivalent" onclick="processAnswer('Trivalent')">
+                                <span class="mc-label">ثلاثي التكافؤ (3)</span>
+                                <span class="key-hint">[اضغط 3]</span>
+                            </button>
+                            <button class="mc-btn adv-mc-btn" data-val="Tetravalent" style="display: none;" onclick="processAnswer('Tetravalent')">
+                                <span class="mc-label">رباعي التكافؤ (4)</span>
+                                <span class="key-hint">[اضغط 4]</span>
+                            </button>
+                            <button class="mc-btn adv-mc-btn" data-val="Pentavalent" style="display: none;" onclick="processAnswer('Pentavalent')">
+                                <span class="mc-label">خماسي التكافؤ (5)</span>
+                                <span class="key-hint">[اضغط 5]</span>
+                            </button>
+                            <button class="mc-btn adv-mc-btn" data-val="Hexavalent" style="display: none;" onclick="processAnswer('Hexavalent')">
+                                <span class="mc-label">سداسي التكافؤ (6)</span>
+                                <span class="key-hint">[اضغط 6]</span>
+                            </button>
+                        </div>
+
+                        <div id="feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+                        
+                        <button id="next-btn" class="primary-btn" style="display: none; width: 100%; margin-top: 18px;" onclick="handleNextOrSubmit()">السؤال التالي <img class="site-icon" src="../../assets/icons/arrow-left.png" alt=""> (Enter)</button>
+                        <div id="hint-text" class="hint-text"><img class="site-icon" src="../../assets/icons/lightbulb.png" alt=""> نصيحة: اضغط <strong>Enter</strong> للإرسال.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3.5: MINI-GAME (تحدي فرط الشحنة - VALENCY REACTOR BLITZ) -->
+            <section id="view-minigame" class="app-section screen-animate">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="section-title" data-i18n="game_title"><img class="site-icon" src="../../assets/icons/joystick.png" alt=""> Valency Overcharge Blitz (Mini-Game)</h2>
+                        <div class="section-subtitle" data-i18n="game_sub">Keep the reactor stable for 60 seconds by matching the correct valency or symbol as fast as you can!</div>
+                    </div>
+                </div>
+
+                <div class="arcade-container" id="reactor-arcade-box">
+                    <!-- HUD Bar -->
+                    <div class="reactor-hud">
+                        <div class="hud-box">
+                            <div class="hud-label" data-i18n="hud_score">Current Score</div>
+                            <div class="hud-val" id="reactor-score">0</div>
+                        </div>
+                        <div class="hud-box">
+                            <div class="hud-label" data-i18n="hud_combo">Combo Multiplier</div>
+                            <div class="hud-val" id="reactor-combo" style="color: var(--accent-amber);">1x</div>
+                        </div>
+                        <div class="hud-box">
+                            <div class="hud-label" data-i18n="hud_time">Time / Shields</div>
+                            <div class="hud-val reactor-time-lives-val" id="reactor-time-lives" style="color: var(--accent-green);"><span id="reactor-time-text">60s</span><span id="reactor-lives-hearts" class="reactor-hearts"><img class="site-icon" src="../../assets/icons/heart.png" alt=""><img class="site-icon" src="../../assets/icons/heart.png" alt=""><img class="site-icon" src="../../assets/icons/heart.png" alt=""></span></div>
+                        </div>
+                        <div class="hud-box">
+                            <div class="hud-label" data-i18n="hud_best">High Score</div>
+                            <div class="hud-val" id="reactor-best" style="color: var(--accent-purple);">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Reactor Stability Bar -->
+                    <div class="progress-container" style="height: 12px; margin-bottom: 22px;">
+                        <div id="reactor-stability-bar" class="progress-fill" style="width: 100%;"></div>
+                    </div>
+
+                    <!-- Start / Game Over Overlay inside Reactor -->
+                    <div id="reactor-start-panel" class="reactor-core-stage">
+                        <div class="reactor-atom-orb">
+                            <div class="orb-symbol"><img src="../../assets/img/logo-128.png" width="56" height="56" alt="" style="border-radius:14px;display:block"></div>
+                        </div>
+                        <h3 id="reactor-menu-title" style="font-size: 28px; font-weight: 900; margin-bottom: 8px;" data-i18n="game_ready_title">Ready to Start Valency Overcharge?</h3>
+                        <p id="reactor-menu-desc" style="color: var(--text-muted); max-width: 560px; font-weight: 600; margin-bottom: 24px; line-height: 1.6;" data-i18n="game_ready_desc">Atoms and atomic groups will spawn rapidly. Pick the matching valency or formula before time runs out! Every 4 streak boosts your multiplier (2x, 4x, 8x).</p>
+                        <button class="primary-btn" onclick="startReactorGame()" id="reactor-launch-btn" data-i18n="btn_launch_reactor"><img class="site-icon" src="../../assets/icons/flash.png" alt=""> Start Overcharge Now (60s)</button>
+                    </div>
+
+                    <!-- Active Gameplay Stage -->
+                    <div id="reactor-play-stage" style="display: none;">
+                        <div class="reactor-core-stage" style="margin-bottom: 20px; padding: 26px 20px;">
+                            <div class="reactor-subprompt" id="reactor-q-type">حدّد التكافؤ الصحيح لـ:</div>
+                            <div class="reactor-atom-orb" id="reactor-orb">
+                                <div class="orb-symbol" id="reactor-orb-sym">Na⁺</div>
+                            </div>
+                            <div class="reactor-prompt" id="reactor-q-title">الصوديوم (Na)</div>
+                            <div id="reactor-live-feedback" class="feedback-msg" role="status" aria-live="polite" style="min-height: 24px; margin-top: 8px; font-size: 16px;"></div>
+                        </div>
+
+                        <!-- 4 Fast Choices -->
+                        <div class="reactor-choices-grid" id="reactor-choices"></div>
+
+                        <!-- 3 Tactical Lab Power-Ups -->
+                        <div class="powerups-bar">
+                            <button id="pwr-freeze" class="powerup-btn pwr-freeze" onclick="useReactorPowerup('freeze')"><img class="site-icon" src="../../assets/icons/freezing.png" alt=""> <span data-i18n="pwr_freeze_lbl">Liquid Nitrogen (+7s)</span></button>
+                            <button id="pwr-hint" class="powerup-btn pwr-hint" onclick="useReactorPowerup('hint')"><img class="site-icon" src="../../assets/icons/lightbulb.png" alt=""> <span data-i18n="pwr_hint_lbl">Spectrometer (50/50)</span></button>
+                            <button id="pwr-double" class="powerup-btn pwr-double" onclick="useReactorPowerup('double')"><img class="site-icon" src="../../assets/icons/flash.png" alt=""> <span data-i18n="pwr_double_lbl">Overcharge (2x Points)</span></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: THE STUDY TIMER SECTION -->
+            <section id="view-pomodoro" class="app-section screen-animate">
+                <div class="section-header-bar">
+                    <div>
+                        <h2 class="section-title" data-i18n="pomo_title"><img class="site-icon" src="../../assets/icons/stopwatch.png" alt=""> Customizable Study Timer</h2>
+                        <div class="section-subtitle" data-i18n="pomo_sub">Stay sharp with structured study intervals. The timer keeps running even while you take exams.</div>
+                    </div>
+                </div>
+
+                <div class="pomo-layout">
+                    <!-- Left: Active Timer Display -->
+                    <div class="pomo-timer-card" id="pomo-main-card">
+                        <div class="pomo-modes">
+                            <button id="pomo-tab-focus" class="pomo-mode-btn active" onclick="switchPomoPhase('focus')" data-i18n="pomo_focus_btn"><img class="site-icon" src="../../assets/icons/brain.png" alt=""> Focus Session</button>
+                            <button id="pomo-tab-short" class="pomo-mode-btn" onclick="switchPomoPhase('short')" data-i18n="pomo_short_btn">☕ Short Break</button>
+                            <button id="pomo-tab-long" class="pomo-mode-btn" onclick="switchPomoPhase('long')" data-i18n="pomo_long_btn"><img class="site-icon" src="../../assets/icons/battery.png" alt=""> Long Break</button>
+                        </div>
+
+                        <div id="pomo-status-label" style="font-size: 14px; font-weight: 800; color: var(--accent-cyan); letter-spacing: 1px;">مستعد للتركيز</div>
+                        <div id="pomo-clock-display" class="pomo-clock">25:00</div>
+
+                        <div class="progress-container" style="max-width: 420px; margin: 0 auto 20px;">
+                            <div id="pomo-progress-bar" class="progress-fill" style="width: 100%;"></div>
+                        </div>
+
+                        <div style="font-size: 15px; color: var(--text-muted); font-weight: 700;">
+                            <span data-i18n="pomo_completed_lbl">Completed Focus Sessions:</span> <strong id="pomo-session-count" style="color: var(--text-main);">0</strong>
+                        </div>
+
+                        <div class="pomo-controls">
+                            <button id="pomo-start-btn" class="primary-btn" onclick="togglePomoTimer()"><img class="site-icon" src="../../assets/icons/play.png" alt=""> بدء المؤقت</button>
+                            <button class="secondary-btn" onclick="resetPomoTimer()" data-i18n="pomo_reset_btn"><img class="site-icon" src="../../assets/icons/restart.png" alt=""> Reset</button>
+                            <button class="secondary-btn" onclick="skipPomoPhase()" data-i18n="pomo_skip_btn"><img class="site-icon" src="../../assets/icons/skip.png" alt=""> Skip Phase</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Complete Customization Panel -->
+                    <div class="pomo-settings-card">
+                        <h3 style="font-size: 22px; font-weight: 900; margin-bottom: 6px;" data-i18n="pomo_cust_title"><img class="site-icon" src="../../assets/icons/gear.png" alt=""> Timer Customization</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); font-weight: 600;" data-i18n="pomo_cust_sub">Tailor your study and rest intervals (in minutes).</p>
+
+                        <div class="pomo-settings-grid">
+                            <div class="pomo-field">
+                                <label data-i18n="pomo_lbl_f">Focus Duration (Min)</label>
+                                <input type="number" id="set-focus-min" min="1" max="120" value="25">
+                            </div>
+                            <div class="pomo-field">
+                                <label data-i18n="pomo_lbl_s">Short Break (Min)</label>
+                                <input type="number" id="set-short-min" min="1" max="30" value="5">
+                            </div>
+                            <div class="pomo-field">
+                                <label data-i18n="pomo_lbl_l">Long Break (Min)</label>
+                                <input type="number" id="set-long-min" min="1" max="60" value="15">
+                            </div>
+                            <div class="pomo-field">
+                                <label data-i18n="pomo_lbl_int">Long Break After (Sessions)</label>
+                                <input type="number" id="set-long-interval" min="1" max="10" value="4">
+                            </div>
+                        </div>
+
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="set-auto-start">
+                            <span data-i18n="pomo_auto_lbl">Auto-start next phase when timer hits 00:00</span>
+                        </label>
+
+                        <button class="primary-btn" style="width: 100%; font-size: 16px; padding: 14px;" onclick="savePomoSettings()" data-i18n="pomo_save_btn"><img class="site-icon" src="../../assets/icons/diskette.png" alt=""> Save &amp; Apply Settings</button>
+                        <div id="pomo-save-msg" class="feedback-msg feedback-correct" style="font-size: 14px; min-height: 20px; margin-top: 10px;"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- WORKSPACE OFFICIAL FOOTER -->
+        <footer class="site-footer" style="max-width: 1268px; margin: 10px auto 30px;">
+            <div id="workspace-copyright-text">© 2026 كميولوجي (Chemology) — جميع الحقوق محفوظة.</div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span data-i18n="footer_support_lbl">Questions &amp; Technical Support:</span>
+                <a href="mailto:thefalconytt@gmail.com" class="footer-support-link">thefalconytt@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- EXAM RESULTS POPUP MODAL -->
+    <div id="exam-results-modal" role="dialog" aria-modal="true" aria-labelledby="res-grade-title">
+        <div class="results-card screen-animate">
+            <div class="lab-badge" id="res-exam-type">اكتمل الاختبار</div>
+            <h2 style="font-size: 34px; font-weight: 900; margin-bottom: 6px;" id="res-grade-title">أداء ممتاز! <img class="site-icon" src="../../assets/icons/trophy.png" alt=""></h2>
+            <p style="color: var(--text-muted); font-weight: 600; font-size: 15px;" id="res-subtitle" data-i18n="res_sub">Here is your performance breakdown:</p>
+
+            <div class="results-score-circle">
+                <div class="big-pct" id="res-pct">100%</div>
+                <div class="raw-fraction" id="res-fraction">15 / 15 صحيحة</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-around; background: var(--bg-card); padding: 16px; border-radius: 16px; margin-bottom: 25px; border: 1px solid var(--border-subtle);">
+                <div>
+                    <div style="font-size: 22px; font-weight: 900; color: #10b981;" id="res-correct-count">15</div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;" data-i18n="res_passed">Passed</div>
+                </div>
+                <div>
+                    <div style="font-size: 22px; font-weight: 900; color: #ef4444;" id="res-wrong-count">0</div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;" data-i18n="res_missed">Missed</div>
+                </div>
+                <div>
+                    <div style="font-size: 22px; font-weight: 900; color: var(--accent-cyan);" id="res-best-streak">15</div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;" data-i18n="res_streak">Session Streak</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="secondary-btn" style="flex: 1; min-width: 140px; padding: 15px;" onclick="closeResultsToHub()" data-i18n="res_btn_hub"><img class="site-icon" src="../../assets/icons/house.png" alt=""> Training Hub</button>
+                <button class="primary-btn" style="flex: 1; min-width: 140px; padding: 15px; font-size: 16px;" onclick="retakeCurrentExam()" data-i18n="res_btn_retake"><img class="site-icon" src="../../assets/icons/restart.png" alt=""> Retake Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SPOTLIGHT TUTORIAL OVERLAY -->
+    <div id="tutorial-overlay">
+        <div id="tutorial-spotlight"></div>
+        <div id="tutorial-popover">
+            <div class="tut-top-row">
+                <span class="tut-step-badge" id="tut-step-badge">خطوة 1 / 9</span>
+                <button class="tut-skip-btn" id="tut-skip-btn" onclick="endTutorial()">تخطي الجولة <img class="site-icon" src="../../assets/icons/wrong.png" alt=""></button>
+            </div>
+            <div class="tut-title" id="tut-title">مرحباً بك في كميولوجي!</div>
+            <div class="tut-desc" id="tut-desc">لنتعرف في 30 ثانية على أدواتك التفاعلية لإتقان الكيمياء.</div>
+            <div class="tut-footer">
+                <div class="tut-dots" id="tut-dots"></div>
+                <div class="tut-nav-btns">
+                    <button class="secondary-btn" id="tut-prev-btn" style="padding: 9px 14px; font-size: 13px;" onclick="prevTutorialStep()"><img class="site-icon" src="../../assets/icons/arrow.png" alt=""> السابق</button>
+                    <button class="tut-btn-next" id="tut-next-btn" onclick="nextTutorialStep()">التالي <img class="site-icon" src="../../assets/icons/arrow-left.png" alt=""></button>
+                </div>
+            </div>
+        </div>
+
+<script src="../../assets/js/common.js?v=38437d38"></script>
+<script src="../../assets/js/app/01-i18n.js?v=38437d38"></script>
+<script src="../../assets/js/app/02-curriculum-data.js?v=38437d38"></script>
+<script src="../../assets/js/app/03-state-and-session.js?v=38437d38"></script>
+<script src="../../assets/js/app/04-navigation-dashboard.js?v=38437d38"></script>
+<script src="../../assets/js/app/05-study-tables-flashcards.js?v=38437d38"></script>
+<script src="../../assets/js/app/06-formula-builder.js?v=38437d38"></script>
+<script src="../../assets/js/app/07-exam-engine.js?v=38437d38"></script>
+<script src="../../assets/js/app/08-reactor-game.js?v=38437d38"></script>
+<script src="../../assets/js/app/09-study-timer.js?v=38437d38"></script>
+<script src="../../assets/js/app/10-tutorial.js?v=38437d38"></script>
+<script src="../../assets/js/app/11-boot.js?v=38437d38"></script>
+<script src="../../assets/js/app/12-input-events.js?v=38437d38"></script>
+<script src="../../assets/js/app/13-accessibility.js?v=38437d38"></script>
+</body>
+</html>

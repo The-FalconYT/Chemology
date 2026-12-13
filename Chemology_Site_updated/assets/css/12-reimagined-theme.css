@@ -1,0 +1,401 @@
+/* =====================================================================
+   12 — REIMAGINED: "charged lab" theme. Loaded last. It retints the shared
+   tokens (so every page inherits them) and adds light, glass and motion.
+   Palette: void #07080f · panel #0f1126 · electron cyan #25e8ff
+            charge magenta #ff3d8b · valence yellow #ffd93d · ion violet #7c5cff
+   ===================================================================== */
+:root {
+    color-scheme: dark;
+    --bg-main: #07080f; --bg-surface: rgba(14, 16, 36, 0.72); --bg-card: #12142b; --bg-input: #0a0b18; --panel: #0f1126;
+    --border-color: rgba(37, 232, 255, 0.28); --border-subtle: #262a55;
+    --text-main: #eef1ff; --text-muted: #9aa0c6;
+    --accent-cyan: #25e8ff; --accent-green: #3dffa8; --accent-purple: #a78bfa;
+    --accent-amber: #ffd93d; --accent-red: #ff4d6d; --accent-pink: #ff3d8b;
+    --grid-line: rgba(130, 140, 255, 0.05); --float-color: rgba(37, 232, 255, 0.12);
+    --shadow-main: 0 28px 70px rgba(2, 3, 14, 0.7);
+    --shadow-card-3d: 0 18px 50px rgba(2, 3, 14, 0.6);
+    --shadow-btn-3d: 0 0 0 rgba(0, 0, 0, 0);
+    --glow-c: 0 0 24px rgba(37, 232, 255, 0.35); --glow-m: 0 0 24px rgba(255, 61, 139, 0.32);
+    --edge: linear-gradient(135deg, rgba(37, 232, 255, .6), rgba(124, 92, 255, .28) 48%, rgba(255, 61, 139, .5));
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.light-theme, body.light-theme {
+    color-scheme: only light;
+    --bg-main: #f1f2fb; --bg-surface: rgba(255, 255, 255, 0.8); --bg-card: #ffffff; --bg-input: #ffffff; --panel: #ffffff;
+    --border-color: rgba(79, 70, 229, 0.28); --border-subtle: #d5d8ee;
+    --text-main: #12142b; --text-muted: #505678;
+    --grid-line: rgba(79, 70, 229, 0.06); --float-color: rgba(79, 70, 229, 0.10);
+    --shadow-main: 0 18px 44px rgba(40, 44, 110, 0.12); --shadow-card-3d: 0 12px 32px rgba(40, 44, 110, 0.12);
+    --glow-c: 0 0 22px rgba(3, 105, 161, 0.22); --glow-m: 0 0 22px rgba(190, 24, 93, 0.2);
+    --edge: linear-gradient(135deg, rgba(3, 105, 161, .5), rgba(109, 40, 217, .25) 48%, rgba(190, 24, 93, .4));
+}
+
+/* ---- ambient light: three coloured glows + faint grid + a soft light that follows the pointer ---- */
+html body {
+    background:
+        radial-gradient(60vw 50vh at 10% -8%, rgba(37, 232, 255, .15), transparent 62%),
+        radial-gradient(50vw 45vh at 96% 6%, rgba(255, 61, 139, .12), transparent 62%),
+        radial-gradient(70vw 60vh at 50% 118%, rgba(124, 92, 255, .18), transparent 62%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        var(--bg-main);
+    background-attachment: fixed;
+}
+html.light-theme body, body.light-theme {
+    background:
+        radial-gradient(60vw 50vh at 10% -8%, rgba(3, 105, 161, .10), transparent 62%),
+        radial-gradient(50vw 45vh at 96% 6%, rgba(190, 24, 93, .07), transparent 62%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        var(--bg-main);
+    background-attachment: fixed;
+}
+.ambient-light {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: screen;
+    background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 28%), rgba(37, 232, 255, .10), transparent 70%);
+}
+html.light-theme .ambient-light { display: none; }
+.floating-chem { text-shadow: 0 0 18px currentColor; }
+::selection { background: rgba(255, 61, 139, .4); color: #fff; }
+* { scrollbar-width: thin; scrollbar-color: #3a3f7a transparent; }
+:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+
+/* ---- glass top bar ---- */
+.site-topbar {
+    background: linear-gradient(180deg, rgba(7, 8, 15, .85), rgba(7, 8, 15, .5));
+    -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, rgba(37, 232, 255, .45), rgba(255, 61, 139, .4), transparent) 1;
+}
+html.light-theme .site-topbar { background: linear-gradient(180deg, rgba(241, 242, 251, .92), rgba(241, 242, 251, .6)); }
+.top-brand span { font-weight: 800; text-shadow: 0 0 20px rgba(37, 232, 255, .45); }
+
+/* flat single-color control icons (play/pause/skip/restart): recolor for dark/light theme */
+.site-icon[src$="/play.png"], .site-icon[src$="/pause.png"], .site-icon[src$="/skip.png"], .site-icon[src$="/restart.png"] {
+    filter: brightness(0) saturate(100%);
+}
+html:not(.light-theme) .site-icon[src$="/play.png"],
+html:not(.light-theme) .site-icon[src$="/pause.png"],
+html:not(.light-theme) .site-icon[src$="/skip.png"],
+html:not(.light-theme) .site-icon[src$="/restart.png"] {
+    filter: invert(1) brightness(1.15);
+}
+html.light-theme .top-brand span { text-shadow: none; }
+
+/* ---- panels: opaque fill + gradient edge, a spotlight that follows the pointer inside ---- */
+.hero-main-card, .goal-card, .feature-mini-card, .step-card, .faq-list details {
+    border: 1px solid transparent; border-radius: 20px;
+    background:
+        radial-gradient(240px circle at var(--px, -400px) var(--py, -400px), var(--spot, rgba(37, 232, 255, .13)), transparent 70%) padding-box,
+        linear-gradient(var(--panel), var(--panel)) padding-box,
+        var(--edge) border-box;
+    box-shadow: var(--shadow-card-3d);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.hero-main-card { border-radius: 28px; box-shadow: var(--shadow-main), 0 0 90px -30px rgba(124, 92, 255, .55); }
+.feature-mini-card:nth-child(1) { --tint: var(--accent-pink); }
+.feature-mini-card:nth-child(2) { --tint: var(--accent-cyan); }
+.feature-mini-card:nth-child(3) { --tint: var(--accent-purple); }
+.feature-mini-card:nth-child(4) { --tint: var(--accent-amber); }
+.feature-mini-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-3d), 0 0 40px -10px var(--tint, var(--accent-cyan)); }
+.feature-mini-card .f-icon {
+    display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; font-size: 1.5rem;
+    background: var(--bg-input); border: 1px solid var(--border-subtle); box-shadow: var(--glow-c);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+    .feature-mini-card .f-icon {
+        border-color: color-mix(in srgb, var(--tint, var(--accent-cyan)) 55%, transparent);
+        box-shadow: inset 0 0 18px color-mix(in srgb, var(--tint, var(--accent-cyan)) 20%, transparent), 0 0 22px -4px color-mix(in srgb, var(--tint, var(--accent-cyan)) 55%, transparent);
+    }
+}
+.faq-list details[open] { box-shadow: var(--shadow-card-3d), var(--glow-c); }
+.faq-list summary { cursor: pointer; }
+.step-num {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 800;
+    background: var(--bg-input); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); box-shadow: var(--glow-c);
+}
+
+/* ---- hero: badge, headline, one staged entrance ---- */
+.lab-badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(37, 232, 255, .08); border: 1px solid rgba(37, 232, 255, .35); color: var(--accent-cyan);
+    text-transform: none; letter-spacing: 0;
+}
+.lab-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); animation: chargePulse 2.4s ease-in-out infinite; }
+.hero-main-card h1 { font-weight: 900; line-height: 1.12; text-wrap: balance; text-shadow: 0 0 40px rgba(124, 92, 255, .35); }
+html.light-theme .hero-main-card h1 { text-shadow: none; }
+html[lang="en"] .hero-main-card h1 { letter-spacing: -.02em; }
+.hero-main-card > * { animation: rise .8s var(--ease) backwards; }
+.hero-main-card > :nth-child(2) { animation-delay: .08s; } .hero-main-card > :nth-child(3) { animation-delay: .16s; }
+.hero-main-card > :nth-child(4) { animation-delay: .3s; } .hero-main-card > :nth-child(5) { animation-delay: .4s; }
+.hero-main-card > :nth-child(6) { animation-delay: .5s; } .hero-main-card > :nth-child(7) { animation-delay: .6s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+@keyframes chargePulse { 50% { opacity: .35; transform: scale(.7); } }
+@keyframes lightUp { 0% { transform: scale(.7); filter: brightness(2.2); } 100% { transform: none; filter: none; } }
+
+/* ---- live formula demo: ions slide together, charges cancel, the compound lights up ---- */
+.formula-demo { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 28px auto 6px; min-height: 78px; direction: ltr; font-weight: 800; font-size: clamp(1.05rem, 4.6vw, 1.7rem); }
+.ion { display: inline-flex; align-items: flex-start; padding: .5em .75em; border-radius: 14px; background: var(--bg-input); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); box-shadow: var(--glow-c); transition: transform .7s var(--ease), opacity .5s; }
+.ion-b { border-color: var(--accent-pink); color: var(--accent-pink); box-shadow: var(--glow-m); }
+.ion sup, .ion sub { font-size: .55em; line-height: 1; margin-inline-start: 2px; }
+.ion-f { border-color: var(--accent-amber); color: var(--accent-amber); box-shadow: 0 0 30px rgba(255, 217, 61, .4); opacity: 0; transform: scale(.8); transition: none; }
+.fd-op, .fd-arrow { color: var(--text-muted); transition: opacity .4s; }
+.fd-note { margin: 6px 0 22px; color: var(--text-muted); font-size: .95rem; text-align: center; }
+
+/* ---- buttons & inputs ---- */
+#hero-start-btn {
+    background: linear-gradient(135deg, #25e8ff, #7c5cff 55%, #ff3d8b); color: #06070f; font-weight: 800; border: 0; border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 10px 30px -8px rgba(124, 92, 255, .7), 0 0 36px -6px rgba(37, 232, 255, .5);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s;
+}
+#hero-start-btn:hover { transform: translateY(-2px); filter: saturate(1.15) brightness(1.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3), 0 14px 38px -8px rgba(124, 92, 255, .85), 0 0 48px -4px rgba(37, 232, 255, .6); }
+.primary-btn:active { transform: scale(.98); }
+.secondary-btn { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 12px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.secondary-btn:hover { border-color: var(--accent-cyan); box-shadow: var(--glow-c); transform: translateY(-1px); }
+input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+    border-color: var(--accent-cyan) !important; outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 232, 255, .18), 0 0 24px rgba(37, 232, 255, .18) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .ambient-light { display: none; }
+}
+
+/* =====================================================================
+   v2 — fonts, split landing hero, formula stage, scroll reveal, calmer buttons, drawer footer
+   ===================================================================== */
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('../fonts/jakarta-var.woff') format('woff'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Fira Code'; src: url('../fonts/firacode-var.woff') format('woff'); font-weight: 300 700; font-display: block; }
+@font-face { font-family: 'Recombo NBP Square'; src: url('../fonts/recombo-nbp-square.woff') format('woff'); font-weight: 400; font-display: block; }   /* brand wordmark font (Latin only, freeware) */
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../fonts/plexar-regular.woff') format('woff'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../fonts/plexar-medium.woff') format('woff'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../fonts/plexar-semibold.woff') format('woff'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; src: url('../fonts/plexar-bold.woff') format('woff'); font-weight: 700 900; font-display: block; }
+:root { --font-ui: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; --font-mono: 'Fira Code', ui-monospace, Consolas, monospace; --spot: rgba(37, 232, 255, .13); }
+html[lang="ar"] { --font-ui: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif; }
+html.light-theme { --spot: rgba(79, 70, 229, .06); }
+* { font-family: var(--font-ui); }
+/* Fira Code: chemical formulas, ion charges, symbols, timers, counters (fixed-width digits = no jitter while counting down) */
+.ion, .formula-demo, .pomo-clock, .fc-big-symbol, .fc-ion-pill, .fc-charge, .symbol-pill, .orb-symbol, .final-formula-text, .formula-result-banner, .ion-select-box,
+.hud-val, .results-score-circle, .raw-fraction, #exam-progress-text, #fc-counter-badge, #fc-back-counter, #reactor-time-lives {
+    font-family: var(--font-mono); font-feature-settings: "calt" 0; font-variant-numeric: tabular-nums;
+}
+
+/* ---- calmer buttons: only the hero CTA keeps the gradient ---- */
+.primary-btn { background: #242852; color: #eef1ff; border: 1px solid #3a3f7a; border-radius: 12px; font-weight: 700; box-shadow: none; filter: none; transition: background .2s, border-color .2s, transform .2s var(--ease); }
+.primary-btn:hover { background: #2f3468; border-color: var(--accent-cyan); transform: translateY(-1px); filter: none; box-shadow: none; }
+html.light-theme .primary-btn { background: #12142b; color: #fff; border-color: #12142b; }
+html.light-theme .primary-btn:hover { background: #232650; border-color: #232650; }
+html .primary-btn.set-danger-save { background: var(--accent-red); border-color: var(--accent-red); color: #fff; }
+#hero-start-btn { padding: 15px 30px; font-size: 1.05rem; }
+
+/* ---- drawer: log out sits alone at the bottom ---- */
+.drawer-foot { flex: none; padding: 12px 14px 14px; border-top: 1px solid var(--border-subtle); }
+.drawer-foot .drawer-item { width: 100%; justify-content: center; gap: 10px; padding: 12px; border-radius: 12px; font-weight: 700; color: var(--accent-red); background: rgba(255, 77, 109, .08); border: 1px solid rgba(255, 77, 109, .4); }
+.drawer-foot .drawer-item:hover, .drawer-foot .drawer-item:focus-visible { background: var(--accent-red); border-color: var(--accent-red); color: #fff; }
+
+/* ---- landing: wide split hero ---- */
+#hero-screen { max-width: 1320px; }
+#Onboarding-wrapper { padding-inline: clamp(16px, 4vw, 56px); }
+.hero-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 72px); align-items: center; min-height: calc(100vh - 150px); padding: 24px 0 48px; text-align: start; }
+.hero-copy { text-align: start; }
+.hero-copy > * { animation: rise .8s var(--ease) backwards; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; } .hero-copy > :nth-child(3) { animation-delay: .18s; }
+.hero-copy > :nth-child(4) { animation-delay: .3s; } .hero-copy > :nth-child(5) { animation-delay: .42s; }
+html[lang="en"] #hero-screen .hero-copy h1 { font-family: 'Recombo NBP Square', var(--font-ui); font-weight: 400; font-synthesis: none; letter-spacing: .01em; }
+#hero-screen .hero-copy h1 {
+    font-size: clamp(2.6rem, 6.2vw, 5.2rem); line-height: 1.04; font-weight: 800; margin: 18px 0 20px; text-align: start; text-shadow: none;
+    background: linear-gradient(120deg, var(--text-main) 35%, var(--accent-cyan) 130%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+#hero-screen .hero-lead { font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.75; color: var(--text-muted); max-width: 34em; margin: 0 0 30px; text-align: start; }
+#hero-screen .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-start; margin: 0; }
+#hero-screen .hero-trust-strip { display: flex; justify-content: flex-start; margin-top: 26px; padding: 0; border: 0; }
+
+/* ---- the stage: a big live formula ---- */
+.hero-stage {
+    position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1 / 1; max-height: 600px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: clamp(18px, 4vw, 44px);
+    border: 1px solid transparent; border-radius: 36px;
+    background:
+        radial-gradient(240px circle at var(--px, -400px) var(--py, -400px), var(--spot), transparent 70%) padding-box,
+        radial-gradient(70% 60% at 50% 38%, rgba(124, 92, 255, .22), transparent 70%) padding-box,
+        linear-gradient(var(--panel), var(--panel)) padding-box, var(--edge) border-box;
+    box-shadow: var(--shadow-main), 0 0 120px -30px rgba(124, 92, 255, .6);
+    animation: stageIn 1s var(--ease) .25s backwards;
+}
+@keyframes stageIn { from { opacity: 0; transform: translateY(24px) scale(.94); filter: blur(10px); } }
+@keyframes spin { to { rotate: 360deg; } }
+.orbit { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px dashed rgba(37, 232, 255, .28); pointer-events: none; animation: spin 46s linear infinite; }
+.orbit.o1 { width: 78%; aspect-ratio: 1; }
+.orbit.o2 { width: 108%; aspect-ratio: 1; border-color: rgba(255, 61, 139, .24); animation-duration: 70s; animation-direction: reverse; }
+.orbit::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 14px 3px var(--accent-cyan); }
+.orbit.o2::after { background: var(--accent-pink); box-shadow: 0 0 14px 3px var(--accent-pink); }
+.formula-demo, .fd-note { position: relative; z-index: 1; }
+.formula-demo {
+    display: grid; grid-template-columns: auto auto auto; grid-template-areas: "a op b" "ar ar ar" "f f f"; justify-items: center; align-items: center;
+    gap: .35em .5em; margin: 0; min-height: 0; font-size: clamp(1.1rem, 3.4vw, 2.2rem); font-size: clamp(1.1rem, 7.4cqw, 2.7rem);
+}
+.formula-demo .ion { font-weight: 600; }
+.ion-a { grid-area: a; } .fd-op { grid-area: op; } .ion-b { grid-area: b; }
+.fd-arrow { grid-area: ar; transform: rotate(90deg); font-size: .9em; }
+.ion-f { grid-area: f; font-size: 1.9em; padding: .3em .7em; }
+.fd-note { margin: 0; font-size: .95rem; text-align: center; }
+
+/* ---- scroll reveal (class .rv is added by landing.js only when it can run) ---- */
+.rv [data-rv] { opacity: 0; transform: translateY(28px) scale(.97); transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s); }
+.rv [data-rv].in { opacity: 1; transform: none; }
+.faq-list { max-width: 880px; margin-inline: auto; }
+
+@media (max-width: 980px) {
+    .hero-split { grid-template-columns: 1fr; min-height: 0; padding-top: 8px; }
+    .hero-stage { aspect-ratio: auto; min-height: 430px; max-height: none; }
+}
+
+/* ---- v3: the formula animation as one smooth state machine: out -> in -> join -> merge ---- */
+.formula-demo .ion { transition: transform .9s var(--ease), opacity .7s ease, filter .7s ease; will-change: transform, opacity; }
+.formula-demo .ion-f { transition: transform 1s var(--ease), opacity .8s ease, filter .8s ease; }
+.formula-demo .fd-op, .formula-demo .fd-arrow { transition: opacity .6s ease; }
+.formula-demo[data-s="out"] .ion-a { opacity: 0; transform: translateX(-1.6em); }
+.formula-demo[data-s="out"] .ion-b { opacity: 0; transform: translateX(1.6em); }
+.formula-demo[data-s="out"] .ion-f { opacity: 0; transform: translateY(.4em) scale(.92); filter: blur(6px); }
+.formula-demo[data-s="out"] .fd-op, .formula-demo[data-s="out"] .fd-arrow { opacity: 0; }
+.formula-demo[data-s="in"] .ion-a, .formula-demo[data-s="in"] .ion-b { opacity: 1; transform: none; }
+.formula-demo[data-s="in"] .ion-f { opacity: 0; transform: translateY(.4em) scale(.92); filter: blur(6px); }
+.formula-demo[data-s="in"] .fd-op { opacity: 1; } .formula-demo[data-s="in"] .fd-arrow { opacity: 0; }
+.formula-demo[data-s="join"] .ion-a { opacity: 1; transform: translateX(.5em); }
+.formula-demo[data-s="join"] .ion-b { opacity: 1; transform: translateX(-.5em); }
+.formula-demo[data-s="join"] .ion-f { opacity: 0; transform: translateY(.4em) scale(.92); filter: blur(6px); }
+.formula-demo[data-s="join"] .fd-op { opacity: 1; } .formula-demo[data-s="join"] .fd-arrow { opacity: 1; }
+.formula-demo[data-s="merge"] .ion-a { opacity: 0; transform: translateX(.9em) scale(.6); filter: blur(8px); }
+.formula-demo[data-s="merge"] .ion-b { opacity: 0; transform: translateX(-.9em) scale(.6); filter: blur(8px); }
+.formula-demo[data-s="merge"] .ion-f { opacity: 1; transform: none; filter: none; transition-delay: .25s; animation: glowBreath 2.8s ease-in-out 1.2s infinite; }
+.formula-demo[data-s="merge"] .fd-op, .formula-demo[data-s="merge"] .fd-arrow { opacity: 0; }
+@keyframes glowBreath { 50% { box-shadow: 0 0 46px rgba(255, 217, 61, .55); } }
+
+/* ---- v4: one row - the ions glide toward the centre and melt into the compound in the same spot ---- */
+.formula-demo { grid-template-areas: "a op b"; gap: .5em; font-size: clamp(1.1rem, 3.4vw, 2.2rem); font-size: clamp(1.1rem, 8.2cqw, 3.3rem); }
+.formula-demo .ion-f { grid-area: 1 / 1 / 2 / 4; }
+.formula-demo[data-s="join"] .ion-a { transform: translateX(1.2em); }
+.formula-demo[data-s="join"] .ion-b { transform: translateX(-1.2em); }
+.formula-demo[data-s="join"] .fd-op { opacity: 0; }
+.formula-demo[data-s="merge"] .ion-a { transform: translateX(2.4em) scale(.5); }
+.formula-demo[data-s="merge"] .ion-b { transform: translateX(-2.4em) scale(.5); }
+
+/* ---- v5: the universal font rule above also hits child tags; let monospace blocks pass their font down ---- */
+.ion *, .formula-demo *, .pomo-clock *, .fc-big-symbol *, .fc-ion-pill *, .fc-charge *, .symbol-pill *, .orb-symbol *, .final-formula-text *, .formula-result-banner *, .ion-select-box *, .hud-val *, .results-score-circle *, .raw-fraction * { font-family: inherit; }
+
+/* icon pack (replaces emoji) */
+.site-icon { height: 1.05em; width: 1.05em; object-fit: contain; vertical-align: -0.17em; display: inline-block; margin: 0 .08em; }
+/* Brand wordmark font: Recombo NBP Square. Every English "Chemology" shown as a title / logo uses it:
+   navbar, drawer, login/signup/legal brand, workspace header, landing h1, and any title that contains the word inside a
+   <span class="brand-word"> (login heading, tour welcome title, gateway page). The Arabic name keeps IBM Plex Sans Arabic (the font has no Arabic glyphs). */
+html[lang="en"] .top-brand span, html[lang="en"] .auth-brand, html[lang="en"] .auth-brand span, html[lang="en"] .auth-aside-brand, html[lang="en"] .auth-aside-brand span,
+html[lang="en"] #workspace-brand-title, .brand-word { font-family: 'Recombo NBP Square', var(--font-ui); font-weight: 400; font-synthesis: none; letter-spacing: .02em; }
+
+/* Black-line icon (user-edit) turns white on the dark theme so it stays visible. (color-palete is a coloured icon: left as is) */
+html:not(.light-theme) img.site-icon[src$="/user-edit.png"] { filter: invert(1); }
+
+/* Icon sizes matched to their containers (scale with the container's font-size so they stay proportional on mobile) */
+.set-rail-link span[aria-hidden] .site-icon { width: 1.3em; height: 1.3em; margin: 0; vertical-align: 0; }   /* settings sidebar tiles */
+.quick-ico .site-icon { width: 1.25em; height: 1.25em; margin: 0; vertical-align: 0; }                      /* dashboard "Jump back in" tiles */
+
+/* =====================================================================
+   v6 (Detailed Review 2026-10-31) - ordered, slow landing animations + purple compound
+   Sequence: hero copy slides in -> formula stage slides in from the opposite side -> (on scroll) "how to start" cards one by one
+             -> mission box + 4 feature cards one by one -> FAQ heading + questions one by one. Timing lives in landing.js (STEP, HERO_MS).
+   Keep the durations here in sync with HERO_COPY_MS / HERO_STAGE_* in landing.js.
+   ===================================================================== */
+html[dir="rtl"] { --copy-from: 120px; --stage-from: -120px; }   /* Arabic: text enters from the right, the formula box from the left */
+html[dir="ltr"] { --copy-from: -120px; --stage-from: 120px; }   /* English: mirrored */
+#Onboarding-wrapper { overflow-x: clip; }
+@keyframes heroCopyIn { from { opacity: 0; transform: translateX(var(--copy-from)); } to { opacity: 1; transform: none; } }
+@keyframes heroStageIn { from { opacity: 0; transform: translateX(var(--stage-from)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * { animation: none; }                                   /* the whole title area moves as one piece */
+    .hero-copy { animation: heroCopyIn 1.2s var(--ease) both; }
+    .hero-stage { animation: heroStageIn 1.2s var(--ease) 1.2s both; }    /* starts only after the title area has arrived (1.2s) */
+}
+/* scroll reveal: slow fade, no per-element delay (landing.js sequences the items) */
+.rv [data-rv] { opacity: 0; transform: translateY(22px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.rv [data-rv].in { opacity: 1; transform: none; }
+/* the result of the ions combining: purple instead of yellow */
+:root { --ion-result: #a78bfa; --ion-result-glow: rgba(139, 107, 255, .5); }
+html.light-theme { --ion-result: #6d3df5; --ion-result-glow: rgba(109, 61, 245, .35); }
+.ion-f { border-color: var(--ion-result); color: var(--ion-result); box-shadow: 0 0 30px var(--ion-result-glow); }
+@keyframes glowBreath { 50% { box-shadow: 0 0 46px var(--ion-result-glow); } }
+.landing-section + .landing-info-grid { margin-top: clamp(44px, 6vw, 72px); }   /* space between "how to start" and the mission box */
+
+/* =====================================================================
+   v7 (2026-11-01) - LANDING PAGE, DARK MODE ONLY: colour depth.
+   Problem: top bar, ion box, cards and page were all the same navy. Now every surface has its own tinted depth:
+     page   = indigo-black with 4 aurora glows (cyan / pink / violet)
+     bar    = violet glass with a bright cyan>violet>pink hairline
+     stage  = deep violet well (the focal point)
+     cards  = one accent each via --c (rgb triplet): steps cyan/violet/pink, features pink/cyan/violet/blue, mission violet, faq indigo
+   Rules to stay "modern, not clown": only the brand hues (cyan, violet, pink + one blue), tints at 7-20% opacity on a dark base,
+   coloured edge + soft glow instead of solid fills. Everything is scoped by body[data-page="landing"]:not(.light-theme).
+   ===================================================================== */
+body[data-page="landing"]:not(.light-theme) { --bg-main: #080a1c; --panel: #0d1030; --spot: rgba(139, 107, 255, .2); }
+html body[data-page="landing"]:not(.light-theme) {
+    background:
+        radial-gradient(62vw 52vh at 6% -6%, rgba(37, 232, 255, .22), transparent 62%),
+        radial-gradient(52vw 48vh at 98% 3%, rgba(255, 61, 139, .17), transparent 62%),
+        radial-gradient(58vw 52vh at 82% 55%, rgba(124, 92, 255, .15), transparent 66%),
+        radial-gradient(72vw 60vh at 38% 118%, rgba(124, 92, 255, .28), transparent 62%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px,
+        var(--bg-main);
+    background-attachment: fixed;
+}
+/* top bar: violet glass + bright hairline, its buttons tinted to match */
+body[data-page="landing"]:not(.light-theme) .site-topbar {
+    background: linear-gradient(180deg, rgba(30, 24, 82, .9), rgba(14, 16, 46, .62));
+    border-image: linear-gradient(90deg, transparent, rgba(37, 232, 255, .8), rgba(139, 107, 255, .8), rgba(255, 61, 139, .7), transparent) 1;
+    box-shadow: 0 8px 32px -10px rgba(124, 92, 255, .55);
+}
+body[data-page="landing"]:not(.light-theme) .site-topbar .floating-top-controls > * { background: rgba(139, 107, 255, .14); border: 1px solid rgba(139, 107, 255, .4); }
+body[data-page="landing"]:not(.light-theme) .site-topbar .floating-top-controls > *:hover { background: rgba(139, 107, 255, .28); border-color: rgba(37, 232, 255, .6); }
+/* hero stage (the ion box): a deep violet well with a pink corner light */
+body[data-page="landing"]:not(.light-theme) .hero-stage {
+    background:
+        radial-gradient(240px circle at var(--px, -400px) var(--py, -400px), rgba(37, 232, 255, .16), transparent 70%) padding-box,
+        radial-gradient(75% 65% at 50% 40%, rgba(124, 92, 255, .42), transparent 72%) padding-box,
+        radial-gradient(60% 50% at 88% 96%, rgba(255, 61, 139, .17), transparent 70%) padding-box,
+        linear-gradient(160deg, #181246, #0b0d2b 72%) padding-box,
+        var(--edge) border-box;
+    box-shadow: var(--shadow-main), 0 0 130px -25px rgba(124, 92, 255, .8);
+}
+body[data-page="landing"]:not(.light-theme) .formula-demo .ion-a { background: rgba(37, 232, 255, .12); }
+body[data-page="landing"]:not(.light-theme) .formula-demo .ion-b { background: rgba(255, 61, 139, .12); }
+body[data-page="landing"]:not(.light-theme) .formula-demo .ion-f { background: rgba(139, 107, 255, .18); }
+/* cards: tinted panel + coloured edge + soft coloured glow, accent = --c */
+body[data-page="landing"]:not(.light-theme) :is(.goal-card, .feature-mini-card, .step-card, .faq-list details) {
+    --c: 124, 92, 255;
+    background:
+        radial-gradient(240px circle at var(--px, -400px) var(--py, -400px), rgba(var(--c), .22), transparent 70%) padding-box,
+        linear-gradient(155deg, rgba(var(--c), .2) 0%, rgba(var(--c), .07) 42%, transparent 78%) padding-box,
+        linear-gradient(#0d1030, #0d1030) padding-box,
+        linear-gradient(135deg, rgba(var(--c), .9), rgba(var(--c), .16) 52%, rgba(var(--c), .5)) border-box;
+    box-shadow: var(--shadow-card-3d), 0 0 40px -20px rgba(var(--c), .65);
+}
+body[data-page="landing"]:not(.light-theme) .steps-grid .step-card:nth-child(1) { --c: 37, 232, 255; }
+body[data-page="landing"]:not(.light-theme) .steps-grid .step-card:nth-child(2) { --c: 139, 107, 255; }
+body[data-page="landing"]:not(.light-theme) .steps-grid .step-card:nth-child(3) { --c: 255, 61, 139; }
+body[data-page="landing"]:not(.light-theme) .features-showcase-grid .feature-mini-card:nth-child(1) { --c: 255, 61, 139; --tint: rgb(255, 61, 139); }
+body[data-page="landing"]:not(.light-theme) .features-showcase-grid .feature-mini-card:nth-child(2) { --c: 37, 232, 255; --tint: rgb(37, 232, 255); }
+body[data-page="landing"]:not(.light-theme) .features-showcase-grid .feature-mini-card:nth-child(3) { --c: 139, 107, 255; --tint: rgb(139, 107, 255); }
+body[data-page="landing"]:not(.light-theme) .features-showcase-grid .feature-mini-card:nth-child(4) { --c: 79, 140, 255; --tint: rgb(79, 140, 255); }
+body[data-page="landing"]:not(.light-theme) .faq-list details { --c: 99, 120, 255; }
+body[data-page="landing"]:not(.light-theme) .faq-list details[open] { --c: 37, 232, 255; }
+body[data-page="landing"]:not(.light-theme) .step-card .step-num { background: rgba(var(--c), .16); color: rgb(var(--c)); border-color: rgb(var(--c)); box-shadow: 0 0 26px -4px rgba(var(--c), .7); }
+body[data-page="landing"]:not(.light-theme) .feature-mini-card .f-icon { background: rgba(var(--c), .14); }
+body[data-page="landing"]:not(.light-theme) .site-footer { background: linear-gradient(180deg, rgba(26, 21, 72, .78), rgba(12, 14, 38, .92)); border-color: rgba(139, 107, 255, .32); }
+
+/* ---- bigger English title + navbar wordmark (the brand font has a small x-height, so it needs more size) ---- */
+html[lang="en"] #hero-screen .hero-copy h1 { font-size: clamp(3.3rem, 7.8vw, 7rem); line-height: 1; margin: 16px 0 24px; }
+html[lang="en"] .top-brand { font-size: 30px; }
+@media (max-width: 700px) { html[lang="en"] .top-brand { font-size: 23px; } }
+/* the green "built for ..." tag was an extra hue: tint it cyan like the rest of the brand */
+body[data-page="landing"]:not(.light-theme) .goal-highlight-tag { color: #8af2ff; background: rgba(37, 232, 255, .08); border: 1px solid rgba(37, 232, 255, .32); }
