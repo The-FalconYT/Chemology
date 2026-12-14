@@ -199,3 +199,9 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
   - Motion: transform/opacity only, done by ~1s on load, click "bond" ripple, cross-document View Transition to login/signup (CSS only). `prefers-reduced-motion` turns every animation off.
   - Every rule in `13-landing.css` is scoped to `body[data-page="landing"]` with `lp-` classes. The old landing rules in `02-` and `12-` are now unused but were left on purpose; remove them once every page is redone.
 - The support address is read from the `CHEM_SUPPORT_EMAIL` environment variable; the build stops if it is missing (it is not stored in the source).
+
+## Update (new logo "Bond C")
+- The C is an electron orbit left open; its two ends are a + ion (amber) and a − ion (aqua) about to bond, same colour meaning as the landing page.
+- Master SVGs and the generator are in `tools/logo/` (`bond-c.svg`, `bond-c-small.svg` for 16/32 px without the fine glyphs, `bond-c-square.svg` full-bleed for maskable/Apple). Regenerate every icon with `node tools/logo/make_logo.js` (Playwright + Pillow).
+- Replaced: `favicon.ico` (16/32/48), `assets/img/favicon-48.png`, `logo-64.png`, `logo-128.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`. Same file names and sizes, so no markup changed.
+- Not changed: `og-image.png` (the social share picture still shows a generic atom).
