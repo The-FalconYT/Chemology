@@ -35,7 +35,7 @@
 <link rel="preload" href="../assets/fonts/plexar-semibold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/plexar-bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/firacode-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/css/01-theme-and-buttons.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/02-landing-and-auth.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/03-workspace-and-dashboard.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/04-study-and-flashcards.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/05-exams-game-timer.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/06-tutorial-and-responsive.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/07-shared-layout-extras.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/08-legal-pages.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/09-dashboard-improved.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/10-navbar-drawer-and-topbar.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/11-modern-auth-settings.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/12-reimagined-theme.css?v=fa3c8844"><link rel="stylesheet" href="../assets/css/13-landing.css?v=fa3c8844">
+<link rel="stylesheet" href="../assets/css/01-theme-and-buttons.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/02-landing-and-auth.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/03-workspace-and-dashboard.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/04-study-and-flashcards.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/05-exams-game-timer.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/06-tutorial-and-responsive.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/07-shared-layout-extras.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/08-legal-pages.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/09-dashboard-improved.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/10-navbar-drawer-and-topbar.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/11-modern-auth-settings.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/12-reimagined-theme.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/13-landing.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/14-swap-stage.css?v=f3f2227f">
 <style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.32s cubic-bezier(.22,1,.36,1) .04s both vt-in}@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}}</style>
 <script>try{if(localStorage.getItem('chem_theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Chemology", "alternateName": "كميولوجي", "url": "https://chemology.edgeone.dev/ar/", "inLanguage": "ar"}</script>
@@ -56,33 +56,46 @@
       <button id="onboarding-theme-btn" type="button" onclick="toggleTheme()"><span aria-hidden="true"><img class="site-icon" src="../assets/icons/sun.png" alt=""></span><span class="lp-lbl">الوضع الفاتح</span></button>
     </div>
 </header>
+<script>(function(){try{if(!document.documentElement.classList.contains("light-theme"))return;var b=document.getElementById("onboarding-theme-btn"),i=b.querySelector("img"),l=b.querySelector(".lp-lbl");if(i)i.src=i.src.replace("sun.png","night.png");if(l)l.textContent="الوضع الداكن";}catch(e){}})()</script>
 <main id="main">
 <div class="lp-hero-wrap">
   <div class="lp-lattice" aria-hidden="true"><svg id="lp-lattice" focusable="false"></svg></div>
-  <section class="lp-hero" aria-labelledby="lp-h1">
+  <section class="lp-hero v2" aria-labelledby="lp-h1">
     <div class="lp-hero-copy">
-      <p class="lp-badge"><img class="site-icon" src="../assets/icons/flask.png" alt=""> المنصة التعليمية التفاعلية لعلوم الصف الثالث الإعدادي — مدارس العربي واللغات</p>
       <h1 id="lp-h1">كميولوجي</h1>
       <p class="lp-sub">منصة تفاعلية لمذاكرة كيمياء الصف الثالث الإعدادي: رموز العناصر والتكافؤ والصيغ الكيميائية.</p>
-      <p class="lp-lead">البيئة الرقمية المتكاملة لإتقان رموز العناصر الكيميائية، التكافؤات، المجموعات الذرية، وكتابة الصيغ الكيميائية الصحيحة عبر الألعاب التفاعلية، بطاقات الذاكرة، والاختبارات.</p>
+      <p class="lp-slogan"><span class="c">بدّل التكافؤات،</span> <span class="a">وأتقن الصيغة.</span></p>
       <div class="lp-actions">
         <a class="lp-btn-main" id="hero-start-btn" href="../ar/signup/"><img class="site-icon" src="../assets/icons/rocket.png" alt=""> ابدأ رحلتك العلمية الآن</a>
         <a class="lp-btn-text" id="hero-login-link" href="../ar/login/">لديك حساب؟ سجّل دخولك</a>
       </div>
-      <p class="lp-fit"><img class="site-icon" src="../assets/icons/check.png" alt=""> مطابق لمنهج كتاب العلوم المدرسي المصري</p>
     </div>
-    <div class="lp-stage">
-      <div class="lp-stage-head"><span>الأيونات تتحد حتى تتعادل الشحنات.</span>
-        <div class="lp-stage-ctl">
-          <button type="button" id="lp-pause" aria-pressed="false" data-pause="إيقاف" data-play="تشغيل"><img id="lp-pause-ico" src="../assets/icons/pause.png" alt="" width="16" height="16"><span class="lp-lbl" id="lp-pause-lbl">إيقاف</span></button>
-          <button type="button" id="lp-next"><img src="../assets/icons/skip.png" alt="" width="16" height="16"><span class="lp-lbl">المركب التالي</span></button>
+    <div class="sw-col">
+      <div class="sw" id="sw" tabindex="0" role="group" aria-label="الأيونات تتحد حتى تتعادل الشحنات." aria-describedby="sw-desc" aria-keyshortcuts="Space ArrowLeft ArrowRight"
+           data-one="الرقم 1 لا يُكتب" data-simplify="نختصر: {g}" data-desc="أيون {c} {cs} وأيون {a} {as} يتبادلان الشحنات فيكوّنان {f}، {n}.">
+        <div class="sw-head"><p class="sw-cap">الأيونات تتحد حتى تتعادل الشحنات.</p>
+          <div class="sw-ctl">
+            <button type="button" id="lp-pause" aria-pressed="false" data-pause="إيقاف" data-play="تشغيل"><img id="lp-pause-ico" src="../assets/icons/pause.png" alt="" width="16" height="16"><span class="lp-lbl" id="lp-pause-lbl">إيقاف</span></button>
+            <button type="button" id="lp-next"><img src="../assets/icons/skip.png" alt="" width="16" height="16"><span class="lp-lbl">المركب التالي</span></button>
+          </div>
         </div>
+        <div class="sw-floor" id="sw-floor" dir="ltr" aria-hidden="true"></div>
+        <ol class="sw-steps"><li><button type="button" data-step="0">الأيونات</button></li><li><button type="button" data-step="1">تبادل التكافؤات</button></li><li><button type="button" data-step="2">الصيغة</button></li></ol>
+        <div class="sw-bar" aria-hidden="true"><i id="sw-bar"></i></div>
+        <p class="sw-sr" id="sw-desc"></p>
+        <p class="sw-sr" id="sw-live" aria-live="polite"></p>
       </div>
-      <div class="lp-eq pre" id="lp-eq" aria-hidden="true"></div>
-      <p class="lp-caption" id="lp-cap"></p>
-      <ol class="lp-track" id="lp-track"><li>الأيونات</li><li>تبادل التكافؤات</li><li>الصيغة</li></ol>
-      <div class="lp-timer" aria-hidden="true"><i id="lp-timer"></i></div>
+      <div class="sw-try" id="sw-try">
+        <h2 class="sw-try-h">جرّبها بنفسك</h2>
+        <p class="sw-try-hint">اختر أيونًا موجبًا وأيونًا سالبًا.</p>
+        <div class="sw-picks">
+          <div><span class="sw-pick-l" id="sw-pick-cl">أيونات موجبة</span><div class="sw-pick" id="sw-pick-c" role="group" aria-labelledby="sw-pick-cl"></div></div>
+          <div><span class="sw-pick-l" id="sw-pick-al">أيونات سالبة</span><div class="sw-pick" id="sw-pick-a" role="group" aria-labelledby="sw-pick-al"></div></div>
+        </div>
+        <p class="sw-more" id="sw-more" aria-live="polite"><span>في المختبر الكامل كل الـ30 أيونًا ومجموعة ذرية.</span><a class="sw-more-btn" href="../ar/signup/"><img class="site-icon" src="../assets/icons/rocket.png" alt=""> ابدأ رحلتك العلمية الآن</a></p>
+      </div>
     </div>
+    <p class="lp-fit"><img class="site-icon" src="../assets/icons/check.png" alt=""> مطابق لمنهج كتاب العلوم المدرسي المصري</p>
   </section>
 </div>
 <section class="lp-band lp-band-steps" aria-labelledby="steps-h">
@@ -105,7 +118,9 @@
   <nav aria-label="Footer"><a href="../ar/">الرئيسية</a><a href="../ar/login/">تسجيل الدخول</a><a href="../ar/signup/">إنشاء حساب</a><a href="../ar/privacy/">سياسة الخصوصية</a><a href="../ar/terms/">شروط الاستخدام</a></nav>
   <a class="lp-mail" href="mailto:chemologysupport@gmail.com" title="للاستفسارات والدعم الفني:" aria-label="للاستفسارات والدعم الفني: chemologysupport@gmail.com"><img class="site-icon" src="../assets/icons/email.png" alt=""> chemologysupport@gmail.com</a>
 </footer>
-<script src="../assets/js/common.js?v=fa3c8844"></script>
-<script src="../assets/js/landing.js?v=fa3c8844"></script>
+<script src="../assets/js/common.js?v=f3f2227f"></script>
+<script src="../assets/js/landing.js?v=f3f2227f"></script>
+<script src="../assets/js/curriculum.js?v=f3f2227f"></script>
+<script src="../assets/js/swap-stage.js?v=f3f2227f"></script>
 </body>
 </html>

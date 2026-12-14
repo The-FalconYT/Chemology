@@ -214,3 +214,21 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
 ## Update (banner: equation removed; logo stays Bond C)
 - A "Planet C" logo was tried and pushed (commit ae36410), then reverted at the owner's request: the site and the banner both keep Bond C. That commit still holds the Planet C brand kit if it is ever wanted.
 - `og-image.png`: the equation and charge check under the valency swap were removed and the card shortened to fit (`tools/logo/banner.html`). Regenerate with `node tools/logo/make_banner.js`.
+
+## Update (new hero stage + Try it yourself on the landing page; light-mode parity)
+- `tools/src/swap-stage.js` + `tools/src/css/14-swap-stage.css`: the valency swap stage (one WAAPI timeline per compound: enter, charge pulse, scissors swap, bond, charge check, reveal with name + balanced equation) and the "Try it yourself" picker (4 positive + 4 negative ions from `app/02-curriculum-data.js`). Now the real landing hero: `landing()` renders `hero_v2(lang)` and loads `curriculum.js` + `swap-stage.js`; the `stage-preview` pages are gone. New microcopy in `ST`.
+- Light mode, same layout and animation, restyled for a white card:
+  - `.sw` light tokens: background is a pale solution-blue tint with a faint dot grid (was flat #fff); `--sw-cat` #e39a1e -> #b86a00 and `--sw-an` #1fae9e -> #00877a (borders, swap paths, bar: 2.2-2.8:1 -> 3.6-4.1:1); `--sw-line` #d3ddf6 -> #c3cff0; neutral shadow layer added.
+  - Swap paths 3px in light; charge tokens #a85f00 / #007a6e with white signs (4.9 / 5.2:1); Pause/Next and idle step chips get a white face.
+  - `13-landing.css`: light cards (tools, mission, FAQ) get neutral shadows instead of coloured glows; phone timeline atom 3 + dashed rings outlined.
+- Theme button: in light mode it painted "Light Mode" + sun on the first frame until common.js ran. `theme_btn_fix()` (inline script right after the landing header) sets "Dark Mode" + moon immediately.
+- Checked: dark mode pixel-identical before/after (40 frames, max channel diff 2); rendered-pixel contrast on 1522 text elements, light and dark, 0 failures; axe-core 0 violations.
+- Steps band, light mode only: no meniscus curve under "How to get started"; the band is 150px taller and `--lp-fade` follows an ease-in-out (smoothstep) curve in 21 stops from the hero navy to `--lp-alt`, so neither the top nor the bottom of the fade shows a line. The amber glow sits up near the cards. Dark mode keeps the curve and its original fade.
+- "Try it yourself" chips: chunky cartoon keys like the main button (solid coral / teal face, ink outline; coral rather than amber so they do not look like the main button, darker edge below; hover lifts, press and pick push it in, picked gets a white ring). Transform-only motion; same in both themes. Text 8.5:1 / 10.9:1.
+- Hero copy (owner's request): the audience badge pill and the long grey paragraph are removed (EN + AR, in `landing()` and `hero_v2()`); the white keyword line under the name stays. New slogan after it, halves in the ion colours: EN "Swap the valencies. Nail the formula." / AR "بدّل التكافؤات، وأتقن الصيغة." (`ST[lang]['slogan']`, `.lp-slogan` in `13-landing.css`; each half stays whole when it wraps).
+- "Try it yourself" positive chips are coral (#ff9470 / edge #c4532f / ink #2a0c00) so they do not look like the amber main button.
+- Final test pass fixes:
+  - The picker chips are added by JS, so `.sw-pick` reserves their height (148px, 70px under 560px); the hero no longer jumps when they appear (CLS 0.03 -> 0).
+  - `.lp-hero-wrap { overflow-x: clip }`: the ion tiles fly in from past the screen edge on phones; the page no longer widens for a moment (it caused a sideways pan and a layout shift in RTL).
+  - The lattice grid is drawn as one `<path class="grid">` instead of ~1100 `<line>`s (same look, far fewer nodes).
+- Checks: core tests 38/38; stage controls 25/25 EN and AR; reduced motion 6/6; no overflow and no page errors on every page (EN/AR x dark/light x 390/1280); axe 0 violations; rendered-pixel contrast 0 failures (1986 texts per theme); 60fps at 390px with 4x CPU throttle; logged-in CTA and tool links point at `/app/`.
