@@ -24,7 +24,7 @@
     /* ---- ionic lattice: alternating + / - ions like a NaCl crystal, popping in from the centre ---- */
     const svg = $('lp-lattice');
     if (svg) {
-        const W = 1600, H = 900, G = 52, cx = PAGE_LANG === 'ar' ? W * .28 : W * .72;
+        const W = 1600, H = 900, G = 52;
         // the grid is ONE path (not ~1100 <line>s): far cheaper to repaint while the stage animates on top of it
         let d = '', s = '';
         const gw = Math.floor(W / G) * G, gh = Math.floor(H / G) * G;
@@ -32,10 +32,9 @@
         for (let x = 0; x <= W; x += G) d += 'M' + x + ' 0V' + gh;
         s += '<path class="grid" d="' + d + '"/>';
         for (let y = 0, r = 0; y <= H; y += G, r++) for (let x = 0, c = 0; x <= W; x += G, c++) {
-            const d = (Math.hypot(x - cx, y - H * .4) / 2800).toFixed(2);   // centre first, the farthest ion starts by ~0.55s
             s += (r + c) % 2
-                ? '<circle class="dot a" cx="' + x + '" cy="' + y + '" r="4" style="--d:' + d + 's"/>'
-                : '<circle class="dot c" cx="' + x + '" cy="' + y + '" r="6" style="--d:' + d + 's"/>';
+                ? '<circle class="dot a" cx="' + x + '" cy="' + y + '" r="4"/>'
+                : '<circle class="dot c" cx="' + x + '" cy="' + y + '" r="6"/>';
         }
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');

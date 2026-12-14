@@ -44,7 +44,8 @@ body[data-page="landing"] .sw.sw-still #lp-pause, body[data-page="landing"] .sw.
 
 /* the floor: everything chemical. Font size = the symbol size; the height is reserved so nothing shifts */
 body[data-page="landing"] .sw-floor { position: relative; direction: ltr; unicode-bidi: isolate; font-family: var(--lp-mono); font-feature-settings: "calt" 0;
-  font-size: clamp(44px, 5.2vw, 74px); height: calc(2.9em + 104px); margin: 4px 0 0; }
+  font-size: clamp(44px, 5.2vw, 74px);
+  height: calc(2.9em + 104px); margin: 4px 0 0; }
 body[data-page="landing"] .sw-floor *, body[data-page="landing"] .sw-chip .f *, body[data-page="landing"] .sw-note span * { font-family: inherit; }   /* beat the global * { font-family } rules */
 body[data-page="landing"] .sw-mol { position: absolute; inset: 0; }
 body[data-page="landing"] .sw-tile { position: absolute; width: max-content; top: .8em; height: 1.9em; min-width: 2em; padding: 0 .3em .3em; display: flex; align-items: center; justify-content: center; z-index: 1; opacity: 0; }
@@ -152,14 +153,41 @@ body[data-page="landing"] .lp-hero-wrap { overflow-x: clip; }
 body[data-page="landing"] .lp-hero.v2 { max-width: 1280px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "copy stage" "fit stage"; row-gap: 0; align-items: center; }
 body[data-page="landing"] .lp-hero.v2 .lp-hero-copy { grid-area: copy; align-self: end; }
 body[data-page="landing"] .lp-hero.v2 .lp-fit { grid-area: fit; align-self: start; margin-top: 24px; }
-body[data-page="landing"] .lp-hero.v2 .sw-col { grid-area: stage; min-width: 0; }
+body[data-page="landing"] .lp-hero.v2 .sw-col { grid-area: stage; min-width: 0; container-type: inline-size; }
 body[data-page="landing"] .lp-hero.v2 .lp-badge { margin-bottom: 16px; }
 body[data-page="landing"] .lp-hero.v2 h1 { margin-bottom: 16px; }
 body[data-page="landing"] .lp-hero.v2 .lp-sub { margin: 0 0 14px; }
 body[data-page="landing"] .lp-hero.v2 .lp-slogan { margin-bottom: 24px; }
 body[data-page="landing"] .lp-hero.v2 .lp-lead { margin-bottom: 24px; max-width: 34em; }
 @media (prefers-reduced-motion: no-preference) {
-  body[data-page="landing"] .lp-hero.v2 .sw-col { animation: lp-rise .6s var(--lp-ease) .2s both; }
+  body[data-page="landing"] .lp-hero.v2 .sw-col { animation: lp-rise 1.1s var(--lp-ease) .35s both; }
+}
+/* wide screens: the title side leads, the stage is a fixed-size card beside it (owner's request: the name much bigger, the ions smaller).
+   Copy text scales with its own column (cqi), so it fills the space at 1024-1920 instead of leaving a wide empty margin. */
+@media (min-width: 901px) {
+  body[data-page="landing"] .lp-hero.v2 { max-width: 1520px; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(380px, 42%, 560px)); column-gap: clamp(40px, 5vw, 96px);
+    padding-top: clamp(8px, 1.6vw, 24px); }
+  /* the title block (copy + curriculum line) is centred, a touch high, against the taller stage column */
+  body[data-page="landing"] .lp-hero.v2 { grid-template-areas: ". stage" "copy stage" "fit stage" ". stage"; grid-template-rows: 1fr auto auto 1.25fr; }
+  body[data-page="landing"] .lp-hero.v2 .lp-hero-copy { container-type: inline-size; align-self: start; }
+  body[data-page="landing"] .sw-floor { font-size: clamp(40px, 10.4cqi, 72px); }   /* beside the copy, the ions follow the stage card's width */
+  body[data-page="landing"] .lp-hero.v2 h1 { font-size: clamp(3.6rem, 18.6cqi, 9.5rem); margin-bottom: 22px; }
+  html[lang="ar"] body[data-page="landing"] .lp-hero.v2 h1 { font-size: clamp(3.6rem, 21cqi, 9.5rem); margin-bottom: 14px; }
+  body[data-page="landing"] .lp-hero.v2 .lp-sub { font-size: clamp(1.15rem, 3.7cqi, 1.85rem); max-width: 32em; margin-bottom: 18px; }
+  body[data-page="landing"] .lp-hero.v2 .lp-slogan { font-size: clamp(1.45rem, 5.6cqi, 2.7rem); max-width: none; margin-bottom: 32px; }
+  body[data-page="landing"] .lp-hero.v2 .lp-fit { font-size: clamp(.92rem, 2.3cqi, 1.1rem); }
+}
+/* a narrow stage (about 900-1100px windows) gets the phone treatment: icon-only Pause / Next, tighter step chips */
+@container (max-width: 480px) {
+  body[data-page="landing"] .sw-ctl .lp-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body[data-page="landing"] .sw-ctl button { padding: 0 12px; }
+  body[data-page="landing"] .sw-steps button { padding: 0 11px; font-size: .8rem; }
+}
+@media (min-width: 1200px) {
+  body[data-page="landing"] .lp-hero.v2 #hero-start-btn.lp-btn-main { min-height: 60px; padding: 0 34px; font-size: 1.18rem; border-radius: 14px; }
+  body[data-page="landing"] .lp-hero.v2 .lp-btn-text { min-height: 60px; font-size: 1.12rem; }
+  body[data-page="landing"] .lp-hero.v2 .lp-actions { gap: 18px 26px; }
+  body[data-page="landing"] .lp-hero.v2 .lp-fit { margin-top: 30px; }
 }
 @media (max-width: 900px) {
   body[data-page="landing"] .lp-hero.v2 { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "fit"; row-gap: 24px; padding-top: 16px; }
