@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Social share banner (og-image.png, 1200x630). Rendered by tools/logo/make_banner.js. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Jak'; src: url('../../assets/fonts/jakarta-var.woff') format('woff'); font-weight: 200 800; }
+@font-face { font-family: 'Plex'; src: url('../../assets/fonts/plexar-bold.woff') format('woff'); font-weight: 700; }
+@font-face { font-family: 'Plex'; src: url('../../assets/fonts/plexar-medium.woff') format('woff'); font-weight: 500; }
+@font-face { font-family: 'Fira'; src: url('../../assets/fonts/firacode-var.woff') format('woff'); font-weight: 300 700; }
+* { margin: 0; box-sizing: border-box; }
+body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-serif; color: #f2f6ff;
+  background: radial-gradient(620px 420px at 86% 8%, rgba(255,181,46,.20), transparent 70%),
+              radial-gradient(560px 420px at 70% 105%, rgba(62,230,210,.16), transparent 70%),
+              linear-gradient(135deg, #1b4fe0 0%, #0f2f9a 38%, #0b2378 62%, #081a5c 100%); position: relative; }
+#lat { position: absolute; inset: 0; }
+.copy { position: absolute; left: 76px; top: 84px; width: 600px; }
+.brand { display: flex; align-items: center; gap: 26px; }
+.brand svg { width: 124px; height: 124px; border-radius: 29px; outline: 2px solid rgba(208,219,251,.28); outline-offset: 3px; filter: drop-shadow(0 14px 30px rgba(3,10,48,.55)); flex: none; }
+.names h1 { font-size: 86px; font-weight: 800; letter-spacing: -2.5px; line-height: .95; }
+.names .ar { font-family: 'Plex'; font-weight: 700; font-size: 50px; line-height: 1.25; color: #3ee6d2; direction: rtl; text-align: left; margin-top: 4px; }
+.tag { margin-top: 50px; font-size: 33px; font-weight: 700; letter-spacing: -.4px; }
+.tag .ar { display: block; font-family: 'Plex'; font-weight: 500; font-size: 27px; color: #d0dbfb; direction: rtl; text-align: left; margin-top: 6px; }
+.chips { position: absolute; left: 76px; bottom: 62px; display: flex; gap: 10px; align-items: center; }
+.grade { background: #ffb52e; color: #2a1800; font-weight: 800; font-size: 21px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 4px 0 #b97700; }
+.chip { font-size: 19px; font-weight: 600; color: #e6edff; padding: 8px 15px; border-radius: 999px; border: 1.5px solid rgba(208,219,251,.35); background: rgba(8,26,92,.45); }
+/* right: the valency swap, as on the landing page */
+.stage { position: absolute; right: 62px; top: 92px; width: 396px; height: 446px; border-radius: 30px;
+  background: linear-gradient(160deg, #123399, #0a1f66); border: 1.5px solid rgba(160,185,255,.28);
+  box-shadow: 0 30px 70px rgba(2,8,40,.6), inset 0 1px 0 rgba(255,255,255,.12); }
+.ion { position: absolute; top: 40px; width: 128px; height: 140px; border-radius: 22px; display: grid; place-items: center; }
+.ion b { font-size: 64px; font-weight: 800; letter-spacing: -1px; }
+.ion i { position: absolute; top: 12px; right: 14px; font: 700 26px 'Fira'; font-style: normal; }
+.ion small { position: absolute; bottom: 14px; font-size: 16px; font-weight: 600; opacity: .8; }
+.cat { left: 44px; background: rgba(255,181,46,.14); border: 2.5px solid #ffb52e; color: #ffd27a; }
+.cat i { color: #ffb52e; }
+.an { right: 44px; background: rgba(62,230,210,.12); border: 2.5px solid #3ee6d2; color: #9ff5ea; }
+.an i { color: #3ee6d2; }
+#swap { position: absolute; inset: 0; }
+.formula { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: #f2f6ff; color: #0a1a5c;
+  border-radius: 20px; padding: 14px 34px 12px; text-align: center; box-shadow: 0 12px 30px rgba(2,8,40,.45); white-space: nowrap; }
+.formula b { font-size: 58px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+.formula sub { font-size: .55em; vertical-align: -.25em; }
+.formula .a { color: #b26400; } .formula .o { color: #00766a; }
+.formula small { display: block; font-size: 16px; font-weight: 700; color: #4a5a99; margin-top: 4px; letter-spacing: .3px; }
+</style></head><body>
+<svg id="lat"></svg>
+<div class="copy">
+  <div class="brand">
+    <svg viewBox="0 0 120 120"><!--LOGO--></svg>
+    <div class="names"><h1>Chemology</h1><div class="ar">كميولوجي</div></div>
+  </div>
+  <p class="tag">Interactive Chemistry Platform<span class="ar">منصة الكيمياء التفاعلية</span></p>
+</div>
+<div class="chips"><span class="grade">9th Grade</span><span class="chip">Game</span><span class="chip">Formula Lab</span><span class="chip">Flashcards</span><span class="chip">Exams</span></div>
+<div class="stage">
+  <div class="ion cat"><b>Al</b><i>3+</i><small>Aluminium</small></div>
+  <div class="ion an"><b>O</b><i>2−</i><small>Oxide</small></div>
+  <svg id="swap" viewBox="0 0 396 446">
+    <defs>
+      <marker id="ha" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb52e"/></marker>
+      <marker id="hb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3ee6d2"/></marker>
+    </defs>
+    <!-- the crossing "scissors": each charge flies down into the other ion's subscript -->
+    <path d="M108 196 C 120 240, 230 236, 248 282" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#ha)"/>
+    <path d="M288 196 C 276 240, 166 236, 148 282" fill="none" stroke="#3ee6d2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#hb)"/>
+  </svg>
+  <div class="formula"><b><span class="a">Al<sub>2</sub></span><span class="o">O<sub>3</sub></span></b><small>ALUMINIUM OXIDE</small></div>
+</div>
+<script>
+// faint NaCl-style lattice, fading out behind the text
+const s = document.getElementById('lat'), W = 1200, H = 630, g = 46; let h = '';
+for (let y = 23; y < H; y += g) for (let x = 23; x < W; x += g) {
+  const k = (Math.round(x / g) + Math.round(y / g)) % 2, d = Math.hypot((x - 1200) / 1200, (y - 0) / 630);
+  const a = x < 700 ? .16 * Math.max(0, 1 - Math.hypot((x - 640) / 520, y / 380)) : Math.max(0, .34 - .28 * Math.min(1, d * .9));
+  if (a > .02) h += `<circle cx="${x}" cy="${y}" r="${k ? 3.2 : 4.4}" fill="${k ? '#3ee6d2' : '#ffb52e'}" opacity="${a.toFixed(3)}"/>`;
+}
+s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = h;
+</script>
+</body></html>

@@ -205,3 +205,8 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
 - Master SVGs and the generator are in `tools/logo/` (`bond-c.svg`, `bond-c-small.svg` for 16/32 px without the fine glyphs, `bond-c-square.svg` full-bleed for maskable/Apple). Regenerate every icon with `node tools/logo/make_logo.js` (Playwright + Pillow).
 - Replaced: `favicon.ico` (16/32/48), `assets/img/favicon-48.png`, `logo-64.png`, `logo-128.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`. Same file names and sizes, so no markup changed.
 - Not changed: `og-image.png` (the social share picture still shows a generic atom).
+
+## Update (share banner + profile picture)
+- `assets/img/og-image.png` (1200x630) redesigned to match the site: Bond C logo, "Chemology / كميولوجي", the tagline in EN and AR, chips "9th Grade · Game · Formula Lab · Flashcards · Exams", and a still of the Al³⁺ + O²⁻ → Al₂O₃ valency swap. Added "Game" and the Arabic tagline; every old word kept.
+- `tools/logo/chemology-pfp-1024.png`: square profile picture, safe for circle crops.
+- Source: `tools/logo/banner.html`; regenerate both with `node tools/logo/make_banner.js` (after `make_logo.js`).
