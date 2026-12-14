@@ -246,3 +246,23 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
   - Section reveals take 0.9-1s, 140ms apart; the step bonds draw over 1.3s.
 - `swap-stage.js` is guarded until the first compound exists, so a step button, Next or a picked pair in that first second works; a picked pair is kept.
 - Checks: core 38/38; controls 25/25 EN and AR; reduced motion 6/6; early interactions 12/12; no overflow at 390-2560px; layout shift about 0; axe 0 violations; contrast 0 failures (1954 texts per theme).
+
+## Update (ordered page entrance)
+- Owner's request: order in every animation. Nothing may start before the previous animation has finished. Bond 2 used to start drawing before bond 1 reached "2".
+- `landing.js` now runs one sequencer for the whole page, replacing the CSS delays and the per-element reveal observers:
+  - Hero: name -> line -> slogan -> buttons -> curriculum line -> stage card. Then it fires `lp:stage-in`, and `swap-stage.js` starts the ions only on that event.
+  - "How to get started" heading -> card 1 (its atom pops) -> bond 1 draws to the exact spot where "2" appears (the tip stops 2px before the atom, at 390-1620px, LTR and RTL) -> card 2 -> bond 2 -> card 3.
+  - Mission -> the four tools, one by one.
+  - FAQ heading -> each question, one by one.
+  - Each section waits until it is scrolled to (its top past 78% of the screen) and until the section above it has finished.
+  - A section that is off-screen when its turn comes just appears, so it never holds up the one being read. Visibility is measured at that moment, because on tall screens two sections enter in the same frame.
+  - Only opacity and transform are animated (WAAPI).
+- Hidden-before-paint: an inline `<head>` script on the landing page only sets `html.lp-anim` when motion is allowed. CSS hides the entrance pieces only under that class.
+  - If `landing.js` never starts, the class is removed after 5s; on any sequencer error it is removed at once.
+  - With no JS or with reduced motion, everything is simply there.
+- Bonds are hidden only under `html.lp-anim` (`.lp-bond:not(.on)`); the old `.seen` / transition-delay rules are gone.
+- Checks:
+  - Order test (records every entrance animation; EN/AR x 1620/390 x both themes): 24 steps, none starts before the previous one finished, and the ions start after the card lands.
+  - Reduced motion, no-JS and failed `landing.js` all show everything.
+  - Layout shift about 0. Steps sequence at a steady 60fps on a 390px phone at 4x CPU.
+  - core 38/38; controls 25/25 EN and AR; axe 0 violations; contrast 0 failures (1986 texts per theme).

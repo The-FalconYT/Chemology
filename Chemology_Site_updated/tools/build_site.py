@@ -381,6 +381,9 @@ def head(lang, page, title, desc, robots, extra_ld=None, root_assets='/'):
     h.append(css_links(root_assets))
     if page in ('index', 'login', 'signup'): h.append(VIEW_TRANSITION)   # landing <-> sign-up / log-in only
     h.append("<script>try{if(localStorage.getItem('chem_theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>")
+    if page == 'index':   # landing: hide the pieces of the ordered entrance before the first paint; shown anyway if landing.js never starts
+        h.append("<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('lp-anim');"
+                 "setTimeout(function(){if(!window.__lpSeq)d.classList.remove('lp-anim')},5000)}}catch(e){}</script>")
     for ld in (extra_ld or []):
         h.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
     h.append('</head>')

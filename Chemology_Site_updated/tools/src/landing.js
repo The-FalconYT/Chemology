@@ -53,18 +53,95 @@
         setTimeout(() => fx.remove(), 700);
     }, { passive: true });
 
-    /* ---- reveal + bond drawing ---- */
-    const rv = document.querySelectorAll('.lp-rv');
-    if (still || !('IntersectionObserver' in window)) rv.forEach(el => el.classList.add('in'));
-    else {
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-        rv.forEach(el => io.observe(el));
-    }
-    const steps = $('lp-steps');
-    if (steps) {
-        if (still || !('IntersectionObserver' in window)) steps.classList.add('seen');
-        else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { steps.classList.add('seen'); o.disconnect(); } }), { threshold: .4 }).observe(steps);
-    }
+    /* ---- one ordered entrance for the whole page ----
+       Every step starts only when the step before it has finished, and each section waits for the section above it:
+         title, line, slogan, buttons, curriculum line -> stage card (then the ions start, swap-stage.js)
+         -> "How to get started" -> card 1 -> its bond draws to where "2" sits -> card 2 -> bond -> card 3
+         -> mission -> the four tools -> FAQ heading -> each question.
+       A section waits until it is scrolled to. One that is off-screen when its turn comes just appears, so it never holds up the
+       section being read. Only opacity and transform move (GPU). Reduced motion / no JS: everything is simply there. */
+    const html = document.documentElement;
+    window.__lpSeq = true;
+    const stageIn = () => { if (window.__lpStageIn) return; window.__lpStageIn = true; document.dispatchEvent(new Event('lp:stage-in')); };
+    const seqOn = html.classList.contains('lp-anim') && !still && 'IntersectionObserver' in window && !!Element.prototype.animate;
+    if (!seqOn) { html.classList.remove('lp-anim'); stageIn(); }
+    else (function () {
+        const OUT = 'cubic-bezier(.22, 1, .36, 1)', POP = 'cubic-bezier(.34, 1.56, .64, 1)', DRAW = 'cubic-bezier(.65, 0, .35, 1)';
+        const q = (sel, el) => [...(el || document).querySelectorAll(sel)];
+        // a step: run() starts its animations, end() leaves the final state (also used to skip it)
+        const rise = (el, ms, dy) => el && {
+            el,
+            run: () => { el.style.opacity = '1'; return [el.animate([{ opacity: 0, transform: 'translateY(' + dy + 'px)' }, { opacity: 1, transform: 'none' }], { duration: ms, easing: OUT })]; },
+            end: () => { el.style.opacity = '1'; }
+        };
+        const card = li => {   // a step card fades up while its numbered atom pops in place, right where the bond arrived
+            const atom = li.querySelector('.lp-atom'), r = rise(li, 520, 14);
+            return {
+                el: li,
+                run: () => { const as = r.run(); if (atom) { atom.style.opacity = '1'; as.push(atom.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: POP })); } return as; },
+                end: () => { r.end(); if (atom) atom.style.opacity = '1'; }
+            };
+        };
+        const bond = el => el && {
+            run: () => {
+                const v = el.offsetHeight > el.offsetWidth, k = v ? 'scaleY' : 'scaleX';   // phones: the bond runs down the cards' edge
+                el.classList.add('on');
+                return [el.animate([{ transform: k + '(0)' }, { transform: k + '(1)' }], { duration: 900, easing: DRAW })];
+            },
+            end: () => el.classList.add('on')
+        };
+        const copy = q('.lp-hero-copy > *'), col = document.querySelector('.lp-hero .sw-col');
+        const heroSteps = copy.map((el, i) => rise(el, i ? 460 : 620, i ? 22 : 30));
+        heroSteps.push(rise(document.querySelector('.lp-hero .lp-fit'), 420, 16));
+        const colStep = rise(col, 700, 34);
+        if (colStep) heroSteps.push({ el: col, run: colStep.run, end: () => { colStep.end(); stageIn(); } });   // the ions start once the card has landed
+        const stepsSec = document.querySelector('.lp-band-steps'), cards = q('.lp-steps > li');
+        const stepSteps = [rise(stepsSec && stepsSec.querySelector('h2'), 520, 22)];
+        cards.forEach(li => { stepSteps.push(card(li)); stepSteps.push(bond(li.querySelector('.lp-bond'))); });
+        const toolsSec = document.querySelector('.lp-band-tools');
+        const toolSteps = [rise(toolsSec && toolsSec.querySelector('.lp-mission'), 560, 24)].concat(q('.lp-tools > li', toolsSec).map(li => rise(li, 440, 22)));
+        const faqSec = document.querySelector('.lp-band-faq');
+        const faqSteps = [rise(faqSec && faqSec.querySelector('h2'), 480, 22)].concat(q('.lp-faq > details', faqSec).map(d => rise(d, 360, 16)));
+        const groups = [
+            { el: document.querySelector('.lp-hero-wrap'), steps: heroSteps, trig: true },
+            { el: stepsSec, steps: stepSteps }, { el: toolsSec, steps: toolSteps }, { el: faqSec, steps: faqSteps }
+        ].filter(g => g.el).map(g => Object.assign({ trig: false }, g, { steps: g.steps.filter(Boolean) }));
+        // anything a group does not animate (a stray .lp-rv) is shown with it
+        groups.forEach(g => { g.rest = q('.lp-rv', g.el).filter(el => !g.steps.some(s => s.el === el)); });
+
+        let at = 0, cur = [], wake = null;
+        const later = i => groups.slice(i + 1).some(g => g.trig);
+        // measured now, not from the observer's last report: on tall screens two sections enter in the same frame
+        const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+        const skipping = i => later(i) && !inView(groups[i].el);
+        const nudge = () => {
+            if (cur.length && skipping(at)) cur.forEach(a => a.finish());   // scrolled away mid-section: land it now
+            if (wake) { const w = wake; wake = null; w(); }
+        };
+        const byEl = new Map(groups.map(g => [g.el, g]));
+        const visIO = new IntersectionObserver(nudge);   // wakes the runner when a section leaves or enters the screen
+        const trigIO = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { byEl.get(e.target).trig = true; trigIO.unobserve(e.target); } }); nudge(); },
+            { rootMargin: '0px 0px -22% 0px' });   // a section starts once its top is well into the screen
+        groups.forEach((g, i) => { visIO.observe(g.el); if (i) trigIO.observe(g.el); });
+
+        async function run() {
+            const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+            await Promise.race([fonts, new Promise(r => setTimeout(r, 700))]);   // no text reflow under a moving line
+            for (at = 0; at < groups.length; at++) {
+                const g = groups[at];
+                while (!g.trig && !later(at)) await new Promise(r => { wake = r; });
+                g.rest.forEach(el => { el.style.opacity = '1'; });
+                for (const s of g.steps) {
+                    if (skipping(at)) { s.end(); continue; }
+                    cur = s.run();
+                    await Promise.all(cur.map(a => a.finished.catch(() => {})));
+                    cur = []; s.end();
+                }
+            }
+            visIO.disconnect(); trigIO.disconnect();
+        }
+        run().catch(() => { html.classList.remove('lp-anim'); stageIn(); });   // never leave the page hidden
+    })();
 
     /* ---- the valency swap stage ---- */
     const eq = $('lp-eq'), cap = $('lp-cap'), track = $('lp-track'), bar = $('lp-timer'), pauseBtn = $('lp-pause'), nextBtn = $('lp-next');

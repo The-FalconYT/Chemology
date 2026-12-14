@@ -159,9 +159,6 @@ body[data-page="landing"] .lp-hero.v2 h1 { margin-bottom: 16px; }
 body[data-page="landing"] .lp-hero.v2 .lp-sub { margin: 0 0 14px; }
 body[data-page="landing"] .lp-hero.v2 .lp-slogan { margin-bottom: 24px; }
 body[data-page="landing"] .lp-hero.v2 .lp-lead { margin-bottom: 24px; max-width: 34em; }
-@media (prefers-reduced-motion: no-preference) {
-  body[data-page="landing"] .lp-hero.v2 .sw-col { animation: lp-rise 1.1s var(--lp-ease) .35s both; }
-}
 /* wide screens: the title side leads, the stage is a fixed-size card beside it (owner's request: the name much bigger, the ions smaller).
    Copy text scales with its own column (cqi), so it fills the space at 1024-1920 instead of leaving a wide empty margin. */
 @media (min-width: 901px) {
