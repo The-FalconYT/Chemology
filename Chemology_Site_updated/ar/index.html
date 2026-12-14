@@ -35,7 +35,8 @@
 <link rel="preload" href="../assets/fonts/plexar-semibold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/plexar-bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/firacode-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/css/01-theme-and-buttons.css?v=38437d38"><link rel="stylesheet" href="../assets/css/02-landing-and-auth.css?v=38437d38"><link rel="stylesheet" href="../assets/css/03-workspace-and-dashboard.css?v=38437d38"><link rel="stylesheet" href="../assets/css/04-study-and-flashcards.css?v=38437d38"><link rel="stylesheet" href="../assets/css/05-exams-game-timer.css?v=38437d38"><link rel="stylesheet" href="../assets/css/06-tutorial-and-responsive.css?v=38437d38"><link rel="stylesheet" href="../assets/css/07-shared-layout-extras.css?v=38437d38"><link rel="stylesheet" href="../assets/css/08-legal-pages.css?v=38437d38"><link rel="stylesheet" href="../assets/css/09-dashboard-improved.css?v=38437d38"><link rel="stylesheet" href="../assets/css/10-navbar-drawer-and-topbar.css?v=38437d38"><link rel="stylesheet" href="../assets/css/11-modern-auth-settings.css?v=38437d38"><link rel="stylesheet" href="../assets/css/12-reimagined-theme.css?v=38437d38">
+<link rel="stylesheet" href="../assets/css/01-theme-and-buttons.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/02-landing-and-auth.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/03-workspace-and-dashboard.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/04-study-and-flashcards.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/05-exams-game-timer.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/06-tutorial-and-responsive.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/07-shared-layout-extras.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/08-legal-pages.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/09-dashboard-improved.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/10-navbar-drawer-and-topbar.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/11-modern-auth-settings.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/12-reimagined-theme.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/13-landing.css?v=f3f2227f"><link rel="stylesheet" href="../assets/css/14-swap-stage.css?v=f3f2227f">
+<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.32s cubic-bezier(.22,1,.36,1) .04s both vt-in}@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}}</style>
 <script>try{if(localStorage.getItem('chem_theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Chemology", "alternateName": "كميولوجي", "url": "https://chemology.edgeone.dev/ar/", "inLanguage": "ar"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "كميولوجي", "url": "https://chemology.edgeone.dev/ar/", "description": "كميولوجي منصة تفاعلية لإتقان رموز العناصر والتكافؤات والمجموعات الذرية وكتابة الصيغ الكيميائية لطلاب الصف الثالث الإعدادي ببطاقات واختبارات وألعاب.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ar", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}}</script>
@@ -47,51 +48,79 @@
 <noscript><p style="position:relative;z-index:5;text-align:center;padding:12px;background:#b91c1c;color:#fff;font-weight:800">يحتاج هذا الموقع إلى تفعيل JavaScript ليعمل.</p></noscript>
 <div id="lab-bg" aria-hidden="true"></div>
 
-<header class="site-topbar">
-<a class="top-brand" href="../ar/"><img class="brand-img" src="../assets/img/logo-64.png" srcset="../assets/img/logo-128.png 2x" width="30" height="30" alt=""><span>كميولوجي</span></a>
-<div id="onboarding-top-controls" class="floating-top-controls">
-  <a id="onboarding-lang-btn" class="secondary-btn" href="../en/" hreflang="en" lang="en">🇬🇧 English</a>
-  <button id="onboarding-sound-btn" class="secondary-btn" type="button" onclick="toggleSound()"><img class="site-icon" src="../assets/icons/sound.png" alt=""> الصوت</button>
-  <button id="onboarding-theme-btn" class="secondary-btn" type="button" onclick="toggleTheme()"><img class="site-icon" src="../assets/icons/sun.png" alt=""> الوضع الفاتح</button>
-</div>
-</header>
-<div id="Onboarding-wrapper">
-<main id="main" style="width:100%;display:flex;flex-direction:column;align-items:center;">
-  <div id="hero-screen" class="screen-animate">
-    <section class="hero-split">
-      <div class="hero-copy">
-        <div class="lab-badge"><img class="site-icon" src="../assets/icons/flask.png" alt=""> المنصة التعليمية التفاعلية لعلوم الصف الثالث الإعدادي — مدارس العربي واللغات</div>
-        <h1>كميولوجي</h1>
-        <p class="hero-lead">البيئة الرقمية المتكاملة لإتقان رموز العناصر الكيميائية، التكافؤات، المجموعات الذرية، وكتابة الصيغ الكيميائية الصحيحة عبر الألعاب التفاعلية، بطاقات الذاكرة، والاختبارات.</p>
-        <div class="hero-cta-group">
-          <a class="primary-btn" id="hero-start-btn" href="../ar/signup/"><img class="site-icon" src="../assets/icons/rocket.png" alt=""> ابدأ رحلتك العلمية الآن</a>
-          <a class="secondary-btn" id="hero-login-link" href="../ar/login/">لديك حساب؟ سجّل دخولك</a>
-        </div>
-        <div class="hero-trust-strip">
-          <div class="hero-trust-item"><span><img class="site-icon" src="../assets/icons/check.png" alt=""> مطابق لمنهج كتاب العلوم المدرسي المصري</span></div>
-        </div>
-      </div>
-      <div class="hero-stage">
-        <span class="orbit o1"></span><span class="orbit o2"></span>
-        <div class="formula-demo" data-s="merge" dir="ltr" aria-hidden="true"><span class="ion ion-a"><b>Na</b><sup>+</sup></span><span class="fd-op">+</span><span class="ion ion-b"><b>Cl</b><sup>&minus;</sup></span><span class="ion ion-f"><b>NaCl</b></span></div>
-        <p class="fd-note">الأيونات تتحد حتى تتعادل الشحنات.</p>
-      </div>
-    </section>
-    <section class="landing-section" aria-labelledby="steps-h"><h2 id="steps-h">كيف تبدأ؟</h2><div class="steps-grid"><div class="step-card"><div class="step-num">1</div><h3>أنشئ حسابك</h3><p>باسم مستخدم أو بريد إلكتروني وكلمة مرور، أو بحساب جوجل في ثوانٍ.</p></div><div class="step-card"><div class="step-num">2</div><h3>ذاكر بذكاء</h3><p>جداول مرجعية وبطاقات ومختبر لتكوين الصيغ.</p></div><div class="step-card"><div class="step-num">3</div><h3>اختبر نفسك</h3><p>اختبارات وتحديات تكشف نقاط ضعفك وتتابع تقدمك.</p></div></div></section>
-    <div class="landing-info-grid">
-      <div class="goal-card"><div><h2><img class="site-icon" src="../assets/icons/target.png" alt=""> هدف المنصة ورسالتنا</h2><p>تم تصميم <strong>«كميولوجي»</strong> لتحويل حفظ الجداول الكيميائية في المرحلة الإعدادية من تلقين تقليدي مرهق إلى تجربة تفاعلية ممتعة تعتمد على <strong>التذكر النشط (Active Recall)</strong> والتعلم باللعب، مما يمكّن الطالب من إتقان التكافؤات وتركيب الصيغ الكيميائية بثقة.</p></div><div class="goal-highlight-tag"><img class="site-icon" src="../assets/icons/trophy.png" alt=""> مشروع تعليمي مصمم خصيصاً لخدمة طلاب المدارس العربية واللغات.</div></div>
-      <div class="features-showcase-grid"><a class="feature-mini-card" data-go="game" href="../ar/login/?go=game"><span class="f-icon"><img class="site-icon" src="../assets/icons/joystick.png" alt=""></span><h3>تحدي فرط الشحنة</h3><p>تحدي أركيد سريع لمدة 60 ثانية لفرز الأيونات، وبناء السلاسل المتتالية (Combos)، واستخدام وسائل المساعدة المعملية (Power-ups).</p></a><a class="feature-mini-card" data-go="lab" href="../ar/login/?go=lab"><span class="f-icon"><img class="site-icon" src="../assets/icons/flask.png" alt=""></span><h3>مختبر تبادل التكافؤات</h3><p>محاكي بصري خطوة بخطوة لتبادل التكافؤات وتكوين الصيغ الكيميائية.</p></a><a class="feature-mini-card" data-go="cards" href="../ar/login/?go=cards"><span class="f-icon"><img class="site-icon" src="../assets/icons/flashcard.png" alt=""></span><h3>بطاقات التذكر</h3><p>استعراض تفاعلي لـ 30 عنصراً وأيوناً ومجموعة ذرية مع خوارزمية للتركيز على نقاط الضعف.</p></a><a class="feature-mini-card" data-go="exams" href="../ar/login/?go=exams"><span class="f-icon"><img class="site-icon" src="../assets/icons/examtime.png" alt=""></span><h3>4 أنماط للاختبارات ومؤقت للمذاكرة</h3><p>اختبارات شاملة مع مكتشف أخطاء إملائية ومؤقت مذاكرة قابل للتخصيص.</p></a></div>
+<header class="lp-bar">
+    <a class="lp-brand" href="../ar/"><img class="brand-img" src="../assets/img/logo-64.png" srcset="../assets/img/logo-128.png 2x" width="30" height="30" alt=""><span>كميولوجي</span></a>
+    <div class="lp-ctl">
+      <a id="onboarding-lang-btn" href="../en/" hreflang="en" lang="en"><span aria-hidden="true">🇬🇧</span><span class="lp-lbl">English</span></a>
+      <button id="onboarding-sound-btn" type="button" onclick="toggleSound()"><span aria-hidden="true"><img class="site-icon" src="../assets/icons/sound.png" alt=""></span><span class="lp-lbl">الصوت</span></button>
+      <button id="onboarding-theme-btn" type="button" onclick="toggleTheme()"><span aria-hidden="true"><img class="site-icon" src="../assets/icons/sun.png" alt=""></span><span class="lp-lbl">الوضع الفاتح</span></button>
     </div>
-    <section class="landing-section" aria-labelledby="faq-h"><h2 id="faq-h">أسئلة شائعة</h2><div class="faq-list"><details><summary>ما هي منصة كميولوجي؟</summary><p>كميولوجي منصة تعليمية تفاعلية تساعد طلاب الصف الثالث الإعدادي على إتقان رموز العناصر الكيميائية والتكافؤات والمجموعات الذرية وكتابة الصيغ الكيميائية بطريقة ممتعة.</p></details><details><summary>لمن صُممت المنصة؟</summary><p>صُممت لطلاب الصف الثالث الإعدادي، وهي مطابقة لمنهج كتاب العلوم المدرسي المصري.</p></details><details><summary>ماذا أستطيع أن أفعل داخل المنصة؟</summary><p>تذاكر بالجداول المرجعية والبطاقات، وتجرّب مختبر تبادل التكافؤات لتكوين الصيغ، وتختبر نفسك بأربعة أنماط اختبارات مع مصحح إملائي، وتلعب تحدي فرط الشحنة، وتنظّم وقتك بمؤقت المذاكرة.</p></details><details><summary>هل أحتاج إلى حساب؟</summary><p>تحتاج إلى حساب لحفظ تقدمك وإحصائياتك. يمكنك إنشاء حساب باسم مستخدم وكلمة مرور، أو الدخول بحساب جوجل بضغطة واحدة.</p></details><details><summary>هل تعمل المنصة على الهاتف؟</summary><p>نعم، الموقع مصمم ليعمل بشكل جيد على الهواتف والأجهزة اللوحية والحاسوب.</p></details></div></section>
-  </div>
-</main>
-<footer class="site-footer">
-  <div>© 2026 كميولوجي (Chemology) — جميع الحقوق محفوظة.</div>
-  <nav class="footer-links" aria-label="Footer"><a href="../ar/">الرئيسية</a><a href="../ar/login/">تسجيل الدخول</a><a href="../ar/signup/">إنشاء حساب</a><a href="../ar/privacy/">سياسة الخصوصية</a><a href="../ar/terms/">شروط الاستخدام</a></nav>
-  <a href="mailto:thefalconytt@gmail.com" class="footer-support-link" title="للاستفسارات والدعم الفني:" aria-label="للاستفسارات والدعم الفني: thefalconytt@gmail.com"><img class="site-icon" src="../assets/icons/email.png" alt=""> thefalconytt@gmail.com</a>
-</footer>
+</header>
+<script>(function(){try{if(!document.documentElement.classList.contains("light-theme"))return;var b=document.getElementById("onboarding-theme-btn"),i=b.querySelector("img"),l=b.querySelector(".lp-lbl");if(i)i.src=i.src.replace("sun.png","night.png");if(l)l.textContent="الوضع الداكن";}catch(e){}})()</script>
+<main id="main">
+<div class="lp-hero-wrap">
+  <div class="lp-lattice" aria-hidden="true"><svg id="lp-lattice" focusable="false"></svg></div>
+  <section class="lp-hero v2" aria-labelledby="lp-h1">
+    <div class="lp-hero-copy">
+      <h1 id="lp-h1">كميولوجي</h1>
+      <p class="lp-sub">منصة تفاعلية لمذاكرة كيمياء الصف الثالث الإعدادي: رموز العناصر والتكافؤ والصيغ الكيميائية.</p>
+      <p class="lp-slogan"><span class="c">بدّل التكافؤات،</span> <span class="a">وأتقن الصيغة.</span></p>
+      <div class="lp-actions">
+        <a class="lp-btn-main" id="hero-start-btn" href="../ar/signup/"><img class="site-icon" src="../assets/icons/rocket.png" alt=""> ابدأ رحلتك العلمية الآن</a>
+        <a class="lp-btn-text" id="hero-login-link" href="../ar/login/">لديك حساب؟ سجّل دخولك</a>
+      </div>
+    </div>
+    <div class="sw-col">
+      <div class="sw" id="sw" tabindex="0" role="group" aria-label="الأيونات تتحد حتى تتعادل الشحنات." aria-describedby="sw-desc" aria-keyshortcuts="Space ArrowLeft ArrowRight"
+           data-one="الرقم 1 لا يُكتب" data-simplify="نختصر: {g}" data-desc="أيون {c} {cs} وأيون {a} {as} يتبادلان الشحنات فيكوّنان {f}، {n}.">
+        <div class="sw-head"><p class="sw-cap">الأيونات تتحد حتى تتعادل الشحنات.</p>
+          <div class="sw-ctl">
+            <button type="button" id="lp-pause" aria-pressed="false" data-pause="إيقاف" data-play="تشغيل"><img id="lp-pause-ico" src="../assets/icons/pause.png" alt="" width="16" height="16"><span class="lp-lbl" id="lp-pause-lbl">إيقاف</span></button>
+            <button type="button" id="lp-next"><img src="../assets/icons/skip.png" alt="" width="16" height="16"><span class="lp-lbl">المركب التالي</span></button>
+          </div>
+        </div>
+        <div class="sw-floor" id="sw-floor" dir="ltr" aria-hidden="true"></div>
+        <ol class="sw-steps"><li><button type="button" data-step="0">الأيونات</button></li><li><button type="button" data-step="1">تبادل التكافؤات</button></li><li><button type="button" data-step="2">الصيغة</button></li></ol>
+        <div class="sw-bar" aria-hidden="true"><i id="sw-bar"></i></div>
+        <p class="sw-sr" id="sw-desc"></p>
+        <p class="sw-sr" id="sw-live" aria-live="polite"></p>
+      </div>
+      <div class="sw-try" id="sw-try">
+        <h2 class="sw-try-h">جرّبها بنفسك</h2>
+        <p class="sw-try-hint">اختر أيونًا موجبًا وأيونًا سالبًا.</p>
+        <div class="sw-picks">
+          <div><span class="sw-pick-l" id="sw-pick-cl">أيونات موجبة</span><div class="sw-pick" id="sw-pick-c" role="group" aria-labelledby="sw-pick-cl"></div></div>
+          <div><span class="sw-pick-l" id="sw-pick-al">أيونات سالبة</span><div class="sw-pick" id="sw-pick-a" role="group" aria-labelledby="sw-pick-al"></div></div>
+        </div>
+        <p class="sw-more" id="sw-more" aria-live="polite"><span>في المختبر الكامل كل الـ30 أيونًا ومجموعة ذرية.</span><a class="sw-more-btn" href="../ar/signup/"><img class="site-icon" src="../assets/icons/rocket.png" alt=""> ابدأ رحلتك العلمية الآن</a></p>
+      </div>
+    </div>
+    <p class="lp-fit"><img class="site-icon" src="../assets/icons/check.png" alt=""> مطابق لمنهج كتاب العلوم المدرسي المصري</p>
+  </section>
 </div>
-<script src="../assets/js/common.js?v=38437d38"></script>
-<script src="../assets/js/landing.js?v=38437d38"></script>
+<section class="lp-band lp-band-steps" aria-labelledby="steps-h">
+  <div class="lp-in"><h2 id="steps-h" class="lp-rv">كيف تبدأ؟</h2><ol class="lp-steps" id="lp-steps"><li class="lp-rv" style="--i:0"><span class="lp-atom" aria-hidden="true">1</span><span class="lp-bond" aria-hidden="true"></span><h3>أنشئ حسابك</h3><p>باسم مستخدم أو بريد إلكتروني وكلمة مرور، أو بحساب جوجل في ثوانٍ.</p></li><li class="lp-rv" style="--i:1"><span class="lp-atom" aria-hidden="true">2</span><span class="lp-bond" aria-hidden="true"></span><h3>ذاكر بذكاء</h3><p>جداول مرجعية وبطاقات ومختبر لتكوين الصيغ.</p></li><li class="lp-rv" style="--i:2"><span class="lp-atom" aria-hidden="true">3</span><h3>اختبر نفسك</h3><p>اختبارات وتحديات تكشف نقاط ضعفك وتتابع تقدمك.</p></li></ol></div>
+  <svg class="lp-meniscus" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90 L0 30 C 360 92, 1080 92, 1440 30 L1440 90 Z"/></svg>
+</section>
+<section class="lp-band lp-band-tools" aria-labelledby="tools-h">
+  <div class="lp-in lp-tools-wrap">
+    <div class="lp-mission lp-rv"><h2 id="tools-h"><img class="site-icon" src="../assets/icons/target.png" alt=""> هدف المنصة ورسالتنا</h2><p>تم تصميم <strong>«كميولوجي»</strong> لتحويل حفظ الجداول الكيميائية في المرحلة الإعدادية من تلقين تقليدي مرهق إلى تجربة تفاعلية ممتعة تعتمد على <strong>التذكر النشط (Active Recall)</strong> والتعلم باللعب، مما يمكّن الطالب من إتقان التكافؤات وتركيب الصيغ الكيميائية بثقة.</p><p class="lp-tag"><img class="site-icon" src="../assets/icons/trophy.png" alt=""> مشروع تعليمي مصمم خصيصاً لخدمة طلاب المدارس العربية واللغات.</p></div>
+    <ul class="lp-tools"><li class="lp-rv" style="--i:0"><a class="lp-tool" data-go="game" href="../ar/login/?go=game"><span class="lp-ico" aria-hidden="true"><img class="site-icon" src="../assets/icons/joystick.png" alt=""></span><h3>تحدي فرط الشحنة</h3><p>تحدي أركيد سريع لمدة 60 ثانية لفرز الأيونات، وبناء السلاسل المتتالية (Combos)، واستخدام وسائل المساعدة المعملية (Power-ups).</p></a></li><li class="lp-rv" style="--i:1"><a class="lp-tool" data-go="lab" href="../ar/login/?go=lab"><span class="lp-ico" aria-hidden="true"><img class="site-icon" src="../assets/icons/flask.png" alt=""></span><h3>مختبر تبادل التكافؤات</h3><p>محاكي بصري خطوة بخطوة لتبادل التكافؤات وتكوين الصيغ الكيميائية.</p></a></li><li class="lp-rv" style="--i:2"><a class="lp-tool" data-go="cards" href="../ar/login/?go=cards"><span class="lp-ico" aria-hidden="true"><img class="site-icon" src="../assets/icons/flashcard.png" alt=""></span><h3>بطاقات التذكر</h3><p>استعراض تفاعلي لـ 30 عنصراً وأيوناً ومجموعة ذرية مع خوارزمية للتركيز على نقاط الضعف.</p></a></li><li class="lp-rv" style="--i:3"><a class="lp-tool" data-go="exams" href="../ar/login/?go=exams"><span class="lp-ico" aria-hidden="true"><img class="site-icon" src="../assets/icons/examtime.png" alt=""></span><h3>4 أنماط للاختبارات ومؤقت للمذاكرة</h3><p>اختبارات شاملة مع مكتشف أخطاء إملائية ومؤقت مذاكرة قابل للتخصيص.</p></a></li></ul>
+  </div>
+  <svg class="lp-meniscus" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90 L0 30 C 360 92, 1080 92, 1440 30 L1440 90 Z"/></svg>
+</section>
+<section class="lp-band lp-band-faq" aria-labelledby="faq-h">
+  <div class="lp-in"><h2 id="faq-h" class="lp-rv">أسئلة شائعة</h2><div class="lp-faq"><details class="lp-rv" style="--i:0"><summary>ما هي منصة كميولوجي؟</summary><p>كميولوجي منصة تعليمية تفاعلية تساعد طلاب الصف الثالث الإعدادي على إتقان رموز العناصر الكيميائية والتكافؤات والمجموعات الذرية وكتابة الصيغ الكيميائية بطريقة ممتعة.</p></details><details class="lp-rv" style="--i:1"><summary>لمن صُممت المنصة؟</summary><p>صُممت لطلاب الصف الثالث الإعدادي، وهي مطابقة لمنهج كتاب العلوم المدرسي المصري.</p></details><details class="lp-rv" style="--i:2"><summary>ماذا أستطيع أن أفعل داخل المنصة؟</summary><p>تذاكر بالجداول المرجعية والبطاقات، وتجرّب مختبر تبادل التكافؤات لتكوين الصيغ، وتختبر نفسك بأربعة أنماط اختبارات مع مصحح إملائي، وتلعب تحدي فرط الشحنة، وتنظّم وقتك بمؤقت المذاكرة.</p></details><details class="lp-rv" style="--i:3"><summary>هل أحتاج إلى حساب؟</summary><p>تحتاج إلى حساب لحفظ تقدمك وإحصائياتك. يمكنك إنشاء حساب باسم مستخدم وكلمة مرور، أو الدخول بحساب جوجل بضغطة واحدة.</p></details><details class="lp-rv" style="--i:4"><summary>هل تعمل المنصة على الهاتف؟</summary><p>نعم، الموقع مصمم ليعمل بشكل جيد على الهواتف والأجهزة اللوحية والحاسوب.</p></details></div></div>
+</section>
+</main>
+<footer class="lp-foot"><svg class="lp-meniscus" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90 L0 30 C 360 92, 1080 92, 1440 30 L1440 90 Z"/></svg>
+  <span>© 2026 كميولوجي (Chemology) — جميع الحقوق محفوظة.</span>
+  <nav aria-label="Footer"><a href="../ar/">الرئيسية</a><a href="../ar/login/">تسجيل الدخول</a><a href="../ar/signup/">إنشاء حساب</a><a href="../ar/privacy/">سياسة الخصوصية</a><a href="../ar/terms/">شروط الاستخدام</a></nav>
+  <a class="lp-mail" href="mailto:chemologysupport@gmail.com" title="للاستفسارات والدعم الفني:" aria-label="للاستفسارات والدعم الفني: chemologysupport@gmail.com"><img class="site-icon" src="../assets/icons/email.png" alt=""> chemologysupport@gmail.com</a>
+</footer>
+<script src="../assets/js/common.js?v=f3f2227f"></script>
+<script src="../assets/js/landing.js?v=f3f2227f"></script>
+<script src="../assets/js/curriculum.js?v=f3f2227f"></script>
+<script src="../assets/js/swap-stage.js?v=f3f2227f"></script>
 </body>
 </html>

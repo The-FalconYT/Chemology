@@ -187,3 +187,48 @@ FIX (site now works at a domain root AND in any sub-folder; verified in headless
 - JS: `common.js` defines `SITE_BASE` (absolute URL of the folder holding /assets, /ar, /en, derived from where common.js itself was loaded) and `ASSETS = SITE_BASE + 'assets'`. All scripts build links with `SITE_BASE + PAGE_LANG + '/app/'`, `SITE_BASE + 'assets/icons/..'` etc. Never write `'/' + PAGE_LANG` or `'/assets/..'` in JS. Firebase e-mail-link URLs also use SITE_BASE.
 STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (`/en/login/`); hosts that drop the slash on a sub-folder deployment can mis-resolve relative links. (2) Opening files by double-click (file://) is not supported: folder links need a web server. (3) `SITE_URL` at the top of build_site.py (canonical/sitemap/og:image) is still https://chemology.edgeone.dev: change it to the real domain and rebuild. (4) Firebase Console -> Authentication -> Settings -> Authorized domains must list the new domain or Google sign-in / e-mail links will fail there. (5) Upload the CONTENTS of the folder (index.html must sit at the root of what the host publishes), not the .zip itself and not a wrapper folder.
 
+
+## Update (landing redesign "copper sulfate" + three fixes)
+- **Data-loss fix:** `fetchAccountFromCloud` (`tools/src/common.js`) returns `null` only for a real 404 (new user). Offline, timeout, 401/403/429/5xx now throw `auth/network-request-failed`, so logging in on a new device can no longer overwrite saved cloud progress with zeros; the login pages show "Could not reach the server".
+- **Gateway:** the root page redirects only when `chem_lang` is already saved. First-time visitors and crawlers stay on it.
+- **`edgeone.json`:** security headers (X-Frame-Options DENY, CSP frame-ancestors 'none', nosniff, Referrer-Policy, Permissions-Policy, HSTS). Assumes EdgeOne publishes `Chemology_Site_updated/`.
+- **Landing page** (`landing()` in `build_site.py`, `tools/src/landing.js`, new `tools/src/css/13-landing.css`):
+  - Solution-blue hero with an ionic-lattice background that fades into the page; full-width bands (steps / tools / FAQ) with one glow each (amber / aqua / blue) and meniscus curves between them.
+  - The "ions uniting" box: ions spring in, charges pulse, the valency numbers cross over and land on the other ion, then fuse into the compound card. Pause/Play + Next, equation caption, step tracker, timer.
+  - All original words and icons are kept; the only new copy is the keyword line under the H1 and the box controls.
+  - Motion: transform/opacity only, done by ~1s on load, click "bond" ripple, cross-document View Transition to login/signup (CSS only). `prefers-reduced-motion` turns every animation off.
+  - Every rule in `13-landing.css` is scoped to `body[data-page="landing"]` with `lp-` classes. The old landing rules in `02-` and `12-` are now unused but were left on purpose; remove them once every page is redone.
+- The support address is read from the `CHEM_SUPPORT_EMAIL` environment variable; the build stops if it is missing (it is not stored in the source).
+
+## Update (new logo "Bond C")
+- The C is an electron orbit left open; its two ends are a + ion (amber) and a − ion (aqua) about to bond, same colour meaning as the landing page.
+- Master SVGs and the generator are in `tools/logo/` (`bond-c.svg`, `bond-c-small.svg` for 16/32 px without the fine glyphs, `bond-c-square.svg` full-bleed for maskable/Apple). Regenerate every icon with `node tools/logo/make_logo.js` (Playwright + Pillow).
+- Replaced: `favicon.ico` (16/32/48), `assets/img/favicon-48.png`, `logo-64.png`, `logo-128.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`. Same file names and sizes, so no markup changed.
+- Not changed: `og-image.png` (the social share picture still shows a generic atom).
+
+## Update (share banner + profile picture)
+- `assets/img/og-image.png` (1200x630) redesigned to match the site: Bond C logo, "Chemology / كميولوجي", the tagline in EN and AR, chips "9th Grade · Game · Formula Lab · Flashcards · Exams", and a still of the valency swap: Al³⁺ and O²⁻, crossing arrows labelled 3 and 2, Al₂O₃, the balanced ionic equation 2Al³⁺ + 3O²⁻ → Al₂O₃ and the charge check 2×(+3) + 3×(−2) = 0. "Chemology" uses the site wordmark font (Recombo NBP Square). Added "Game" and the Arabic tagline; every old word kept.
+- `tools/logo/chemology-pfp-1024.png`: square profile picture, safe for circle crops.
+- Source: `tools/logo/banner.html`; regenerate both with `node tools/logo/make_banner.js` (after `make_logo.js`).
+
+## Update (banner: equation removed; logo stays Bond C)
+- A "Planet C" logo was tried and pushed (commit ae36410), then reverted at the owner's request: the site and the banner both keep Bond C. That commit still holds the Planet C brand kit if it is ever wanted.
+- `og-image.png`: the equation and charge check under the valency swap were removed and the card shortened to fit (`tools/logo/banner.html`). Regenerate with `node tools/logo/make_banner.js`.
+
+## Update (new hero stage + Try it yourself on the landing page; light-mode parity)
+- `tools/src/swap-stage.js` + `tools/src/css/14-swap-stage.css`: the valency swap stage (one WAAPI timeline per compound: enter, charge pulse, scissors swap, bond, charge check, reveal with name + balanced equation) and the "Try it yourself" picker (4 positive + 4 negative ions from `app/02-curriculum-data.js`). Now the real landing hero: `landing()` renders `hero_v2(lang)` and loads `curriculum.js` + `swap-stage.js`; the `stage-preview` pages are gone. New microcopy in `ST`.
+- Light mode, same layout and animation, restyled for a white card:
+  - `.sw` light tokens: background is a pale solution-blue tint with a faint dot grid (was flat #fff); `--sw-cat` #e39a1e -> #b86a00 and `--sw-an` #1fae9e -> #00877a (borders, swap paths, bar: 2.2-2.8:1 -> 3.6-4.1:1); `--sw-line` #d3ddf6 -> #c3cff0; neutral shadow layer added.
+  - Swap paths 3px in light; charge tokens #a85f00 / #007a6e with white signs (4.9 / 5.2:1); Pause/Next and idle step chips get a white face.
+  - `13-landing.css`: light cards (tools, mission, FAQ) get neutral shadows instead of coloured glows; phone timeline atom 3 + dashed rings outlined.
+- Theme button: in light mode it painted "Light Mode" + sun on the first frame until common.js ran. `theme_btn_fix()` (inline script right after the landing header) sets "Dark Mode" + moon immediately.
+- Checked: dark mode pixel-identical before/after (40 frames, max channel diff 2); rendered-pixel contrast on 1522 text elements, light and dark, 0 failures; axe-core 0 violations.
+- Steps band, light mode only: no meniscus curve under "How to get started"; the band is 150px taller and `--lp-fade` follows an ease-in-out (smoothstep) curve in 21 stops from the hero navy to `--lp-alt`, so neither the top nor the bottom of the fade shows a line. The amber glow sits up near the cards. Dark mode keeps the curve and its original fade.
+- "Try it yourself" chips: chunky cartoon keys like the main button (solid coral / teal face, ink outline; coral rather than amber so they do not look like the main button, darker edge below; hover lifts, press and pick push it in, picked gets a white ring). Transform-only motion; same in both themes. Text 8.5:1 / 10.9:1.
+- Hero copy (owner's request): the audience badge pill and the long grey paragraph are removed (EN + AR, in `landing()` and `hero_v2()`); the white keyword line under the name stays. New slogan after it, halves in the ion colours: EN "Swap the valencies. Nail the formula." / AR "بدّل التكافؤات، وأتقن الصيغة." (`ST[lang]['slogan']`, `.lp-slogan` in `13-landing.css`; each half stays whole when it wraps).
+- "Try it yourself" positive chips are coral (#ff9470 / edge #c4532f / ink #2a0c00) so they do not look like the amber main button.
+- Final test pass fixes:
+  - The picker chips are added by JS, so `.sw-pick` reserves their height (148px, 70px under 560px); the hero no longer jumps when they appear (CLS 0.03 -> 0).
+  - `.lp-hero-wrap { overflow-x: clip }`: the ion tiles fly in from past the screen edge on phones; the page no longer widens for a moment (it caused a sideways pan and a layout shift in RTL).
+  - The lattice grid is drawn as one `<path class="grid">` instead of ~1100 `<line>`s (same look, far fewer nodes).
+- Checks: core tests 38/38; stage controls 25/25 EN and AR; reduced motion 6/6; no overflow and no page errors on every page (EN/AR x dark/light x 390/1280); axe 0 violations; rendered-pixel contrast 0 failures (1986 texts per theme); 60fps at 390px with 4x CPU throttle; logged-in CTA and tool links point at `/app/`.
