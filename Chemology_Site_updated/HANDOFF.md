@@ -207,6 +207,6 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
 - Not changed: `og-image.png` (the social share picture still shows a generic atom).
 
 ## Update (share banner + profile picture)
-- `assets/img/og-image.png` (1200x630) redesigned to match the site: Bond C logo, "Chemology / كميولوجي", the tagline in EN and AR, chips "9th Grade · Game · Formula Lab · Flashcards · Exams", and a still of the Al³⁺ + O²⁻ → Al₂O₃ valency swap. Added "Game" and the Arabic tagline; every old word kept.
+- `assets/img/og-image.png` (1200x630) redesigned to match the site: Bond C logo, "Chemology / كميولوجي", the tagline in EN and AR, chips "9th Grade · Game · Formula Lab · Flashcards · Exams", and a still of the valency swap: Al³⁺ and O²⁻, crossing arrows labelled 3 and 2, Al₂O₃, the balanced ionic equation 2Al³⁺ + 3O²⁻ → Al₂O₃ and the charge check 2×(+3) + 3×(−2) = 0. "Chemology" uses the site wordmark font (Recombo NBP Square). Added "Game" and the Arabic tagline; every old word kept.
 - `tools/logo/chemology-pfp-1024.png`: square profile picture, safe for circle crops.
 - Source: `tools/logo/banner.html`; regenerate both with `node tools/logo/make_banner.js` (after `make_logo.js`).
