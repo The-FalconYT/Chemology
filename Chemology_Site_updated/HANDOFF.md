@@ -198,4 +198,4 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
   - All original words and icons are kept; the only new copy is the keyword line under the H1 and the box controls.
   - Motion: transform/opacity only, done by ~1s on load, click "bond" ripple, cross-document View Transition to login/signup (CSS only). `prefers-reduced-motion` turns every animation off.
   - Every rule in `13-landing.css` is scoped to `body[data-page="landing"]` with `lp-` classes. The old landing rules in `02-` and `12-` are now unused but were left on purpose; remove them once every page is redone.
-- `SUPPORT_EMAIL` can be overridden with the `CHEM_SUPPORT_EMAIL` env var (test builds); the default is the real address.
+- The support address is read from the `CHEM_SUPPORT_EMAIL` environment variable; the build stops if it is missing (it is not stored in the source).

@@ -7,9 +7,9 @@ Bilingual (Arabic RTL / English) chemistry practice site for Egyptian 9th grader
 - Source of truth: `Chemology_Site_updated/tools/src/*` and `tools/build_site.py` (Python stdlib only).
 - **Never hand-edit** `ar/`, `en/`, `assets/`, `index.html`, `sitemap.xml` etc.: they are generated. Edit the sources, then rebuild:
   ```bash
-  cd Chemology_Site_updated && python3 tools/build_site.py
+  cd Chemology_Site_updated && CHEM_SUPPORT_EMAIL=you@example.com python3 tools/build_site.py
   ```
-  `CHEM_SUPPORT_EMAIL=… python3 tools/build_site.py` overrides the support address (for test builds only).
+  The support address comes only from `CHEM_SUPPORT_EMAIL` (set in the shell or the cloud environment's variables); the build stops without it.
 - CSS: `tools/src/css/NN-*.css`, loaded on every page in numeric order. JS: `common.js` (all pages), `landing.js`, `auth.js`, app modules in `tools/src/app/NN-*.js`.
 - `HANDOFF.md` is the changelog: add an "Update" entry for every change.
 

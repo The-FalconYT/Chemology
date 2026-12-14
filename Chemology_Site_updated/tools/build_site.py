@@ -11,8 +11,13 @@ ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, 'src')
 
 SITE_URL = 'https://chemology.edgeone.dev'          # <-- no trailing slash
-# Support / contact address shown in every footer and in the legal pages (CHEM_SUPPORT_EMAIL overrides it for a test build).
-SUPPORT_EMAIL = os.environ.get('CHEM_SUPPORT_EMAIL') or 'thefalconytt@gmail.com'
+# Support / contact address shown in every footer and in the legal pages. It is read from the CHEM_SUPPORT_EMAIL
+# environment variable (set it in your shell, or in the cloud environment's settings), so the address is not stored here:
+#     CHEM_SUPPORT_EMAIL=you@example.com python3 tools/build_site.py
+SUPPORT_EMAIL = os.environ.get('CHEM_SUPPORT_EMAIL', '').strip()
+if __name__ == '__main__' and '@' not in SUPPORT_EMAIL:
+    raise SystemExit('Set CHEM_SUPPORT_EMAIL to the support address before building, e.g.\n'
+                     '    CHEM_SUPPORT_EMAIL=you@example.com python3 tools/build_site.py')
 TODAY = datetime.date.today().isoformat()
 def _src_hash():                                       # cache-busting: changes whenever any css/js source changes
     import hashlib
