@@ -231,11 +231,10 @@ body[data-page="landing"] .lp-atom { position: absolute; top: -23px; inset-inlin
 body[data-page="landing"] .lp-steps li:nth-child(1) .lp-atom { background: var(--lp-amber); } body[data-page="landing"] .lp-steps li:nth-child(2) .lp-atom { background: var(--lp-aqua); } body[data-page="landing"] .lp-steps li:nth-child(3) .lp-atom { background: #f2f6ff; }
 body[data-page="landing"] .lp-atom::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.35); }
 body[data-page="landing"] .lp-bond { position: absolute; top: -1.5px; height: 3px; inset-inline-start: 66px; inset-inline-end: -48px; border-radius: 2px; z-index: 0;
-  background: linear-gradient(90deg, var(--lp-amber), var(--lp-aqua)); transform: scaleX(0); transform-origin: left; transition: transform 1.3s var(--lp-ease) .3s; }
+  background: linear-gradient(90deg, var(--lp-amber), var(--lp-aqua)); transform-origin: left; }
 html[dir="rtl"] body[data-page="landing"] .lp-bond { transform-origin: right; background: linear-gradient(-90deg, var(--lp-amber), var(--lp-aqua)); }
-body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond { background: linear-gradient(90deg, var(--lp-aqua), #f2f6ff); transition-delay: .75s; }
+body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond { background: linear-gradient(90deg, var(--lp-aqua), #f2f6ff); }
 html[dir="rtl"] body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond { background: linear-gradient(-90deg, var(--lp-aqua), #f2f6ff); }
-body[data-page="landing"] .lp-steps.seen .lp-bond { transform: none; }
 body[data-page="landing"] .lp-steps h3 { font-size: 1.12rem; margin-bottom: 4px; }
 body[data-page="landing"] .lp-steps p { color: var(--lp-muted); }
 
@@ -291,6 +290,11 @@ body[data-page="landing"] .lp-mail { gap: 8px; padding: 6px 12px; border-radius:
 body[data-page="landing"] .lp-foot a:hover { color: var(--lp-on-sol); text-decoration: underline; }
 
 /* ===== motion ===== */
+/* Ordered entrance (landing.js): html.lp-anim is set in <head> before the first paint, so nothing flashes. Each piece below starts
+   hidden and is revealed in page order, one after another. Without JS (or with reduced motion) the class is never set / is removed. */
+html.lp-anim body[data-page="landing"] :is(.lp-hero-copy > *, .lp-hero .lp-fit, .lp-hero .sw-col, .lp-rv, .lp-steps .lp-atom) { opacity: 0; }
+html.lp-anim body[data-page="landing"] .lp-bond:not(.on) { transform: scaleX(0); }
+@media (max-width: 900px) { html.lp-anim body[data-page="landing"] .lp-bond:not(.on) { transform: scaleY(0); } }
 @keyframes lp-pop { from { opacity: 0; transform: scale(0); } }
 @keyframes lp-lat-in { from { opacity: 0; transform: scale(1.06); } }
 @keyframes lp-drift { to { transform: translate(-22px, -14px); } }
@@ -302,15 +306,7 @@ body[data-page="landing"] .lp-foot a:hover { color: var(--lp-on-sol); text-decor
   /* the lattice fades in as ONE layer (opacity + scale run on the GPU). Per-dot pops (~560 SVG animations) repainted the whole lattice every frame and made the load stutter */
   body[data-page="landing"] .lp-lattice { animation: lp-lat-in 1.6s cubic-bezier(.25, .8, .25, 1) .1s both; }
   body[data-page="landing"] .lp-lattice svg { animation: lp-drift 40s ease-in-out infinite alternate; }
-  /* slow enough to be seen: each line rises over 1s, 150ms apart */
-  body[data-page="landing"] .lp-hero-copy > :nth-child(-n+5) { animation: lp-rise 1s var(--lp-ease) both; }
-  body[data-page="landing"] .lp-hero-copy > :nth-child(1) { animation-delay: .15s; } body[data-page="landing"] .lp-hero-copy > :nth-child(2) { animation-delay: .3s; }
-  body[data-page="landing"] .lp-hero-copy > :nth-child(3) { animation-delay: .45s; } body[data-page="landing"] .lp-hero-copy > :nth-child(4) { animation-delay: .6s; }
-  body[data-page="landing"] .lp-hero-copy > :nth-child(5) { animation-delay: .75s; }
-  body[data-page="landing"] .lp-fit { animation: lp-rise 1s var(--lp-ease) .9s both; }
   body[data-page="landing"] .lp-stage { animation: lp-rise .65s var(--lp-ease) .3s both; }
-  body[data-page="landing"] .lp-rv { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--lp-ease), transform 1s var(--lp-ease); transition-delay: calc(var(--i, 0) * 140ms); }
-  body[data-page="landing"] .lp-rv.in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-page="landing"] *, body[data-page="landing"] *::before, body[data-page="landing"] *::after { animation: none !important; transition: none !important; }
@@ -329,10 +325,8 @@ body[data-page="landing"] .lp-foot a:hover { color: var(--lp-on-sol); text-decor
   body[data-page="landing"] .lp-atom { top: 16px; inset-inline-start: -24px; }
   body[data-page="landing"] .lp-bond, html[dir="rtl"] body[data-page="landing"] .lp-bond, body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond, html[dir="rtl"] body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond {
     top: 62px; bottom: -38px; height: auto; width: 3px; inset-inline-start: -2.5px; inset-inline-end: auto; transform-origin: top; }
-  body[data-page="landing"] .lp-bond { transform: scaleY(0); }
   body[data-page="landing"] .lp-bond, html[dir="rtl"] body[data-page="landing"] .lp-bond { background: linear-gradient(180deg, var(--lp-amber), var(--lp-aqua)); }
   body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond, html[dir="rtl"] body[data-page="landing"] .lp-steps li:nth-child(2) .lp-bond { background: linear-gradient(180deg, var(--lp-aqua), #f2f6ff); }
-  body[data-page="landing"] .lp-steps.seen .lp-bond { transform: none; }
   body[data-page="landing"] .lp-eq { height: 210px; }
   /* light, phones: the atoms sit on the pale part of the fade, so the white atom and the dashed rings need an outline */
   html.light-theme body[data-page="landing"] .lp-atom::after { border-color: rgba(12,24,56,.28); }

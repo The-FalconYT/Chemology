@@ -342,8 +342,9 @@
     root.classList.add('sw-on');
     if (STILL) root.classList.add('sw-still');
     const start = () => { lastW = floor.clientWidth; if (!P) show(CYCLE[0], false); };   // a pair picked in the first second is kept
-    // the first ions fly in once the stage card has risen into place (its entrance ends ~1.2s), so the two motions don't overlap
-    const later = () => setTimeout(start, STILL ? 0 : Math.max(0, 1150 - performance.now()));
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(later, later);
+    // the first ions fly in only once landing.js has landed the stage card (its ordered entrance), so nothing overlaps
+    const begin = () => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start, start);
+    if (STILL || window.__lpStageIn || !document.documentElement.classList.contains('lp-anim')) begin();
+    else { document.addEventListener('lp:stage-in', begin, { once: true }); setTimeout(begin, 9000); }   // safety net
     window.ChemStage = { seek: ms => { if (!userPaused) setPaused(true); seek(ms); }, plan: () => P, show: (c, a) => { mine = null; show([c, a], false); }, get t() { return now(); } };   // for tests / screenshots
 })();
