@@ -232,3 +232,17 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
   - `.lp-hero-wrap { overflow-x: clip }`: the ion tiles fly in from past the screen edge on phones; the page no longer widens for a moment (it caused a sideways pan and a layout shift in RTL).
   - The lattice grid is drawn as one `<path class="grid">` instead of ~1100 `<line>`s (same look, far fewer nodes).
 - Checks: core tests 38/38; stage controls 25/25 EN and AR; reduced motion 6/6; no overflow and no page errors on every page (EN/AR x dark/light x 390/1280); axe 0 violations; rendered-pixel contrast 0 failures (1986 texts per theme); 60fps at 390px with 4x CPU throttle; logged-in CTA and tool links point at `/app/`.
+
+## Update (hero balance on wide screens; smoother, slower page entrance)
+- Owner's request: on wide windows the name and copy were small with wide empty margins, and the ion stage was the biggest thing. From 901px up (`14-swap-stage.css`):
+  - The hero grows to 1520px wide; the stage card is `clamp(380px, 42%, 560px)` and the copy takes the rest.
+  - The copy column is a size container, so the name, line, slogan and curriculum line scale with it (`cqi`): the name is about 146px at a 1620px window. The buttons are bigger from 1200px.
+  - The title block is centred, a touch high, against the stage column. The stage's ion text follows the card width (`10.4cqi`).
+  - A narrow card (`@container` under 480px, roughly 900-1100px windows) uses icon-only Pause / Next. Phones and tablets are unchanged.
+- Load stutter: the lattice no longer pops in dot by dot (about 560 SVG animations repainted the whole lattice every frame). The layer now fades in once (`lp-lat-in`, opacity + scale). During load, main-thread style/layout/paint went from 253ms to 97ms and raster from 889ms to 265ms; a 390px phone at 4x CPU went from about 18 slow frames to 1-2.
+- Slower, readable motion:
+  - The hero lines rise 1s each, 150ms apart; the stage card rises over 1.1s.
+  - The first ions fly in once the card has settled (`swap-stage.js` starts about 1.15s after navigation).
+  - Section reveals take 0.9-1s, 140ms apart; the step bonds draw over 1.3s.
+- `swap-stage.js` is guarded until the first compound exists, so a step button, Next or a picked pair in that first second works; a picked pair is kept.
+- Checks: core 38/38; controls 25/25 EN and AR; reduced motion 6/6; early interactions 12/12; no overflow at 390-2560px; layout shift about 0; axe 0 violations; contrast 0 failures (1954 texts per theme).

@@ -233,7 +233,7 @@
     const pauseBtn = $('lp-pause'), nextBtn = $('lp-next'), steps = [...root.querySelectorAll('.sw-steps button')];
     const live = $('sw-live'), more = $('sw-more');
     const now = () => clock ? (clock.currentTime || 0) : 0;
-    function seek(ms) { anims.forEach(a => { a.currentTime = ms; }); lastT = ms; mark(ms); }
+    function seek(ms) { if (!P) return; anims.forEach(a => { a.currentTime = ms; }); lastT = ms; mark(ms); }   // !P: nothing built yet (autoplay starts ~1s after load)
     function mark(t) {
         const ph = t < P.S ? 0 : t < P.D ? 1 : 2;
         steps.forEach((b, i) => { if (i === ph) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
@@ -249,6 +249,7 @@
         sync();
     }
     function sync() {
+        if (!P) return;
         const go = !STILL && !userPaused && !halted;
         if (go) anims.forEach(a => a.play());
         else { const t = now(); anims.forEach(a => { a.pause(); a.currentTime = t; }); }   // pin the time: a pause alone lands a frame late
@@ -291,6 +292,7 @@
     if (pauseBtn) pauseBtn.addEventListener('click', () => { if (userPaused && mine && now() >= P.H - 1) mine = null; setPaused(!userPaused); });   // Play after your own pair: on with the loop
     if (nextBtn) nextBtn.addEventListener('click', () => show(next(1), true));
     steps.forEach((b, i) => b.addEventListener('click', () => {
+        if (!P) show(CYCLE[0], false);   // pressed before autoplay began: build the first compound now
         if (STILL) { seek(P.study[i]); return; }
         if (!userPaused) setPaused(true);   // pause first, then seek: a pause takes effect one frame late
         seek(P.study[i]);
@@ -339,7 +341,9 @@
     /* ---------- start ---------- */
     root.classList.add('sw-on');
     if (STILL) root.classList.add('sw-still');
-    const start = () => { lastW = floor.clientWidth; show(CYCLE[0], false); };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start, start);
+    const start = () => { lastW = floor.clientWidth; if (!P) show(CYCLE[0], false); };   // a pair picked in the first second is kept
+    // the first ions fly in once the stage card has risen into place (its entrance ends ~1.2s), so the two motions don't overlap
+    const later = () => setTimeout(start, STILL ? 0 : Math.max(0, 1150 - performance.now()));
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(later, later);
     window.ChemStage = { seek: ms => { if (!userPaused) setPaused(true); seek(ms); }, plan: () => P, show: (c, a) => { mine = null; show([c, a], false); }, get t() { return now(); } };   // for tests / screenshots
 })();
