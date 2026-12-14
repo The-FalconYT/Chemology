@@ -14,7 +14,7 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
 #lat { position: absolute; inset: 0; }
 .copy { position: absolute; left: 72px; top: 92px; height: 446px; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
 .brand { display: flex; align-items: center; gap: 26px; }
-.brand .logo-tile { width: 124px; height: 124px; border-radius: 29px; outline: 2px solid rgba(208,219,251,.28); outline-offset: 3px; filter: drop-shadow(0 14px 30px rgba(3,10,48,.55)); flex: none; }
+.brand svg { width: 124px; height: 124px; border-radius: 29px; outline: 2px solid rgba(208,219,251,.28); outline-offset: 3px; filter: drop-shadow(0 14px 30px rgba(3,10,48,.55)); flex: none; }
 .names h1 { font-family: 'Recombo', 'Jak', sans-serif; font-weight: 400; font-synthesis: none; font-size: 80px; letter-spacing: .02em; line-height: 1; }
 .names .ar { font-family: 'Plex'; font-weight: 700; font-size: 50px; line-height: 1.25; color: #3ee6d2; direction: rtl; text-align: left; margin-top: 4px; }
 .tag { font-size: 33px; font-weight: 700; letter-spacing: -.4px; }
@@ -45,7 +45,7 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
 <svg id="lat"></svg>
 <div class="copy">
   <div class="brand">
-    <img class="logo-tile" src="<!--LOGO-->" alt="">
+    <svg viewBox="0 0 120 120"><!--LOGO--></svg>
     <div class="names"><h1>Chemology</h1><div class="ar">كميولوجي</div></div>
   </div>
   <p class="tag">Interactive Chemistry Platform<span class="ar">منصة الكيمياء التفاعلية</span></p>

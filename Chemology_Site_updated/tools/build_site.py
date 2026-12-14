@@ -348,9 +348,9 @@ def head(lang, page, title, desc, robots, extra_ld=None, root_assets='/'):
     h.append(f'<meta name="twitter:title" content="{esc(title)}">')
     h.append(f'<meta name="twitter:description" content="{esc(desc)}">')
     h.append(f'<meta name="twitter:image" content="{og_img}">')
-    h.append(f'<link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="{root_assets}assets/img/favicon-48.png?v=2" sizes="48x48" type="image/png">')
-    h.append(f'<link rel="icon" href="{root_assets}assets/img/icon-192.png?v=2" sizes="192x192" type="image/png">')
-    h.append(f'<link rel="apple-touch-icon" href="{root_assets}assets/img/apple-touch-icon.png?v=2">')
+    h.append(f'<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="{root_assets}assets/img/favicon-48.png" sizes="48x48" type="image/png">')
+    h.append(f'<link rel="icon" href="{root_assets}assets/img/icon-192.png" sizes="192x192" type="image/png">')
+    h.append(f'<link rel="apple-touch-icon" href="{root_assets}assets/img/apple-touch-icon.png">')
     h.append(f'<link rel="manifest" href="{root_assets}site.webmanifest">')
     # preload the fonts this page needs so text never shows in the fallback font first (URLs must match the @font-face urls exactly)
     _fonts = (['recombo-nbp-square', 'jakarta-var', 'firacode-var'] if lang == 'en'
@@ -372,7 +372,7 @@ BODY_OPEN = '''<body data-page="{page}" data-assets="{assets}">
 <div id="lab-bg" aria-hidden="true"></div>
 '''
 
-TOP_IMG = '<img class="brand-img" src="/assets/img/logo-64.png?v=2" srcset="/assets/img/logo-128.png?v=2 2x" width="30" height="30" alt="">'
+TOP_IMG = '<img class="brand-img" src="/assets/img/logo-64.png" srcset="/assets/img/logo-128.png 2x" width="30" height="30" alt="">'
 def top_controls(lang, page):
     t = T[lang]; o = OTHER[lang]
     return (f'<header class="site-topbar">\n'
@@ -514,12 +514,12 @@ def auth_page(lang, mode):
 <main id="main" style="width:100%;display:flex;justify-content:center;">
   <div id="auth-screen" class="auth-wide">
     <aside class="auth-aside" aria-hidden="false">
-      <a class="auth-aside-brand" href="/{lang}/"><img class="brand-img" src="/assets/img/logo-64.png?v=2" srcset="/assets/img/logo-128.png?v=2 2x" width="40" height="40" alt=""><span>{esc(t['brand'])}</span></a>
+      <a class="auth-aside-brand" href="/{lang}/"><img class="brand-img" src="/assets/img/logo-64.png" srcset="/assets/img/logo-128.png 2x" width="40" height="40" alt=""><span>{esc(t['brand'])}</span></a>
       <p class="auth-aside-tag">{esc(t['aside_tag'])}</p>
       <ul class="auth-aside-list">{aside_items}</ul>
     </aside>
     <div class="auth-card screen-animate">
-      <a class="auth-brand" href="/{lang}/"><img class="brand-img" src="/assets/img/logo-64.png?v=2" srcset="/assets/img/logo-128.png?v=2 2x" width="30" height="30" alt=""> {esc(t['brand'])}</a>
+      <a class="auth-brand" href="/{lang}/"><img class="brand-img" src="/assets/img/logo-64.png" srcset="/assets/img/logo-128.png 2x" width="30" height="30" alt=""> {esc(t['brand'])}</a>
       <h1 class="auth-title">{esc(t[mode + '_h1']).replace('Chemology', '<span class="brand-word">Chemology</span>')}</h1>
       <p class="auth-subtitle">{esc(t[mode + '_sub'])}</p>
 
@@ -592,7 +592,7 @@ def legal_page(lang, kind):
 <div id="Onboarding-wrapper">
 <main id="main" class="legal-main">
   <article class="legal-card screen-animate">
-    <a class="auth-brand" href="/{lang}/"><img class="brand-img" src="/assets/img/logo-64.png?v=2" srcset="/assets/img/logo-128.png?v=2 2x" width="30" height="30" alt=""> {esc(t['brand'])}</a>
+    <a class="auth-brand" href="/{lang}/"><img class="brand-img" src="/assets/img/logo-64.png" srcset="/assets/img/logo-128.png 2x" width="30" height="30" alt=""> {esc(t['brand'])}</a>
     <h1 class="legal-title">{esc(d['title'])}</h1>
     <p class="legal-updated">{esc(t['last_updated'])}: {long_date(lang)}</p>
     <p class="legal-intro">{intro}</p>
@@ -702,9 +702,9 @@ def gateway():
          f'<meta property="og:url" content="{SITE_URL}/">',
          f'<meta property="og:image" content="{SITE_URL}/assets/img/og-image.png">',
          '<meta name="twitter:card" content="summary_large_image">',
-         '<link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">', '<link rel="icon" href="assets/img/favicon-48.png?v=2" sizes="48x48" type="image/png">',
-         '<link rel="icon" href="assets/img/icon-192.png?v=2" sizes="192x192" type="image/png">',
-         '<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">',
+         '<link rel="icon" href="/favicon.ico" sizes="any">', '<link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">',
+         '<link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">',
+         '<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">',
          '<link rel="manifest" href="site.webmanifest">',
          css_links('')]
     for l in ld: h.append('<script type="application/ld+json">' + json.dumps(l, ensure_ascii=False) + '</script>')
@@ -716,7 +716,7 @@ document.documentElement.style.visibility='hidden';location.replace(s+'/');}catc
 </script></head>''')
     h.append(f'''<body data-page="gateway" data-assets="assets"><div id="lab-bg" aria-hidden="true"></div>
 <div id="Onboarding-wrapper"><main class="gateway-card">
-<h1><img class="brand-img" src="assets/img/logo-64.png?v=2" srcset="assets/img/logo-128.png?v=2 2x" width="30" height="30" alt=""> <span class="brand-word">Chemology</span> | كميولوجي</h1>
+<h1><img class="brand-img" src="assets/img/logo-64.png" srcset="assets/img/logo-128.png 2x" width="30" height="30" alt=""> <span class="brand-word">Chemology</span> | كميولوجي</h1>
 <p>{esc(en['land_desc'])}</p>
 <p lang="ar" dir="rtl">{esc(ar['land_desc'])}</p>
 <div class="gateway-links"><a class="primary-btn" href="ar/" hreflang="ar" lang="ar">🇪🇬 العربية</a><a class="primary-btn" href="en/" hreflang="en" lang="en">🇬🇧 English</a></div>
@@ -728,7 +728,7 @@ document.documentElement.style.visibility='hidden';location.replace(s+'/');}catc
 def not_found():
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 | Chemology — كميولوجي</title><meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/assets/img/favicon-48.png?v=2" sizes="48x48" type="image/png">{css_links('/')}</head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">{css_links('/')}</head>
 <body><div id="Onboarding-wrapper"><main class="gateway-card">
 <h1>404</h1><p>Page not found — الصفحة غير موجودة</p>
 <div class="gateway-links"><a class="primary-btn" href="/ar/">🇪🇬 الصفحة الرئيسية</a><a class="primary-btn" href="/en/">🇬🇧 Home</a></div>
@@ -766,9 +766,9 @@ def manifest():
     return json.dumps({
         "name": "Chemology — كميولوجي", "short_name": "Chemology", "description": T['en']['land_desc'],
         "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0f172a", "theme_color": "#0f172a",
-        "icons": [{"src": "assets/img/icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-                  {"src": "assets/img/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-                  {"src": "assets/img/icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
+        "icons": [{"src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                  {"src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                  {"src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
     }, ensure_ascii=False, indent=2)
 
 # ------------------------------------------------------------------ build
