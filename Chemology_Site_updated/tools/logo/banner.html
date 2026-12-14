@@ -14,7 +14,7 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
 #lat { position: absolute; inset: 0; }
 .copy { position: absolute; left: 72px; top: 92px; height: 446px; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
 .brand { display: flex; align-items: center; gap: 26px; }
-.brand svg { width: 124px; height: 124px; border-radius: 29px; outline: 2px solid rgba(208,219,251,.28); outline-offset: 3px; filter: drop-shadow(0 14px 30px rgba(3,10,48,.55)); flex: none; }
+.brand .logo-tile { width: 124px; height: 124px; border-radius: 29px; outline: 2px solid rgba(208,219,251,.28); outline-offset: 3px; filter: drop-shadow(0 14px 30px rgba(3,10,48,.55)); flex: none; }
 .names h1 { font-family: 'Recombo', 'Jak', sans-serif; font-weight: 400; font-synthesis: none; font-size: 80px; letter-spacing: .02em; line-height: 1; }
 .names .ar { font-family: 'Plex'; font-weight: 700; font-size: 50px; line-height: 1.25; color: #3ee6d2; direction: rtl; text-align: left; margin-top: 4px; }
 .tag { font-size: 33px; font-weight: 700; letter-spacing: -.4px; }
@@ -23,7 +23,7 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
 .grade { background: #ffb52e; color: #2a1800; font-weight: 800; font-size: 21px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 4px 0 #b97700; }
 .chip { font-size: 19px; font-weight: 600; color: #e6edff; padding: 8px 15px; border-radius: 999px; border: 1.5px solid rgba(208,219,251,.35); background: rgba(8,26,92,.45); }
 /* right: the valency swap, as on the landing page */
-.stage { position: absolute; right: 62px; top: 92px; width: 396px; height: 446px; border-radius: 30px;
+.stage { position: absolute; right: 62px; top: 119px; width: 396px; height: 392px; border-radius: 30px;
   background: linear-gradient(160deg, #123399, #0a1f66); border: 1.5px solid rgba(160,185,255,.28);
   box-shadow: 0 30px 70px rgba(2,8,40,.6), inset 0 1px 0 rgba(255,255,255,.12); }
 .ion { position: absolute; top: 30px; width: 128px; height: 132px; border-radius: 22px; display: grid; place-items: center; }
@@ -40,15 +40,12 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
 .formula b { font-size: 58px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
 .formula sub { font-size: .55em; vertical-align: -.25em; }
 .formula .a { color: #b26400; } .formula .o { color: #00766a; }
-.eq { position: absolute; left: 0; right: 0; top: 370px; text-align: center; font: 700 24px 'Jak'; color: #e6edff; word-spacing: 2px; }
-.eq sup, .eq sub { font-size: .62em; } .eq sup { vertical-align: .6em; } .eq sub { vertical-align: -.3em; }
-.chk { position: absolute; left: 0; right: 0; top: 404px; text-align: center; font: 600 17px 'Jak'; color: #a9bbf2; }
 .formula small { display: block; font-size: 16px; font-weight: 700; color: #4a5a99; margin-top: 4px; letter-spacing: .3px; }
 </style></head><body>
 <svg id="lat"></svg>
 <div class="copy">
   <div class="brand">
-    <svg viewBox="0 0 120 120"><!--LOGO--></svg>
+    <img class="logo-tile" src="<!--LOGO-->" alt="">
     <div class="names"><h1>Chemology</h1><div class="ar">كميولوجي</div></div>
   </div>
   <p class="tag">Interactive Chemistry Platform<span class="ar">منصة الكيمياء التفاعلية</span></p>
@@ -57,7 +54,7 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
 <div class="stage">
   <div class="ion cat"><b>Al</b><i>3+</i><small>Aluminium</small></div>
   <div class="ion an"><b>O</b><i>2−</i><small>Oxide</small></div>
-  <svg id="swap" viewBox="0 0 396 446">
+  <svg id="swap" viewBox="0 0 396 392">
     <defs>
       <marker id="ha" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb52e"/></marker>
       <marker id="hb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3ee6d2"/></marker>
@@ -69,8 +66,6 @@ body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Jak', sans-
     <text x="310" y="198" fill="#3ee6d2" font-family="Fira" font-weight="700" font-size="22" text-anchor="middle">2</text>
   </svg>
   <div class="formula"><b><span class="a">Al<sub>2</sub></span><span class="o">O<sub>3</sub></span></b><small>ALUMINIUM OXIDE</small></div>
-  <p class="eq">2Al<sup>3+</sup> + 3O<sup>2−</sup> → Al<sub>2</sub>O<sub>3</sub></p>
-  <p class="chk">2 × (+3) + 3 × (−2) = 0</p>
 </div>
 <script>
 // faint NaCl-style lattice, fading out behind the text

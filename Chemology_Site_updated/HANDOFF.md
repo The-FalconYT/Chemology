@@ -210,3 +210,15 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
 - `assets/img/og-image.png` (1200x630) redesigned to match the site: Bond C logo, "Chemology / كميولوجي", the tagline in EN and AR, chips "9th Grade · Game · Formula Lab · Flashcards · Exams", and a still of the valency swap: Al³⁺ and O²⁻, crossing arrows labelled 3 and 2, Al₂O₃, the balanced ionic equation 2Al³⁺ + 3O²⁻ → Al₂O₃ and the charge check 2×(+3) + 3×(−2) = 0. "Chemology" uses the site wordmark font (Recombo NBP Square). Added "Game" and the Arabic tagline; every old word kept.
 - `tools/logo/chemology-pfp-1024.png`: square profile picture, safe for circle crops.
 - Source: `tools/logo/banner.html`; regenerate both with `node tools/logo/make_banner.js` (after `make_logo.js`).
+
+## Update (new logo "Planet C")
+- Replaces Bond C. A big C in the wordmark font (Recombo NBP Square) with a tilted orbit around it, like a planet's ring. The ring carries a + ion (amber) and a − ion (aqua) and fades from amber to aqua. Its back half passes behind the C and shows through the C's opening; its front half crosses in front.
+- **`brand/`** holds every logo file:
+  - `logo-mark.svg` (on dark), `logo-mark-light.svg` (on white), `logo-mark-mono.svg` (currentColor), `logo-mark-small.svg` (16–32 px: no back ring, no signs);
+  - `logo-lockup-horizontal(-light).svg` and `logo-lockup-bilingual(-light).svg` (CHEMOLOGY over كميولوجي);
+  - `app-icon.svg` / `app-icon-1024.png` (mark at 62 %), `icon-192/512.png`, `icon-maskable-512.png` (inside the 80 % safe circle), `apple-touch-icon.png` (180, opaque);
+  - `favicon.svg`, `favicon.ico` (16/32/48), `profile-picture-1024.png` (full bleed, safe for circle crops), `construction.png` (grid and measurements).
+- **Regenerate:** `python3 tools/logo/make_brand.py` (fontTools + uharfbuzz + Pillow, Playwright via `tools/logo/render_svg.js`), `node tools/logo/make_banner.js` renders `og-image.png`. The script also copies the web icons into `assets/img/`, `favicon.ico` and `favicon.svg`. The header icons (`logo-64/128.png`, `favicon-48.png`) use a larger mark (86 %) than the app icon so the ions stay readable at 40 px.
+- Site: icon URLs carry `?v=2` (browsers cache favicons hard); a `favicon.svg` `<link>` was added; the `.ico` link now says `sizes="32x32"`.
+- Banner (`og-image.png`): keeps the Bond C logo (owner's choice; source `tools/logo/bond-c.svg`). The equation and charge check under the valency swap were removed and the card shortened. `banner.html` now takes the tile as an `<img>`.
+- Removed: `tools/logo/make_logo.js`, `bond-c-small.svg`, `bond-c-square.svg`, `chemology-pfp-1024.png` (replaced by `brand/profile-picture-1024.png`).
