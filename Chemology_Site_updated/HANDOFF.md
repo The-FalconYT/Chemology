@@ -187,3 +187,15 @@ FIX (site now works at a domain root AND in any sub-folder; verified in headless
 - JS: `common.js` defines `SITE_BASE` (absolute URL of the folder holding /assets, /ar, /en, derived from where common.js itself was loaded) and `ASSETS = SITE_BASE + 'assets'`. All scripts build links with `SITE_BASE + PAGE_LANG + '/app/'`, `SITE_BASE + 'assets/icons/..'` etc. Never write `'/' + PAGE_LANG` or `'/assets/..'` in JS. Firebase e-mail-link URLs also use SITE_BASE.
 STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (`/en/login/`); hosts that drop the slash on a sub-folder deployment can mis-resolve relative links. (2) Opening files by double-click (file://) is not supported: folder links need a web server. (3) `SITE_URL` at the top of build_site.py (canonical/sitemap/og:image) is still https://chemology.edgeone.dev: change it to the real domain and rebuild. (4) Firebase Console -> Authentication -> Settings -> Authorized domains must list the new domain or Google sign-in / e-mail links will fail there. (5) Upload the CONTENTS of the folder (index.html must sit at the root of what the host publishes), not the .zip itself and not a wrapper folder.
 
+
+## Update (landing redesign "copper sulfate" + three fixes)
+- **Data-loss fix:** `fetchAccountFromCloud` (`tools/src/common.js`) returns `null` only for a real 404 (new user). Offline, timeout, 401/403/429/5xx now throw `auth/network-request-failed`, so logging in on a new device can no longer overwrite saved cloud progress with zeros; the login pages show "Could not reach the server".
+- **Gateway:** the root page redirects only when `chem_lang` is already saved. First-time visitors and crawlers stay on it.
+- **`edgeone.json`:** security headers (X-Frame-Options DENY, CSP frame-ancestors 'none', nosniff, Referrer-Policy, Permissions-Policy, HSTS). Assumes EdgeOne publishes `Chemology_Site_updated/`.
+- **Landing page** (`landing()` in `build_site.py`, `tools/src/landing.js`, new `tools/src/css/13-landing.css`):
+  - Solution-blue hero with an ionic-lattice background that fades into the page; full-width bands (steps / tools / FAQ) with one glow each (amber / aqua / blue) and meniscus curves between them.
+  - The "ions uniting" box: ions spring in, charges pulse, the valency numbers cross over and land on the other ion, then fuse into the compound card. Pause/Play + Next, equation caption, step tracker, timer.
+  - All original words and icons are kept; the only new copy is the keyword line under the H1 and the box controls.
+  - Motion: transform/opacity only, done by ~1s on load, click "bond" ripple, cross-document View Transition to login/signup (CSS only). `prefers-reduced-motion` turns every animation off.
+  - Every rule in `13-landing.css` is scoped to `body[data-page="landing"]` with `lp-` classes. The old landing rules in `02-` and `12-` are now unused but were left on purpose; remove them once every page is redone.
+- `SUPPORT_EMAIL` can be overridden with the `CHEM_SUPPORT_EMAIL` env var (test builds); the default is the real address.

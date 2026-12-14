@@ -11,7 +11,8 @@ ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, 'src')
 
 SITE_URL = 'https://chemology.edgeone.dev'          # <-- no trailing slash
-SUPPORT_EMAIL = 'thefalconytt@gmail.com'
+# Support / contact address shown in every footer and in the legal pages (CHEM_SUPPORT_EMAIL overrides it for a test build).
+SUPPORT_EMAIL = os.environ.get('CHEM_SUPPORT_EMAIL') or 'thefalconytt@gmail.com'
 TODAY = datetime.date.today().isoformat()
 def _src_hash():                                       # cache-busting: changes whenever any css/js source changes
     import hashlib
@@ -254,6 +255,22 @@ T = {
  }
 }
 
+# Landing page (2026-12 redesign "copper sulfate"): texts used only by landing(). FAQ, steps and feature titles still come from T / I18N.
+# tools: (symbol html, corner charge, back/touch label, feature-title key in I18N, description, deep-link section)
+LP = {
+ 'en': {
+  'sub': 'Interactive chemistry practice for 9th grade: element symbols, valency and chemical formulas.',
+  'pause': 'Pause', 'play': 'Play', 'next': 'Next compound',
+  'track': ['Ions', 'Swap the valencies', 'Formula'],
+ },
+ 'ar': {
+  'sub': 'منصة تفاعلية لمذاكرة كيمياء الصف الثالث الإعدادي: رموز العناصر والتكافؤ والصيغ الكيميائية.',
+  'pause': 'إيقاف', 'play': 'تشغيل', 'next': 'المركب التالي',
+  'track': ['الأيونات', 'تبادل التكافؤات', 'الصيغة'],
+ },
+}
+MENISCUS = '<svg class="lp-meniscus" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90 L0 30 C 360 92, 1080 92, 1440 30 L1440 90 Z"/></svg>'
+
 EYE_SVG = '''<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'''
 GOOGLE_SVG = ('<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
               '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>'
@@ -284,6 +301,14 @@ CSP = "; ".join([
     "base-uri 'self'",
     "form-action 'self'",
 ])
+
+# Cross-document View Transition between the landing page and sign-up / log-in. Progressive enhancement only: browsers
+# without it just navigate, there is no JavaScript fallback, and reduced motion turns it off. Both pages must opt in.
+VIEW_TRANSITION = ('<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}'
+                   '::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both vt-out}'
+                   '::view-transition-new(root){animation:.32s cubic-bezier(.22,1,.36,1) .04s both vt-in}'
+                   '@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}'
+                   '@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}}</style>')
 
 def head(lang, page, title, desc, robots, extra_ld=None, root_assets='/'):
     other = OTHER[lang]
@@ -328,6 +353,7 @@ def head(lang, page, title, desc, robots, extra_ld=None, root_assets='/'):
     for _f in _fonts:
         h.append(f'<link rel="preload" href="/assets/fonts/{_f}.woff" as="font" type="font/woff" crossorigin>')
     h.append(css_links(root_assets))
+    if page in ('index', 'login', 'signup'): h.append(VIEW_TRANSITION)   # landing <-> sign-up / log-in only
     h.append("<script>try{if(localStorage.getItem('chem_theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}</script>")
     for ld in (extra_ld or []):
         h.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
@@ -374,52 +400,80 @@ def landing(lang):
       {"@context": "https://schema.org", "@type": "FAQPage",
        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]},
     ]
-    feats = ''.join(
-        f'<a class="feature-mini-card" data-go="{go}" href="/{lang}/login/?go={go}"><span class="f-icon">{ic}</span><h3>{esc(d[f"feat_{i}_t"])}</h3><p>{esc(d[f"feat_{i}_d"])}</p></a>'
+    p = LP[lang]; o = OTHER[lang]
+    tools = ''.join(
+        f'<li class="lp-rv" style="--i:{i - 1}"><a class="lp-tool" data-go="{go}" href="/{lang}/login/?go={go}">'
+        f'<span class="lp-ico" aria-hidden="true">{ic}</span><h3>{esc(d[f"feat_{i}_t"])}</h3><p>{esc(d[f"feat_{i}_d"])}</p></a></li>'
         for i, ic, go in zip(range(1, 5), ['🎮', '⚗️', '🃏', '📝'], ['game', 'lab', 'cards', 'exams']))
-    steps = ''.join(f'<div class="step-card"><div class="step-num">{n}</div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for n, (a, b) in enumerate(t['steps'], 1))
-    faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in t['faq'])
+    steps = ''.join(
+        f'<li class="lp-rv" style="--i:{n - 1}"><span class="lp-atom" aria-hidden="true">{n}</span>' + ('<span class="lp-bond" aria-hidden="true"></span>' if n < 3 else '') +
+        f'<h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for n, (a, b) in enumerate(t['steps'], 1))
+    faq = ''.join(f'<details class="lp-rv" style="--i:{i}"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(t['faq']))
+    track = ''.join(f'<li>{esc(s)}</li>' for s in p['track'])
     h = head(lang, 'index', t['land_title'], t['land_desc'], 'index,follow,max-image-preview:large', ld)
     return f'''{h}
 {BODY_OPEN.format(page='landing', assets='/assets', skip=t['skip'], noscript=t['noscript'])}
-{top_controls(lang, 'index')}
-<div id="Onboarding-wrapper">
-<main id="main" style="width:100%;display:flex;flex-direction:column;align-items:center;">
-  <div id="hero-screen" class="screen-animate">
-    <section class="hero-split">
-      <div class="hero-copy">
-        <div class="lab-badge">{esc(t['badge'])}</div>
-        <h1>{esc(t['h1'])}</h1>
-        <p class="hero-lead">{esc(t['lead'])}</p>
-        <div class="hero-cta-group">
-          <a class="primary-btn" id="hero-start-btn" href="/{lang}/signup/">{esc(t['cta'])}</a>
-          <a class="secondary-btn" id="hero-login-link" href="/{lang}/login/">{esc(t['cta_login'])}</a>
-        </div>
-        <div class="hero-trust-strip">
-          <div class="hero-trust-item"><span>{esc(d['trust_1'])}</span></div>
-        </div>
-      </div>
-      <div class="hero-stage">
-        <span class="orbit o1"></span><span class="orbit o2"></span>
-        <div class="formula-demo" data-s="merge" dir="ltr" aria-hidden="true"><span class="ion ion-a"><b>Na</b><sup>+</sup></span><span class="fd-op">+</span><span class="ion ion-b"><b>Cl</b><sup>&minus;</sup></span><span class="ion ion-f"><b>NaCl</b></span></div>
-        <p class="fd-note">{'الأيونات تتحد حتى تتعادل الشحنات.' if lang == 'ar' else 'Ions pair up until their charges cancel.'}</p>
-      </div>
-    </section>
-    <section class="landing-section" aria-labelledby="steps-h"><h2 id="steps-h">{esc(t['steps_h'])}</h2><div class="steps-grid">{steps}</div></section>
-    <div class="landing-info-grid">
-      <div class="goal-card"><div><h2>{esc(t['goal_title'])}</h2><p>{t['goal_desc']}</p></div><div class="goal-highlight-tag">{esc(t['goal_tag'])}</div></div>
-      <div class="features-showcase-grid">{feats}</div>
+<header class="lp-bar">
+    <a class="lp-brand" href="/{lang}/">{TOP_IMG}<span>{t["brand"]}</span></a>
+    <div class="lp-ctl">
+      <a id="onboarding-lang-btn" href="/{o}/" hreflang="{o}" lang="{o}"><span aria-hidden="true">{t["lang_btn"].split(" ", 1)[0]}</span><span class="lp-lbl">{t["lang_btn"].split(" ", 1)[1]}</span></a>
+      <button id="onboarding-sound-btn" type="button" onclick="toggleSound()"><span aria-hidden="true">🔊</span><span class="lp-lbl">{t["sound"].split(" ", 1)[1]}</span></button>
+      <button id="onboarding-theme-btn" type="button" onclick="toggleTheme()"><span aria-hidden="true">☀️</span><span class="lp-lbl">{t["theme"].split(" ", 1)[1]}</span></button>
     </div>
-    <section class="landing-section" aria-labelledby="faq-h"><h2 id="faq-h">{esc(t['faq_h'])}</h2><div class="faq-list">{faq}</div></section>
-  </div>
-</main>
-{footer(lang)}
+</header>
+<main id="main">
+<div class="lp-hero-wrap">
+  <div class="lp-lattice" aria-hidden="true"><svg id="lp-lattice" focusable="false"></svg></div>
+  <section class="lp-hero" aria-labelledby="lp-h1">
+    <div class="lp-hero-copy">
+      <p class="lp-badge">{esc(t['badge'])}</p>
+      <h1 id="lp-h1">{esc(t['h1'])}</h1>
+      <p class="lp-sub">{esc(p['sub'])}</p>
+      <p class="lp-lead">{esc(t['lead'])}</p>
+      <div class="lp-actions">
+        <a class="lp-btn-main" id="hero-start-btn" href="/{lang}/signup/">{esc(t['cta'])}</a>
+        <a class="lp-btn-text" id="hero-login-link" href="/{lang}/login/">{esc(t['cta_login'])}</a>
+      </div>
+      <p class="lp-fit">{esc(d['trust_1'])}</p>
+    </div>
+    <div class="lp-stage">
+      <div class="lp-stage-head"><span>{'الأيونات تتحد حتى تتعادل الشحنات.' if lang == 'ar' else 'Ions pair up until their charges cancel.'}</span>
+        <div class="lp-stage-ctl">
+          <button type="button" id="lp-pause" aria-pressed="false" data-pause="{esc(p['pause'])}" data-play="{esc(p['play'])}"><img id="lp-pause-ico" src="/assets/icons/pause.png" alt="" width="16" height="16"><span class="lp-lbl" id="lp-pause-lbl">{esc(p['pause'])}</span></button>
+          <button type="button" id="lp-next"><img src="/assets/icons/skip.png" alt="" width="16" height="16"><span class="lp-lbl">{esc(p['next'])}</span></button>
+        </div>
+      </div>
+      <div class="lp-eq pre" id="lp-eq" aria-hidden="true"></div>
+      <p class="lp-caption" id="lp-cap"></p>
+      <ol class="lp-track" id="lp-track">{track}</ol>
+      <div class="lp-timer" aria-hidden="true"><i id="lp-timer"></i></div>
+    </div>
+  </section>
 </div>
+<section class="lp-band lp-band-steps" aria-labelledby="steps-h">
+  <div class="lp-in"><h2 id="steps-h" class="lp-rv">{esc(t['steps_h'])}</h2><ol class="lp-steps" id="lp-steps">{steps}</ol></div>
+  {MENISCUS}
+</section>
+<section class="lp-band lp-band-tools" aria-labelledby="tools-h">
+  <div class="lp-in lp-tools-wrap">
+    <div class="lp-mission lp-rv"><h2 id="tools-h">{esc(t['goal_title'])}</h2><p>{t['goal_desc']}</p><p class="lp-tag">{esc(t['goal_tag'])}</p></div>
+    <ul class="lp-tools">{tools}</ul>
+  </div>
+  {MENISCUS}
+</section>
+<section class="lp-band lp-band-faq" aria-labelledby="faq-h">
+  <div class="lp-in"><h2 id="faq-h" class="lp-rv">{esc(t['faq_h'])}</h2><div class="lp-faq">{faq}</div></div>
+</section>
+</main>
+<footer class="lp-foot">{MENISCUS}
+  <span>{esc(t['copyright'])}</span>
+  <nav aria-label="Footer"><a href="/{lang}/">{t["nav_home"]}</a><a href="/{lang}/login/">{t["nav_login"]}</a><a href="/{lang}/signup/">{t["nav_signup"]}</a><a href="/{lang}/privacy/">{t["nav_privacy"]}</a><a href="/{lang}/terms/">{t["nav_terms"]}</a></nav>
+  <a class="lp-mail" href="mailto:{SUPPORT_EMAIL}" title="{t["support"]}" aria-label="{t["support"]} {SUPPORT_EMAIL}">✉️ {SUPPORT_EMAIL}</a>
+</footer>
 {script_tags(['common', 'landing'])}
 </body>
 </html>
 '''
-
 
 def consent_line(lang, key='consent'):
     t = T[lang]
@@ -563,7 +617,7 @@ def prerender(app_html, lang):
 
 def app_page(lang):
     t = T[lang]
-    body = prerender(read('app_body.html'), lang)
+    body = prerender(read('app_body.html'), lang).replace('{support_email}', esc(SUPPORT_EMAIL))
     body = body.replace('<!--NAVBAR-->', SC.navbar(lang, 'app'))
     h = head(lang, 'app', t['app_title'], t['land_desc'], 'noindex,nofollow')
     return f'''{h}
@@ -650,9 +704,10 @@ def gateway():
          css_links('')]
     for l in ld: h.append('<script type="application/ld+json">' + json.dumps(l, ensure_ascii=False) + '</script>')
     h.append('''<script>
-/* Send visitors to their language: last visited language, otherwise the browser language. Links below work without JavaScript. */
-(function(){try{var s=localStorage.getItem('chem_lang');var l=(s==='ar'||s==='en')?s:(((navigator.language||'en').toLowerCase().indexOf('ar')===0)?'ar':'en');
-document.documentElement.style.visibility='hidden';location.replace(l+'/');}catch(e){}})();
+/* Returning visitors go straight to the language they used last time (saved as chem_lang by every language page).
+   First-time visitors and crawlers stay here and pick a language with the links below (they work without JavaScript). */
+(function(){try{var s=localStorage.getItem('chem_lang');if(s!=='ar'&&s!=='en')return;
+document.documentElement.style.visibility='hidden';location.replace(s+'/');}catch(e){}})();
 </script></head>''')
     h.append(f'''<body data-page="gateway" data-assets="assets"><div id="lab-bg" aria-hidden="true"></div>
 <div id="Onboarding-wrapper"><main class="gateway-card">

@@ -367,22 +367,38 @@ async function syncAccountToCloud(userKey, userData, opts) {
         clearTimeout(timeoutId);
     }
 }
-// Strict lookup used by SIGN-UP: returns {status:'found', data} | {status:'missing'} | {status:'error', permission:boolean}.
-// The old code treated every failure as "this username is free", which could overwrite somebody else's account.
+// Reads a user's saved profile from Firestore.
+// Returns the profile, or null ONLY when the cloud really has no document for this user (HTTP 404 / no fields).
+// Any other failure (offline, timeout, 429, 5xx, 401/403, bad JSON) THROWS an error with code 'auth/network-request-failed'.
+// Why: finishFirebaseLogin() treats null as "brand-new user" and writes a zeroed profile to the cloud, so returning
+// null on a network failure let a login on a new device overwrite the student's saved progress with zeros.
+function cloudReadError(detail) {
+    const e = new Error('Could not read the saved profile from the cloud (' + detail + ')');
+    e.code = 'auth/network-request-failed';
+    return e;
+}
 async function fetchAccountFromCloud(userKey) {
     if (!FIREBASE_CONFIG.enabled || !FIREBASE_CONFIG.projectId) return null;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 6000);
+    let doc;
     try {
         const headers = {};
         const token = await getGoogleIdToken(userKey);
         if (token) headers['Authorization'] = 'Bearer ' + token;
         const res = await fetch(firestoreDocUrl(userKey), { headers: headers, signal: controller.signal });
-        if (!res.ok) return null;
-        const doc = await res.json();
-        if (!doc.fields) return null;
-        const f = doc.fields;
-        return {
+        if (res.status === 404) return null;                       // the only case that means "no saved progress"
+        if (!res.ok) throw cloudReadError('HTTP ' + res.status);
+        doc = await res.json();
+    } catch (err) {
+        if (err && err.code === 'auth/network-request-failed') throw err;
+        throw cloudReadError(err && err.name === 'AbortError' ? 'timeout' : ((err && err.message) || 'network'));
+    } finally {
+        clearTimeout(timeoutId);
+    }
+    if (!doc || !doc.fields) return null;
+    const f = doc.fields;
+    return {
             displayName: f.displayName ? f.displayName.stringValue : userKey,
             provider: f.provider ? f.provider.stringValue : "password",
             email: f.email ? f.email.stringValue : "",
@@ -394,12 +410,7 @@ async function fetchAccountFromCloud(userKey) {
             weakNames: f.weakNamesJson ? safeParseJSON(f.weakNamesJson.stringValue, []) : [],
             hasSeenTutorial: f.hasSeenTutorial ? Boolean(f.hasSeenTutorial.booleanValue) : false,
             loginName: f.loginName ? f.loginName.stringValue : ''
-        };
-    } catch (err) {
-        return null;
-    } finally {
-        clearTimeout(timeoutId);
-    }
+    };
 }
 
 // Removes the cloud document (used when a username changes or an account is deleted). Returns true on success.
@@ -519,7 +530,9 @@ function bindPwToggles(root) {
 // --- FLOATING LAB BACKGROUND ---
 const labSymbols = ["🧪", "🔬", "🧬", "⚗️", "H₂O", "SO₄²⁻", "Na⁺", "Cl⁻", "CO₃²⁻", "Fe³⁺", "PO₄³⁻", "OH⁻", "NH₄⁺", "Mg²⁺", "Al³⁺", "Ca²⁺"];
 const labBg = document.getElementById('lab-bg');
-if (labBg) {
+// The landing page draws its own ionic lattice, so it skips the floating symbols.
+const IS_LANDING = typeof document !== 'undefined' && !!document.body && document.body.dataset.page === 'landing';
+if (labBg && !IS_LANDING) {
     const bgCount = window.matchMedia('(max-width: 768px)').matches ? 8 : 18;
     for (let i = 0; i < bgCount; i++) {
         const el = document.createElement('div');
@@ -547,6 +560,17 @@ function hasValidSession() { return !!(currentUser && isFirebaseKey(currentUser)
 // Menu rows are <span icon><span label>; JS rewrites them through this helper so they stay aligned
 function setDrawerItem(el, ico, label) { if (el) el.innerHTML = '<span class="drawer-ico">' + ico + '</span><span class="drawer-txt">' + label + '</span>'; }
 
+// Landing top-bar buttons keep the label in its own span so phones can show the icon alone (label stays for screen readers).
+function setTopBtn(el, ico, label) {
+    if (!el) return;
+    if (IS_LANDING) {
+        const spans = el.querySelectorAll(':scope > span:not(.lp-bondfx)');
+        if (spans.length === 2) { spans[0].textContent = ico; spans[1].textContent = label; }   // keeps the click ripple alive
+        else el.innerHTML = '<span aria-hidden="true">' + ico + '</span><span class="lp-lbl">' + label + '</span>';
+    }
+    else el.innerText = ico + ' ' + label;
+}
+
 function applyTheme() {
     const isLight = (currentTheme === 'light');
     document.documentElement.classList.toggle('light-theme', isLight);
@@ -560,10 +584,10 @@ function applyTheme() {
     const obBtn = document.getElementById('onboarding-theme-btn');
     const wsBtn = document.getElementById('workspace-theme-btn');
     if (isLight) {
-        if (obBtn) obBtn.innerText = currentLang === 'ar' ? '🌙 الوضع الداكن' : '🌙 Dark Mode';
+        setTopBtn(obBtn, '🌙', currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode');
         setDrawerItem(wsBtn, '🌙', currentLang === 'ar' ? 'داكن' : 'Dark');
     } else {
-        if (obBtn) obBtn.innerText = currentLang === 'ar' ? '☀️ الوضع الفاتح' : '☀️ Light Mode';
+        setTopBtn(obBtn, '☀️', currentLang === 'ar' ? 'الوضع الفاتح' : 'Light Mode');
         setDrawerItem(wsBtn, '☀️', currentLang === 'ar' ? 'فاتح' : 'Light');
     }
 }
@@ -727,7 +751,7 @@ function updateSoundButtons() {
     const onTxt = currentLang === 'ar' ? '🔊 الصوت' : '🔊 Sound';
     const offTxt = currentLang === 'ar' ? '🔇 صامت' : '🔇 Muted';
     const ob = document.getElementById('onboarding-sound-btn');
-    if (ob) ob.innerText = soundEnabled ? onTxt : offTxt;
+    if (ob) { const txt = soundEnabled ? onTxt : offTxt; setTopBtn(ob, txt.split(' ')[0], txt.slice(txt.indexOf(' ') + 1)); }
     const sfxLbl = soundEnabled ? (currentLang === 'ar' ? 'الصوت' : 'Sound') : (currentLang === 'ar' ? 'صامت' : 'Muted');
     setDrawerItem(document.getElementById('workspace-sound-btn'), soundEnabled ? '🔊' : '🔇', sfxLbl);
 }
@@ -795,6 +819,7 @@ preloadSFX();
 /* Reimagined theme: ambient pointer light + spotlight inside cards (skipped on touch / reduced motion). */
 (function () {
     if (typeof document === 'undefined' || !document.body || !window.matchMedia) return;
+    if (IS_LANDING) return;   // the landing page has no pointer light
     const glow = document.createElement('div');
     glow.className = 'ambient-light'; glow.setAttribute('aria-hidden', 'true');
     document.body.appendChild(glow);
