@@ -266,3 +266,10 @@ STILL TRUE / NOTES: (1) the page URL must end with a slash or be an index file (
   - Reduced motion, no-JS and failed `landing.js` all show everything.
   - Layout shift about 0. Steps sequence at a steady 60fps on a 390px phone at 4x CPU.
   - core 38/38; controls 25/25 EN and AR; axe 0 violations; contrast 0 failures (1986 texts per theme).
+
+## Update (hero entrance timing)
+- Owner's timing for the hero, each step after the previous one:
+  - The name rises over 1s, then the description line over 1s (both on a gentler `cubic-bezier(.33, 1, .68, 1)`, so the movement fills the whole second).
+  - Then "Swap the valencies." over 0.5s, then "Nail the formula." over 0.5s. The two slogan halves are now separate steps; `.lp-slogan > span` is hidden under `html.lp-anim`.
+  - Then the rest as before: buttons, curriculum line, stage card. The ions now start at about 4.7s.
+- Measured (EN/AR x 1620/390): name 1.02-1.05s, line 1.01-1.02s, halves 0.50-0.54s. Order test, controls, reduced motion, early clicks, fallbacks and layout shift all pass.

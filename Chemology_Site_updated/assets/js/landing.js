@@ -69,9 +69,9 @@
         const OUT = 'cubic-bezier(.22, 1, .36, 1)', POP = 'cubic-bezier(.34, 1.56, .64, 1)', DRAW = 'cubic-bezier(.65, 0, .35, 1)';
         const q = (sel, el) => [...(el || document).querySelectorAll(sel)];
         // a step: run() starts its animations, end() leaves the final state (also used to skip it)
-        const rise = (el, ms, dy) => el && {
+        const rise = (el, ms, dy, ease) => el && {
             el,
-            run: () => { el.style.opacity = '1'; return [el.animate([{ opacity: 0, transform: 'translateY(' + dy + 'px)' }, { opacity: 1, transform: 'none' }], { duration: ms, easing: OUT })]; },
+            run: () => { el.style.opacity = '1'; return [el.animate([{ opacity: 0, transform: 'translateY(' + dy + 'px)' }, { opacity: 1, transform: 'none' }], { duration: ms, easing: ease || OUT })]; },
             end: () => { el.style.opacity = '1'; }
         };
         const card = li => {   // a step card fades up while its numbered atom pops in place, right where the bond arrived
@@ -91,7 +91,17 @@
             end: () => el.classList.add('on')
         };
         const copy = q('.lp-hero-copy > *'), col = document.querySelector('.lp-hero .sw-col');
-        const heroSteps = copy.map((el, i) => rise(el, i ? 460 : 620, i ? 22 : 30));
+        // owner's timing: the name 1s, then the line 1s, then "Swap the valencies." 0.5s, then "Nail the formula." 0.5s, then the rest as before.
+        // A gentler curve on the long ones, so the movement visibly fills its whole duration.
+        const EVEN = 'cubic-bezier(.33, 1, .68, 1)';
+        const [h1, sub, slogan, ...restCopy] = copy;
+        const half = slogan && [...slogan.children];   // the two halves of the slogan, each its own step
+        const heroSteps = [rise(h1, 1000, 30, EVEN), rise(sub, 1000, 22, EVEN)];
+        if (half && half.length === 2) {
+            const c = rise(half[0], 500, 18), a = rise(half[1], 500, 18);
+            heroSteps.push({ el: slogan, run: () => { slogan.style.opacity = '1'; return c.run(); }, end: () => { slogan.style.opacity = '1'; c.end(); } }, a);
+        } else heroSteps.push(rise(slogan, 460, 22));
+        restCopy.forEach(el => heroSteps.push(rise(el, 460, 22)));
         heroSteps.push(rise(document.querySelector('.lp-hero .lp-fit'), 420, 16));
         const colStep = rise(col, 700, 34);
         if (colStep) heroSteps.push({ el: col, run: colStep.run, end: () => { colStep.end(); stageIn(); } });   // the ions start once the card has landed
