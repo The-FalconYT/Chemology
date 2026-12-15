@@ -292,7 +292,7 @@ body[data-page="landing"] .lp-foot a:hover { color: var(--lp-on-sol); text-decor
 /* ===== motion ===== */
 /* Ordered entrance (landing.js): html.lp-anim is set in <head> before the first paint, so nothing flashes. Each piece below starts
    hidden and is revealed in page order, one after another. Without JS (or with reduced motion) the class is never set / is removed. */
-html.lp-anim body[data-page="landing"] :is(.lp-hero-copy > *, .lp-hero .lp-fit, .lp-hero .sw-col, .lp-rv, .lp-steps .lp-atom) { opacity: 0; }
+html.lp-anim body[data-page="landing"] :is(.lp-hero-copy > *, .lp-slogan > span, .lp-hero .lp-fit, .lp-hero .sw-col, .lp-rv, .lp-steps .lp-atom) { opacity: 0; }
 html.lp-anim body[data-page="landing"] .lp-bond:not(.on) { transform: scaleX(0); }
 @media (max-width: 900px) { html.lp-anim body[data-page="landing"] .lp-bond:not(.on) { transform: scaleY(0); } }
 @keyframes lp-pop { from { opacity: 0; transform: scale(0); } }
